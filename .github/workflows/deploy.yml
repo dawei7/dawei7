@@ -28,6 +28,7 @@ jobs:
           PLAY_SERVICE_ACCOUNT_B64: ${{ secrets.PLAY_SERVICE_ACCOUNT_B64 }}
           EULER_STATS_SMTP_PASSWORD: ${{ secrets.EULER_STATS_SMTP_PASSWORD }}
           EULER_STATS_ADMIN_SECRET: ${{ secrets.EULER_STATS_ADMIN_SECRET }}
+          EULER_STATS_GITHUB_TOKEN: ${{ secrets.EULER_STATS_GITHUB_TOKEN }}
         run: |
           set -e
           cd /opt/server
