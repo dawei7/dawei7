@@ -173,8 +173,16 @@ func authorizeAdmin(w http.ResponseWriter, r *http.Request, adminSecret string) 
 		jsonError(w, "admin endpoint disabled (ADMIN_SECRET not set)", http.StatusForbidden)
 		return false
 	}
-	token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
-	if subtle.ConstantTimeCompare([]byte(token), []byte(adminSecret)) != 1 {
+	// X-Admin-Token is preferred: the Authorization header is consumed by the
+	// Traefik basic-auth login in front of the dashboard. Bearer stays supported
+	// for direct/internal callers.
+	token := strings.TrimSpace(r.Header.Get("X-Admin-Token"))
+	if token == "" {
+		if h := r.Header.Get("Authorization"); strings.HasPrefix(h, "Bearer ") {
+			token = strings.TrimSpace(strings.TrimPrefix(h, "Bearer "))
+		}
+	}
+	if token == "" || subtle.ConstantTimeCompare([]byte(token), []byte(adminSecret)) != 1 {
 		jsonError(w, "unauthorized", http.StatusUnauthorized)
 		return false
 	}

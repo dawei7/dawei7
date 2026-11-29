@@ -68,6 +68,7 @@ jobs:
           EULER_STATS_SMTP_PASSWORD: ${{ secrets.EULER_STATS_SMTP_PASSWORD }}
           EULER_STATS_ADMIN_SECRET: ${{ secrets.EULER_STATS_ADMIN_SECRET }}
           EULER_STATS_GITHUB_TOKEN: ${{ secrets.EULER_STATS_GITHUB_TOKEN }}
+          EULER_STATS_AUTH: ${{ secrets.EULER_STATS_AUTH }}
         run: |
           set -e
           cd /opt/server

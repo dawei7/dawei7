@@ -217,6 +217,25 @@ func TestHandlersValidationCSVAndAdminAuth(t *testing.T) {
 		t.Fatalf("expected 401 without bearer token, got %d", recUnauth.Code)
 	}
 
+	for _, tc := range []struct {
+		name  string
+		hdr   string
+		value string
+		want  int
+	}{
+		{"wrong x-admin-token", "X-Admin-Token", "nope", http.StatusUnauthorized},
+		{"basic auth is not admin", "Authorization", "Basic dXNlcjp0b3Atc2VjcmV0", http.StatusUnauthorized},
+		{"x-admin-token ok", "X-Admin-Token", "top-secret", http.StatusOK},
+	} {
+		req := httptest.NewRequest(http.MethodPost, "/api/poll", nil)
+		req.Header.Set(tc.hdr, tc.value)
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+		if rec.Code != tc.want {
+			t.Fatalf("%s: expected %d, got %d", tc.name, tc.want, rec.Code)
+		}
+	}
+
 	reqAuth := httptest.NewRequest(http.MethodPost, "/api/poll", nil)
 	reqAuth.Header.Set("Authorization", "Bearer top-secret")
 	recAuth := httptest.NewRecorder()

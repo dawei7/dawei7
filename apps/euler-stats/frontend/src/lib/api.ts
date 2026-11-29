@@ -194,7 +194,7 @@ export async function updateNotificationSettings(
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${adminToken.trim()}`,
+      'X-Admin-Token': adminToken.trim(),
     },
     body: JSON.stringify(upd),
   });
@@ -211,7 +211,7 @@ export async function sendTestNotification(
   const res = await fetch('/api/notifications/test', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${adminToken.trim()}`,
+      'X-Admin-Token': adminToken.trim(),
     },
   });
   const body = await res.json().catch(() => ({ error: res.statusText }));
