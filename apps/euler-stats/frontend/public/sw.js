@@ -1,9 +1,11 @@
-const SHELL_CACHE = 'euler-stats-shell-v1';
-const DATA_CACHE = 'euler-stats-data-v1';
+// v2: the dashboard sits behind Traefik basic auth. Browsers don't show the
+// login prompt for requests issued by a service worker, so page navigations
+// must NOT be intercepted here (that caused an endless blank "Loading…").
+// /sw.js itself is served without auth so this update can always install.
+const SHELL_CACHE = 'euler-stats-shell-v2';
+const DATA_CACHE = 'euler-stats-data-v2';
 
 const PRECACHE_URLS = [
-  '/',
-  '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
@@ -32,6 +34,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+  // Navigations go straight to the network so the browser can show its login prompt.
+  if (request.mode === 'navigate') return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
@@ -48,7 +52,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(request)),
+        .catch(() => caches.match(request).then((cached) => cached || Response.error())),
     );
     return;
   }
@@ -67,22 +71,6 @@ self.addEventListener('fetch', (event) => {
             return res;
           }),
       ),
-    );
-    return;
-  }
-
-  // Document navigation: network-first with cached shell fallback.
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(SHELL_CACHE).then((cache) => cache.put('/', copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('/')),
     );
   }
 });

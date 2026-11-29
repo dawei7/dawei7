@@ -204,10 +204,17 @@ services:
       - "traefik.http.routers.euler-stats.entrypoints=websecure"
       - "traefik.http.routers.euler-stats.tls.certresolver=letsencrypt"
       - "traefik.http.routers.euler-stats.middlewares=euler-stats-auth"
+      - "traefik.http.routers.euler-stats.service=euler-stats"
       # Private dashboard: browser login (htpasswd bcrypt entry from secret EULER_STATS_AUTH).
       - "traefik.http.middlewares.euler-stats-auth.basicauth.users=${EULER_STATS_AUTH:-}"
       - "traefik.http.middlewares.euler-stats-auth.basicauth.realm=euler-stats"
       - "traefik.http.middlewares.euler-stats-auth.basicauth.removeheader=true"
+      # /sw.js must stay reachable without login so service-worker updates can install
+      # (browsers never show the basic-auth prompt for the SW update check).
+      - "traefik.http.routers.euler-stats-sw.rule=Host(`euler-stats.dawei7.com`) && Path(`/sw.js`)"
+      - "traefik.http.routers.euler-stats-sw.entrypoints=websecure"
+      - "traefik.http.routers.euler-stats-sw.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.euler-stats-sw.service=euler-stats"
       - "traefik.http.services.euler-stats.loadbalancer.server.port=8080"
 
   # ─── ADD NEW APPS BELOW ───────────────────────────────────────────────────────
