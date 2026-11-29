@@ -225,25 +225,16 @@ func (s *Service) SendTest(ctx context.Context) (db.NotificationLogEntry, error)
 		settings.MinDownloadDelta,
 		s.dashboardURL,
 	)
-	htmlBody := fmt.Sprintf(
-		`<div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;padding:20px;background:#faf7f1;color:#1c1914;border:1px solid #d5cdb8;border-radius:12px;">
-			<h2 style="margin:0 0 8px;color:#1e4636;">Professor Euler · Test Notification</h2>
-			<p style="font-family:sans-serif;font-size:14px;color:#4a4338;">Your Gmail SMTP notification pipeline is active.</p>
-			<div style="font-family:sans-serif;font-size:13px;background:#fffcf6;border:1px solid #e7e0d2;border-radius:8px;padding:12px 14px;line-height:1.6;">
-				<div><strong>Time:</strong> %s</div>
-				<div><strong>Recipient:</strong> %s</div>
-				<div><strong>Play Crash Alerts:</strong> %v (since %s)</div>
-				<div><strong>Asset Download Alerts:</strong> %v (delta &ge; %d)</div>
-			</div>
-			<p style="font-family:sans-serif;font-size:13px;margin-top:16px;"><a href="%s" style="color:#1e4636;">Open Dashboard &rarr;</a></p>
-		</div>`,
-		html.EscapeString(now.In(s.loc).Format("2006-01-02 15:04:05 MST")),
-		html.EscapeString(settings.RecipientEmail),
-		settings.CrashAlertsEnabled,
-		html.EscapeString(settings.CrashSince.In(s.loc).Format("2006-01-02 15:04")),
-		settings.DownloadAlertsEnabled,
-		settings.MinDownloadDelta,
-		html.EscapeString(s.dashboardURL),
+	htmlBody := emailShell(
+		"#1e4636",
+		"Professor Euler · Test Notification",
+		"Your Gmail SMTP notification pipeline is active.",
+		emailRow("Time", now.In(s.loc).Format("2006-01-02 15:04:05 MST"), "", "", "", "")+
+			emailRow("Recipient", settings.RecipientEmail, "", "", "", "")+
+			emailRow("Play Crash Alerts", fmt.Sprintf("%v (since %s)", settings.CrashAlertsEnabled, settings.CrashSince.In(s.loc).Format("2006-01-02 15:04")), "", "", "", "")+
+			emailRow("Asset Download Alerts", fmt.Sprintf("%v (delta ≥ %d)", settings.DownloadAlertsEnabled, settings.MinDownloadDelta), "", "", "", ""),
+		"Open Dashboard →",
+		s.dashboardURL,
 	)
 
 	sendErr := s.sender.Send(ctx, settings.RecipientEmail, subject, textBody, htmlBody)
@@ -339,34 +330,85 @@ func formatDownloadsEmail(
 	}
 	fmt.Fprintf(&tb, "\nView dashboard: %s\n", dashboardURL)
 
-	var hb strings.Builder
-	fmt.Fprintf(&hb, `<div style="font-family:Georgia,serif;max-width:640px;margin:0 auto;padding:20px;background:#faf7f1;color:#1c1914;border:1px solid #d5cdb8;border-radius:12px;">`)
-	fmt.Fprintf(&hb, `<h2 style="margin:0 0 6px;color:#1e4636;">+%d New Asset Download(s)</h2>`, res.TotalDelta)
-	fmt.Fprintf(&hb, `<p style="font-family:sans-serif;font-size:13px;color:#6e6558;margin:0 0 14px;">Poll #%d &middot; %s &middot; Total: <strong>%d</strong></p>`,
-		res.PollRunID, html.EscapeString(timeStr), res.TotalDownloads)
-	fmt.Fprintf(&hb, `<table style="width:100%%;border-collapse:collapse;font-family:sans-serif;font-size:13px;background:#fffcf6;border:1px solid #e7e0d2;border-radius:8px;">`)
-	fmt.Fprintf(&hb, `<thead><tr style="background:#f3eee4;text-align:left;font-size:11px;text-transform:uppercase;color:#6e6558;">`+
-		`<th style="padding:8px 10px;">Asset / Workbook</th><th style="padding:8px 10px;">Release</th>`+
-		`<th style="padding:8px 10px;text-align:right;">Delta</th><th style="padding:8px 10px;text-align:right;">Count</th></tr></thead><tbody>`)
+	var rows strings.Builder
 	for _, a := range res.ChangedAssets {
 		title := a.DisplayTitle
 		if title == "" {
 			title = a.AssetName
 		}
-		fmt.Fprintf(&hb, `<tr style="border-top:1px solid #ece5d7;">`+
-			`<td style="padding:8px 10px;"><strong>%s</strong><div style="font-size:11px;color:#6e6558;font-family:monospace;">%s</div></td>`+
-			`<td style="padding:8px 10px;color:#4a4338;">%s &middot; %s/%s</td>`+
-			`<td style="padding:8px 10px;text-align:right;font-weight:700;color:#1e4636;">+%d</td>`+
-			`<td style="padding:8px 10px;text-align:right;color:#4a4338;">%d &rarr; %d</td></tr>`,
-			html.EscapeString(title), html.EscapeString(a.AssetName),
-			html.EscapeString(a.ReleaseTag), html.EscapeString(a.Language), html.EscapeString(a.Edition),
-			a.Delta, a.PrevCount, a.CurrentCount)
+		rows.WriteString(emailRow(
+			title,
+			fmt.Sprintf("%s · %s/%s", a.ReleaseTag, a.Language, a.Edition),
+			a.AssetName,
+			fmt.Sprintf("+%d", a.Delta), "#1e4636",
+			fmt.Sprintf("%d → %d", a.PrevCount, a.CurrentCount),
+		))
 	}
-	fmt.Fprintf(&hb, `</tbody></table>`)
-	fmt.Fprintf(&hb, `<p style="font-family:sans-serif;font-size:13px;margin:16px 0 0;"><a href="%s" style="color:#1e4636;">Open Statistics Dashboard &rarr;</a></p></div>`,
-		html.EscapeString(dashboardURL))
+	hb := emailShell(
+		"#1e4636",
+		fmt.Sprintf("+%d New Asset Download(s)", res.TotalDelta),
+		fmt.Sprintf("Poll #%d · %s · Total: %d", res.PollRunID, timeStr, res.TotalDownloads),
+		rows.String(),
+		"Open Statistics Dashboard →",
+		dashboardURL,
+	)
 
-	return tb.String(), hb.String()
+	return tb.String(), hb
+}
+
+// emailShell wraps rows in a mobile-safe email layout: a single fluid column
+// (max 640px) built from tables with table-layout:fixed, so long unbreakable
+// tokens (asset filenames) wrap instead of pushing past the card border on
+// narrow screens. Uses inline styles only, since Gmail ignores most <style>.
+func emailShell(accent, heading, subtitle, rowsHTML, linkText, linkURL string) string {
+	var b strings.Builder
+	b.WriteString(`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>`)
+	b.WriteString(`<body style="margin:0;padding:0;background:#faf7f1;">`)
+	b.WriteString(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;table-layout:fixed;background:#faf7f1;"><tr><td align="center" style="padding:12px 8px;">`)
+	b.WriteString(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;table-layout:fixed;background:#faf7f1;color:#1c1914;border:1px solid #d5cdb8;border-radius:12px;">`)
+	fmt.Fprintf(&b, `<tr><td style="padding:18px 16px 6px;font-family:Georgia,serif;font-size:20px;line-height:1.3;font-weight:700;color:%s;overflow-wrap:anywhere;word-break:break-word;">%s</td></tr>`,
+		accent, html.EscapeString(heading))
+	fmt.Fprintf(&b, `<tr><td style="padding:0 16px 14px;font-family:Arial,sans-serif;font-size:13px;line-height:1.5;color:#6e6558;overflow-wrap:anywhere;word-break:break-word;">%s</td></tr>`,
+		html.EscapeString(subtitle))
+	b.WriteString(`<tr><td style="padding:0 12px;">`)
+	b.WriteString(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;table-layout:fixed;border-collapse:collapse;background:#fffcf6;border:1px solid #e7e0d2;border-radius:8px;font-family:Arial,sans-serif;">`)
+	b.WriteString(rowsHTML)
+	b.WriteString(`</table></td></tr>`)
+	fmt.Fprintf(&b, `<tr><td style="padding:16px 16px 18px;font-family:Arial,sans-serif;font-size:14px;"><a href="%s" style="color:#1e4636;font-weight:700;text-decoration:underline;">%s</a></td></tr>`,
+		html.EscapeString(linkURL), html.EscapeString(linkText))
+	b.WriteString(`</table></td></tr></table></body></html>`)
+	return b.String()
+}
+
+// emailRow renders one stacked list item: title, meta line and a wrapping
+// monospace detail on the left; a narrow fixed-width figure column on the right.
+func emailRow(title, meta, detail, figure, figureColor, subFigure string) string {
+	var b strings.Builder
+	b.WriteString(`<tr style="border-top:1px solid #ece5d7;">`)
+	if figure == "" && subFigure == "" {
+		b.WriteString(`<td colspan="2" style="padding:10px 12px;vertical-align:top;border-top:1px solid #ece5d7;overflow-wrap:anywhere;word-break:break-word;">`)
+	} else {
+		b.WriteString(`<td style="padding:10px 12px;vertical-align:top;border-top:1px solid #ece5d7;overflow-wrap:anywhere;word-break:break-word;">`)
+	}
+	fmt.Fprintf(&b, `<div style="font-size:14px;line-height:1.35;font-weight:700;color:#1c1914;">%s</div>`, html.EscapeString(title))
+	if meta != "" {
+		fmt.Fprintf(&b, `<div style="font-size:12px;line-height:1.4;color:#4a4338;margin-top:2px;">%s</div>`, html.EscapeString(meta))
+	}
+	if detail != "" && detail != title {
+		fmt.Fprintf(&b, `<div style="font-size:11px;line-height:1.4;color:#6e6558;font-family:Menlo,Consolas,monospace;margin-top:2px;word-break:break-all;overflow-wrap:anywhere;">%s</div>`, html.EscapeString(detail))
+	}
+	b.WriteString(`</td>`)
+	if figure == "" && subFigure == "" {
+		b.WriteString(`</tr>`)
+		return b.String()
+	}
+	b.WriteString(`<td width="88" style="width:88px;padding:10px 12px 10px 4px;vertical-align:top;text-align:right;border-top:1px solid #ece5d7;">`)
+	fmt.Fprintf(&b, `<div style="font-size:16px;line-height:1.3;font-weight:700;color:%s;white-space:nowrap;">%s</div>`, figureColor, html.EscapeString(figure))
+	if subFigure != "" {
+		fmt.Fprintf(&b, `<div style="font-size:11px;line-height:1.4;color:#6e6558;margin-top:2px;overflow-wrap:anywhere;">%s</div>`, html.EscapeString(subFigure))
+	}
+	b.WriteString(`</td></tr>`)
+	return b.String()
 }
 
 func formatCrashesEmail(
@@ -394,32 +436,28 @@ func formatCrashesEmail(
 	}
 	fmt.Fprintf(&tb, "\nOpen Google Play dashboard: %s\n", dashboardURL)
 
-	var hb strings.Builder
-	fmt.Fprintf(&hb, `<div style="font-family:Georgia,serif;max-width:640px;margin:0 auto;padding:20px;background:#faf7f1;color:#1c1914;border:1px solid #d5cdb8;border-radius:12px;">`)
-	fmt.Fprintf(&hb, `<h2 style="margin:0 0 6px;color:#a4513a;">Google Play Crash Alert (+%d new)</h2>`, totalNewDelta)
-	fmt.Fprintf(&hb, `<p style="font-family:sans-serif;font-size:13px;color:#4a4338;margin:0 0 14px;">Package: <code>%s</code> &middot; %s &middot; %s</p>`,
-		html.EscapeString(pkgName), html.EscapeString(productionReleaseLabel(tracks)), html.EscapeString(nowStr))
-	fmt.Fprintf(&hb, `<table style="width:100%%;border-collapse:collapse;font-family:sans-serif;font-size:13px;background:#fffcf6;border:1px solid #e7e0d2;">`)
-	fmt.Fprintf(&hb, `<thead><tr style="background:#f3eee4;text-align:left;font-size:11px;text-transform:uppercase;color:#6e6558;">`+
-		`<th style="padding:8px 10px;">Source / Time</th><th style="padding:8px 10px;">Type / Version</th>`+
-		`<th style="padding:8px 10px;text-align:right;">New</th><th style="padding:8px 10px;text-align:right;">Bucket Total</th></tr></thead><tbody>`)
+	var rows strings.Builder
 	for _, sig := range signals {
-		ver := "all"
+		ver := "all versions"
 		if sig.VersionCode > 0 {
 			ver = fmt.Sprintf("vCode %d", sig.VersionCode)
 		}
-		fmt.Fprintf(&hb, `<tr style="border-top:1px solid #ece5d7;">`+
-			`<td style="padding:8px 10px;"><strong>%s</strong><div style="font-size:11px;color:#6e6558;">%s</div></td>`+
-			`<td style="padding:8px 10px;">%s &middot; <strong>%s</strong></td>`+
-			`<td style="padding:8px 10px;text-align:right;font-weight:700;color:#a4513a;">+%d</td>`+
-			`<td style="padding:8px 10px;text-align:right;color:#4a4338;">%d (%d users)</td></tr>`,
-			html.EscapeString(sig.TimeLabel), html.EscapeString(sig.Source),
-			html.EscapeString(sig.ReportType), html.EscapeString(ver),
-			sig.NewDelta, sig.Count, sig.DistinctUsers)
+		rows.WriteString(emailRow(
+			sig.TimeLabel,
+			fmt.Sprintf("%s · %s", sig.ReportType, ver),
+			sig.Source,
+			fmt.Sprintf("+%d", sig.NewDelta), "#a4513a",
+			fmt.Sprintf("%d total · %d users", sig.Count, sig.DistinctUsers),
+		))
 	}
-	fmt.Fprintf(&hb, `</tbody></table>`)
-	fmt.Fprintf(&hb, `<p style="font-family:sans-serif;font-size:13px;margin:16px 0 0;"><a href="%s" style="color:#1e4636;">Inspect on Dashboard &rarr;</a></p></div>`,
-		html.EscapeString(dashboardURL))
+	hb := emailShell(
+		"#a4513a",
+		fmt.Sprintf("Google Play Crash Alert (+%d new)", totalNewDelta),
+		fmt.Sprintf("Package: %s · %s · %s", pkgName, productionReleaseLabel(tracks), nowStr),
+		rows.String(),
+		"Inspect on Dashboard →",
+		dashboardURL,
+	)
 
-	return tb.String(), hb.String()
+	return tb.String(), hb
 }

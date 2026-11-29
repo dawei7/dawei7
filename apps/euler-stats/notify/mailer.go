@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"mime"
+	"mime/quotedprintable"
 	"net"
 	"net/mail"
 	"net/smtp"
@@ -217,24 +218,32 @@ func buildMIME(fromAddr, toAddr *mail.Address, subject, textBody, htmlBody strin
 	writeHdr("Content-Type", fmt.Sprintf(`multipart/alternative; boundary="%s"`, boundary))
 	buf.WriteString("\r\n")
 
-	// Plain text part
+	// Plain text part. Quoted-printable keeps every line under the RFC 5322
+	// 998-char limit; long 8bit HTML lines get hard-wrapped by relays, which can
+	// break tags/styles and wreck the layout on mobile clients.
 	fmt.Fprintf(&buf, "--%s\r\n", boundary)
 	writeHdr("Content-Type", `text/plain; charset="UTF-8"`)
-	writeHdr("Content-Transfer-Encoding", "8bit")
+	writeHdr("Content-Transfer-Encoding", "quoted-printable")
 	buf.WriteString("\r\n")
-	buf.WriteString(normalizeCRLF(textBody))
+	writeQP(&buf, normalizeCRLF(textBody))
 	buf.WriteString("\r\n")
 
 	// HTML part
 	fmt.Fprintf(&buf, "--%s\r\n", boundary)
 	writeHdr("Content-Type", `text/html; charset="UTF-8"`)
-	writeHdr("Content-Transfer-Encoding", "8bit")
+	writeHdr("Content-Transfer-Encoding", "quoted-printable")
 	buf.WriteString("\r\n")
-	buf.WriteString(normalizeCRLF(htmlBody))
+	writeQP(&buf, normalizeCRLF(htmlBody))
 	buf.WriteString("\r\n")
 
 	fmt.Fprintf(&buf, "--%s--\r\n", boundary)
 	return buf.Bytes()
+}
+
+func writeQP(buf *bytes.Buffer, s string) {
+	w := quotedprintable.NewWriter(buf)
+	_, _ = w.Write([]byte(s))
+	_ = w.Close()
 }
 
 func sanitizeHeader(s string) string {
