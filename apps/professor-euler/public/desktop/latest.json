@@ -1,6 +1,6 @@
 {
-  "version": "7.1.4",
-  "notes": "Professor Euler 7.1.4: Ask your AI has a third choice, Cut-out. It sends the selected exercise as its cut-out to your own AI app (Gemini, ChatGPT and others): the context marked for it, the exercise, the book's solution where there is one, and your sheet if you like. Nothing needs marking, and no API key is needed. For a hint or a check of your own work, your AI app is told to use the solution only as a reference and not to give it away.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.1.4.exe",
-  "sha256": "76e1916558255a84d9868718ba239ec1d658e6301fcdfaca3208312374685d1d"
+  "version": "7.2.0",
+  "notes": "Professor Euler 7.2.0: search the whole curriculum. In Curriculum > Courses, one field finds every course, workbook, unit and topic by any words in any order, forgives a typing mistake, and opens the course at the unit or topic you chose. New workbooks now appear by themselves: the app looks for them while the Curriculum is open, shows when it last checked and why a check failed, and has a button to check at once.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.2.0.exe",
+  "sha256": "4be3573adfc638615c9e68844ad56a8d636fd1556ce7751db7efc4ca69d7e9b9"
 }
