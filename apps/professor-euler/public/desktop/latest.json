@@ -1,6 +1,6 @@
 {
-  "version": "7.2.0",
-  "notes": "Professor Euler 7.2.0: search the whole curriculum. In Curriculum > Courses, one field finds every course, workbook, unit and topic by any words in any order, forgives a typing mistake, and opens the course at the unit or topic you chose. New workbooks now appear by themselves: the app looks for them while the Curriculum is open, shows when it last checked and why a check failed, and has a button to check at once.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.2.0.exe",
-  "sha256": "4be3573adfc638615c9e68844ad56a8d636fd1556ce7751db7efc4ca69d7e9b9"
+  "version": "7.2.1",
+  "notes": "Professor Euler 7.2.1: the All workbooks card now says how many workbooks are published; the number shown before was the list's version and read as a count. While you search in Curriculum > Courses, Update all and Download all stay above the answers, and every answer whose workbook is missing or has an update gets it from its own line. Buttons no longer stay greyed out after a download that failed.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.2.1.exe",
+  "sha256": "facb84553ca2ca503b5a22aef2cfd4cea5c3c4e06e6e99a8b28fedadd292b63f"
 }
