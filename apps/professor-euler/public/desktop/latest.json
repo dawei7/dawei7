@@ -1,6 +1,6 @@
 {
-  "version": "7.2.1",
-  "notes": "Professor Euler 7.2.1: the All workbooks card now says how many workbooks are published; the number shown before was the list's version and read as a count. While you search in Curriculum > Courses, Update all and Download all stay above the answers, and every answer whose workbook is missing or has an update gets it from its own line. Buttons no longer stay greyed out after a download that failed.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.2.1.exe",
-  "sha256": "facb84553ca2ca503b5a22aef2cfd4cea5c3c4e06e6e99a8b28fedadd292b63f"
+  "version": "7.3.0",
+  "notes": "Professor Euler 7.3.0: an open book or recording now takes what a Drive sync brings in, and a sync reads far less each time. A cleared Bootcamp weak spot stays cleared on all your devices. The Calculator says when it is working. Play next works while shuffling. On Windows: PDFs are exported twice as sharp, and a pen writes with pressure. Plus many fixes from a review of the whole app.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.0.exe",
+  "sha256": "c1910f3d34851b6a6289d998a4cd34f5a9aaa9ae089ad279a79171948d774635"
 }
