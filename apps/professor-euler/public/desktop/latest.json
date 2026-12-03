@@ -1,6 +1,6 @@
 {
-  "version": "7.3.1",
-  "notes": "Professor Euler 7.3.1: the Arithmetic Bootcamp now speaks your language. Its tasks, worked solutions, memory notes and the names of the memory decks' parts are translated into all 22 languages of the app, with the formulas unchanged. On a small window, every shape name in the geometry dialog shows in full.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.1.exe",
-  "sha256": "c67f69d0eda1e4eb1c17abce844c399b601f55392f630ee1f7f55ade053cf01f"
+  "version": "7.3.2",
+  "notes": "Professor Euler 7.3.2: a long Google Drive sync goes on where it stopped. It saves what it has taken in every few seconds, so when the app is closed in the middle of a sync, the next start continues from there instead of beginning again.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.2.exe",
+  "sha256": "97bb4b2b154fffcb5255e931429f00ff409f1d3ef8bf1a662974080fbd95178f"
 }
