@@ -1,6 +1,6 @@
 {
-  "version": "7.3.0",
-  "notes": "Professor Euler 7.3.0: an open book or recording now takes what a Drive sync brings in, and a sync reads far less each time. A cleared Bootcamp weak spot stays cleared on all your devices. The Calculator says when it is working. Play next works while shuffling. On Windows: PDFs are exported twice as sharp, and a pen writes with pressure. Plus many fixes from a review of the whole app.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.0.exe",
-  "sha256": "c1910f3d34851b6a6289d998a4cd34f5a9aaa9ae089ad279a79171948d774635"
+  "version": "7.3.1",
+  "notes": "Professor Euler 7.3.1: the Arithmetic Bootcamp now speaks your language. Its tasks, worked solutions, memory notes and the names of the memory decks' parts are translated into all 22 languages of the app, with the formulas unchanged. On a small window, every shape name in the geometry dialog shows in full.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.1.exe",
+  "sha256": "c67f69d0eda1e4eb1c17abce844c399b601f55392f630ee1f7f55ade053cf01f"
 }
