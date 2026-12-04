@@ -1,6 +1,6 @@
 {
-  "version": "7.3.5",
-  "notes": "Professor Euler 7.3.5: every workbook of the Curriculum says which edition it is and the day that edition was published, on its row in the Curriculum and in About this document. The label \"Specially reviewed\" is gone.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.5.exe",
-  "sha256": "9a3892e2d7d5f299a4be170ab4636b29718f80e6371532d016769f0f8a920eca"
+  "version": "7.3.6",
+  "notes": "Professor Euler 7.3.6: AI grading always uses DeepSeek's newest Flash model with its reasoning switched on. Native DeepSeek and OpenRouter now follow each new Flash by themselves, and DeepInfra uses DeepSeek V4.1 Flash 1017. If you had kept OpenRouter's or DeepInfra's earlier default, the app moves you to the new one; a model you chose yourself stays.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.6.exe",
+  "sha256": "e301ded81977d014ae276fd064d2a034cc7c67db776435955b55bd6dbb6863e1"
 }
