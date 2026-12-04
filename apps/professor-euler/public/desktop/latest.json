@@ -1,6 +1,6 @@
 {
-  "version": "7.3.6",
-  "notes": "Professor Euler 7.3.6: AI grading always uses DeepSeek's newest Flash model with its reasoning switched on. Native DeepSeek and OpenRouter now follow each new Flash by themselves, and DeepInfra uses DeepSeek V4.1 Flash 1017. If you had kept OpenRouter's or DeepInfra's earlier default, the app moves you to the new one; a model you chose yourself stays.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.6.exe",
-  "sha256": "e301ded81977d014ae276fd064d2a034cc7c67db776435955b55bd6dbb6863e1"
+  "version": "7.3.7",
+  "notes": "Professor Euler 7.3.7: Google Drive sync tidies up in one go. Old copies of your files that no device needs any more used to leave Drive 200 at a time, so a long-used account showed the same 200 at every sync. Now a sync removes all of them, several at once, and afterwards looks again only once a day.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.7.exe",
+  "sha256": "50b13ba80b57c4438607c5e6b93096747ee13d7ac36858808a11095dee739481"
 }
