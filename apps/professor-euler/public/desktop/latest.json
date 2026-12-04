@@ -1,6 +1,6 @@
 {
-  "version": "7.3.4",
-  "notes": "Professor Euler 7.3.4: a large Google Drive sync no longer runs the app out of memory. A sync of many files kept every file it had brought in until it ended; now it keeps only a little, so a long sync goes through to the end.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.4.exe",
-  "sha256": "db4ddba321c44d1ac4905b9c80080a572460dcf869c3c5f29c290343fa1b3f35"
+  "version": "7.3.5",
+  "notes": "Professor Euler 7.3.5: every workbook of the Curriculum says which edition it is and the day that edition was published, on its row in the Curriculum and in About this document. The label \"Specially reviewed\" is gone.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.5.exe",
+  "sha256": "9a3892e2d7d5f299a4be170ab4636b29718f80e6371532d016769f0f8a920eca"
 }
