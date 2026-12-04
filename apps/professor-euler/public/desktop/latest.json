@@ -1,6 +1,6 @@
 {
-  "version": "7.3.3",
-  "notes": "Professor Euler 7.3.3: a Google Drive sync says what it is doing at every moment. Where the counts stand still, the line under the bar names the step, and the tidying up of Drive at the end says that your work is already synced and counts what it removes.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.3.exe",
-  "sha256": "75f8e36267b73a6337f2f747b91131a33bbce0c875ceb724bea9eec9ec17f779"
+  "version": "7.3.4",
+  "notes": "Professor Euler 7.3.4: a large Google Drive sync no longer runs the app out of memory. A sync of many files kept every file it had brought in until it ended; now it keeps only a little, so a long sync goes through to the end.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.4.exe",
+  "sha256": "db4ddba321c44d1ac4905b9c80080a572460dcf869c3c5f29c290343fa1b3f35"
 }
