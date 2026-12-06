@@ -1,6 +1,6 @@
 {
-  "version": "7.3.7",
-  "notes": "Professor Euler 7.3.7: Google Drive sync tidies up in one go. Old copies of your files that no device needs any more used to leave Drive 200 at a time, so a long-used account showed the same 200 at every sync. Now a sync removes all of them, several at once, and afterwards looks again only once a day.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.3.7.exe",
-  "sha256": "50b13ba80b57c4438607c5e6b93096747ee13d7ac36858808a11095dee739481"
+  "version": "7.4.0",
+  "notes": "Professor Euler 7.4.0: Google AI Studio is now available as a direct alternative beside DeepSeek, using Gemini 4 Hydrogen with thinking enabled. Settings > AI & grading is better organized with an Active AI setup summary, separate Direct providers and Multi-model gateways sections, and one configuration card per provider so models do not get mixed up.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.4.0.exe",
+  "sha256": "ce1c391deeefb8f0b342e43c4fb4b1e994a49b00581864f23c0ddaec16b18eca"
 }
