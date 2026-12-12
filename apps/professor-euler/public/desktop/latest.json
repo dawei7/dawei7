@@ -1,6 +1,6 @@
 {
-  "version": "8.1.0",
-  "notes": "Choose All or Mastery to start with the first exercise still needing full marks. Browse topics full screen, jump to any exercise from a numbered grid and track solved exercises and mastered kinds separately. Switch between your task, theory and linked worked examples without losing your sheet. Customize PDF and canvas paper independently, insert space and photos in notes, and compare submitted work with saved grading.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.1.0.exe",
-  "sha256": "a8dd19afeadead472666c06018f282011ceacc1a7cffa78b33db12036dc2ccc8"
+  "version": "8.2.0",
+  "notes": "Preview your next exercise in All or Mastery. Keep a worked example beside or above your exercise, scroll each independently and return to your place in Theory. Compare earlier grading attempts and go straight back to your work to revise it.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.2.0.exe",
+  "sha256": "c0f9f088662462c057ad6ac488ac0f90859a9686ec83eac2c19f842d45f932df"
 }
