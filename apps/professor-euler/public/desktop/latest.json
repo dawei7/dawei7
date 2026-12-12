@@ -1,6 +1,6 @@
 {
-  "version": "8.0.0",
-  "notes": "Version 8 brings six pens with saved presets, new drawing and ink editing tools, refreshed icons and themes, and clearer green marks for solved exercises. Switch between an exercise and its worked examples in supported workbooks. Try the timer or stopwatch with optional walking companions. The question mark now opens your choice of AI app. In-app Ask Euler chats are removed, including saved conversations. AI grading remains available.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.0.0.exe",
-  "sha256": "afa59ec1c024c5001fbc1e8315b6c4004c28a05eeda27ad1af760c9d8fec56b3"
+  "version": "8.1.0",
+  "notes": "Choose All or Mastery to start with the first exercise still needing full marks. Browse topics full screen, jump to any exercise from a numbered grid and track solved exercises and mastered kinds separately. Switch between your task, theory and linked worked examples without losing your sheet. Customize PDF and canvas paper independently, insert space and photos in notes, and compare submitted work with saved grading.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.1.0.exe",
+  "sha256": "a8dd19afeadead472666c06018f282011ceacc1a7cffa78b33db12036dc2ccc8"
 }
