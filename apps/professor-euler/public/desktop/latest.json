@@ -1,6 +1,6 @@
 {
-  "version": "7.4.0",
-  "notes": "Professor Euler 7.4.0: Google AI Studio is now available as a direct alternative beside DeepSeek, using Gemini 4 Hydrogen with thinking enabled. Settings > AI & grading is better organized with an Active AI setup summary, separate Direct providers and Multi-model gateways sections, and one configuration card per provider so models do not get mixed up.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-7.4.0.exe",
-  "sha256": "ce1c391deeefb8f0b342e43c4fb4b1e994a49b00581864f23c0ddaec16b18eca"
+  "version": "8.0.0",
+  "notes": "Version 8 brings six pens with saved presets, new drawing and ink editing tools, refreshed icons and themes, and clearer green marks for solved exercises. Switch between an exercise and its worked examples in supported workbooks. Try the timer or stopwatch with optional walking companions. The question mark now opens your choice of AI app. In-app Ask Euler chats are removed, including saved conversations. AI grading remains available.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.0.0.exe",
+  "sha256": "afa59ec1c024c5001fbc1e8315b6c4004c28a05eeda27ad1af760c9d8fec56b3"
 }
