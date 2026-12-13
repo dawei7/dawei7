@@ -1,6 +1,6 @@
 {
-  "version": "8.3.0",
-  "notes": "Open reviews and course exams directly from the course overview. Filter exercises, check mastery progress and zoom worked examples independently. Pin grading hints while revising, move your favorite pens and preview questions before sharing. Choose from five refreshed themes. This update selects Paper and 100% fine grain once. You can change both in Appearance.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.3.0.exe",
-  "sha256": "fd6540d55e7afae4631a6689d5aece69c9cb2af783474c7e89dec52bc5c19643"
+  "version": "8.5.0",
+  "notes": "Explore Euler Lens by level, course and unit. Rotate curves in space, vary parameters and follow derivations one step at a time. Bookmark a page or exercise with a note. This Windows update also includes read-only workbook PDFs, difficulty levels in the exercise grid, paper templates and new drawing tools.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.5.0.exe",
+  "sha256": "6dc6bbc64c9fbb91da2b8f4bac8ef4db075ef0e4f884e66ef37aa4c491c15ba1"
 }
