@@ -1,6 +1,6 @@
 {
-  "version": "8.2.0",
-  "notes": "Preview your next exercise in All or Mastery. Keep a worked example beside or above your exercise, scroll each independently and return to your place in Theory. Compare earlier grading attempts and go straight back to your work to revise it.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.2.0.exe",
-  "sha256": "c0f9f088662462c057ad6ac488ac0f90859a9686ec83eac2c19f842d45f932df"
+  "version": "8.3.0",
+  "notes": "Open reviews and course exams directly from the course overview. Filter exercises, check mastery progress and zoom worked examples independently. Pin grading hints while revising, move your favorite pens and preview questions before sharing. Choose from five refreshed themes. This update selects Paper and 100% fine grain once. You can change both in Appearance.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.3.0.exe",
+  "sha256": "fd6540d55e7afae4631a6689d5aece69c9cb2af783474c7e89dec52bc5c19643"
 }
