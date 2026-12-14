@@ -1,6 +1,6 @@
 {
-  "version": "8.6.0",
-  "notes": "Euler Lens now has 140 interactive studies, including 43 new ones on differential equations. Choose a unit to see each diagram once, or open a study from its workbook topic. Equations now use offline LaTeX as you drag a point or step through a calculation. We also corrected the height and distance shown for lines in space.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.6.0.exe",
-  "sha256": "096c407d65e7799f1594a7a775edad850ef3de0d78425fe1094c28d16debf4c3"
+  "version": "8.7.0",
+  "notes": "Euler Lens adds 62 interactive studies. Step through Bellman–Ford, Dijkstra and Floyd–Warshall on the same graph, explore a proof by induction with L-shaped tiles, or change the probabilities in Bayes’ theorem. Every topic in Introduction to Proofs and Discrete Mathematics now links to an illustration. We also improved the contrast of numbers in diagrams.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.7.0.exe",
+  "sha256": "42c5d9acffc2c05612737d6e4fb36111acd0e62ed35c677d00b3d1b192391d90"
 }
