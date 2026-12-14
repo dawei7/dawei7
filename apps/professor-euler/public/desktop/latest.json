@@ -1,6 +1,6 @@
 {
-  "version": "8.5.0",
-  "notes": "Explore Euler Lens by level, course and unit. Rotate curves in space, vary parameters and follow derivations one step at a time. Bookmark a page or exercise with a note. This Windows update also includes read-only workbook PDFs, difficulty levels in the exercise grid, paper templates and new drawing tools.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.5.0.exe",
-  "sha256": "6dc6bbc64c9fbb91da2b8f4bac8ef4db075ef0e4f884e66ef37aa4c491c15ba1"
+  "version": "8.6.0",
+  "notes": "Euler Lens now has 140 interactive studies, including 43 new ones on differential equations. Choose a unit to see each diagram once, or open a study from its workbook topic. Equations now use offline LaTeX as you drag a point or step through a calculation. We also corrected the height and distance shown for lines in space.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.6.0.exe",
+  "sha256": "096c407d65e7799f1594a7a775edad850ef3de0d78425fe1094c28d16debf4c3"
 }
