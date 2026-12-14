@@ -1,6 +1,6 @@
 {
-  "version": "8.7.0",
-  "notes": "Euler Lens adds 62 interactive studies. Step through Bellman–Ford, Dijkstra and Floyd–Warshall on the same graph, explore a proof by induction with L-shaped tiles, or change the probabilities in Bayes’ theorem. Every topic in Introduction to Proofs and Discrete Mathematics now links to an illustration. We also improved the contrast of numbers in diagrams.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.7.0.exe",
-  "sha256": "42c5d9acffc2c05612737d6e4fb36111acd0e62ed35c677d00b3d1b192391d90"
+  "version": "8.8.0",
+  "notes": "Try the graph algorithms yourself in Euler Lens. Change edge weights, choose a starting vertex and trace a walk. Compare it with a shortest route in Dijkstra or explore a negative cycle in Bellman–Ford. Tap a Floyd–Warshall matrix cell to see its route. Build a spanning tree in Kruskal and compare its weight with the minimum. Switch back to the algorithm to step through the same graph.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.8.0.exe",
+  "sha256": "3e4cb88bd6ee5270182231fe4613fa761eee267d75cb9e37aba33e4f05b2dfdf"
 }
