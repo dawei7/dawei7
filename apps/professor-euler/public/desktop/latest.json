@@ -1,6 +1,6 @@
 {
-  "version": "8.9.2",
-  "notes": "DeepInfra now uses DeepSeek-V4.1-Flash-1214 as its recommended grading model. If you saved the previous DeepInfra default, the app selects the new one automatically. Your other custom model choices stay unchanged. DeepSeek Native and OpenRouter continue to follow their providers’ latest Flash models.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.9.2.exe",
-  "sha256": "41e7d2e8fa87fc4a98ee84f6cae8dfc3fa29eca4356685183d8039130bc6df42"
+  "version": "8.10.0",
+  "notes": "Learn mathematics by doing mathematics.\n\nLook for Professor Euler’s new portrait against the Swiss Alps. The app keeps its familiar name on your device. The welcome screen and About now share the same motto in all 22 languages. About also includes an optional link to support development on Ko-fi. All app features remain free. Your AI provider’s charges are separate.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.10.0.exe",
+  "sha256": "c71b20582af29398f143602592dbdf3e9d0fe3ef70153738e3178e02d0daf71f"
 }

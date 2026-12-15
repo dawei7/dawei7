@@ -41,7 +41,12 @@ header.site {
   border-bottom: 1px solid var(--line);
 }
 
+.brand img { border-radius: 50%; }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  white-space: nowrap;
   color: var(--ink);
   text-decoration: none;
   font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
@@ -140,7 +145,7 @@ footer.site a { color: var(--ink-soft); }
   font-size: 0.95rem;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 950px) {
   .grid, .paths { grid-template-columns: 1fr; }
   .hero { padding-top: 2.6rem; }
   header.site { align-items: flex-start; flex-direction: column; gap: 0.6rem; }
