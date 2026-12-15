@@ -1,6 +1,6 @@
 {
-  "version": "8.9.1",
-  "notes": "External AI grading now sets the batch size by course. Send up to ten answers together in elementary algebra, up to five in calculus or introductory linear algebra, and one or two in proof-based courses. The same limits apply to practice, unit reviews and course exams. You can always send one answer at a time. If a reply skips an exercise, retry just that exercise.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.9.1.exe",
-  "sha256": "501ca32e7bc9ec49ef61e1799f45310221562cddc68f08b0c44f6a3df2257d36"
+  "version": "8.9.2",
+  "notes": "DeepInfra now uses DeepSeek-V4.1-Flash-1214 as its recommended grading model. If you saved the previous DeepInfra default, the app selects the new one automatically. Your other custom model choices stay unchanged. DeepSeek Native and OpenRouter continue to follow their providers’ latest Flash models.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.9.2.exe",
+  "sha256": "41e7d2e8fa87fc4a98ee84f6cae8dfc3fa29eca4356685183d8039130bc6df42"
 }
