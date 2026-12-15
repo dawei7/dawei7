@@ -15,12 +15,20 @@
   --accent-text: #005951;
   --companion: #8b4723;
   --grain: url("/paper-grain.png");
+  /* A 20px square stays sharp at normal zoom. Every fifth rule is a little stronger. */
+  --rule: rgb(0 89 81 / 9%);
+  --fifth: rgb(0 89 81 / 5%);
+  --graph:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(to right, var(--fifth) 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(to bottom, var(--fifth) 1px, transparent 1px) 0 0 / 100px 100px;
   --gutter: clamp(1.1rem, 3.2vw, 3rem);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg) var(--grain);
+  background: var(--graph), var(--grain) var(--bg);
   color: var(--ink);
   font: 400 1rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
   overflow-wrap: anywhere;
@@ -75,7 +83,7 @@ p { margin: .85rem 0 0; }
   grid-template-columns: 0.92fr 1.08fr;
   gap: var(--gutter);
   align-items: center;
-  background: var(--canvas) var(--grain);
+  background: var(--graph), var(--grain) var(--canvas);
   border-radius: 26px;
   padding-block: clamp(2rem,4.2vw,4rem);
 }
@@ -152,9 +160,9 @@ footer.site a { display: inline-block; padding-block: .45rem; }
   .card { padding: 1rem; }
 }
 @media (prefers-contrast: more) {
-  :root { --grain: none; --secondary: var(--ink); --muted: var(--ink); --line: var(--muted); }
+  :root { --graph: none; --grain: none; --secondary: var(--ink); --muted: var(--ink); --line: var(--muted); }
 }
 @media (forced-colors: active) {
-  :root { --grain: none; }
+  :root { --graph: none; --grain: none; }
   .button, .button-quiet { border-color: ButtonText; }
 }
