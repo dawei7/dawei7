@@ -1,6 +1,6 @@
 {
-  "version": "8.8.0",
-  "notes": "Try the graph algorithms yourself in Euler Lens. Change edge weights, choose a starting vertex and trace a walk. Compare it with a shortest route in Dijkstra or explore a negative cycle in Bellman–Ford. Tap a Floyd–Warshall matrix cell to see its route. Build a spanning tree in Kruskal and compare its weight with the minimum. Switch back to the algorithm to step through the same graph.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.8.0.exe",
-  "sha256": "3e4cb88bd6ee5270182231fe4613fa761eee267d75cb9e37aba33e4f05b2dfdf"
+  "version": "8.9.0",
+  "notes": "Mark practice answers as ready and send up to ten to your AI app in one PDF. If the reply skips an exercise, send just that one again. Unit reviews unlock after you master every topic. Pass a delayed review with 80% for unit mastery. For course mastery, earn 80% on each of the two exams. Submit at the end, pause grading and resume on this device. A pass saves your work and feedback. After a failed attempt, see your overall score and try again on fresh sheets.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.9.0.exe",
+  "sha256": "b8ac235292c35354d65ed81179aac3678a65d774af00264b98c320e96243a696"
 }
