@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico?v=810" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=810">
-  <link rel="stylesheet" href="style.css?v=810">
+  <link rel="stylesheet" href="/style.css?v=paper-1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,12 +42,13 @@
   ]
 }
   </script>
+  <meta name="theme-color" content="#f1ede3">
 </head>
 <body>
   <div class="wrap">
     <header class="site">
       <a class="brand" href="/"><img src="/logo.png" alt="" width="44" height="44">Professor Euler</a>
-      <nav>
+      <nav aria-label="Main">
         <a href="#curriculum">Curriculum</a>
         <a href="#community">Community</a>
         <a href="#windows">Windows</a>
@@ -57,47 +58,49 @@
       </nav>
     </header>
 
-    <main class="hero">
-      <p class="kicker">Free math practice for adults · Android and Windows</p>
-      <h1 style="font-size:clamp(1.8rem,7.2vw,4rem);text-wrap:balance">Learn mathematics by doing mathematics.</h1>
-      <p class="lede">Open a math workbook and solve a problem by hand. If you get stuck, put a worked example beside your solution. Ask your AI to check the step you’re unsure about, then try again.</p>
-      <p class="formula">e<sup>iπ</sup> + 1 = 0</p>
-      <div class="actions">
-        <a class="button" href="https://play.google.com/store/apps/details?id=com.mathn.tablet">Get it on Google Play</a>
-        <a class="button" href="https://euler.dawei7.com/desktop/Professor-Euler-8.10.0.exe">Download for Windows</a>
-        <a class="button-quiet" href="#curriculum">The curriculum</a>
+    <main>
+      <div class="hero">
+        <div>
+          <p class="kicker">Free math practice for adults</p>
+          <h1>Learn mathematics <span>by doing mathematics.</span></h1>
+          <p class="lede">Solve a problem by hand. Keep a worked example beside your page, ask your AI to check your reasoning, then try the next problem on your own.</p>
+          <div class="actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.mathn.tablet">Get it on Google Play</a>
+            <a class="button-quiet" href="https://euler.dawei7.com/desktop/Professor-Euler-8.10.0.exe">Download for Windows</a>
+          </div>
+        </div>
+        <a class="preview" href="/algebra-workspace.png">
+          <img src="/algebra-workspace.png" alt="An algebra problem beside a handwritten calculation and graph showing when a water tank reaches 150 litres." width="2560" height="1600" fetchpriority="high">
+          <span>View the algebra workspace at full size</span>
+        </a>
       </div>
-      <div style="margin-top: 20px;">
-        <a href="https://www.producthunt.com/products/professor-euler?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-professor-euler" target="_blank" rel="noopener noreferrer"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1346198&amp;theme=neutral&amp;t=1796572260809" alt="Professor Euler on Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-      </div>
-    </main>
 
     <section id="curriculum">
       <h2>The Professor Euler Curriculum</h2>
       <p class="lede">The curriculum map shows 132 published and planned courses from Grade 6 through master’s level. See what to study before a course and where it leads. Start with an available workbook or bring your own PDF.</p>
       <div class="grid">
         <article class="card">
-          <h2>Study a topic</h2>
+          <h3>Study a topic</h3>
           <p>Read the theory, then follow a worked example. Keep it open beside your own calculation and zoom in on the step you need.</p>
         </article>
         <article class="card">
-          <h2>Practice by hand</h2>
+          <h3>Practice by hand</h3>
           <p>Work through all the exercises or choose the mastery path. A laurel marks the required problems. Each one has its own writing sheet.</p>
         </article>
         <article class="card">
-          <h2>Choose a workbook</h2>
+          <h3>Choose a workbook</h3>
           <p>Available workbooks include Algebra 1, Geometry, Algebra 2 and Precalculus. Choose an English or German edition for your phone or tablet.</p>
         </article>
         <article class="card">
-          <h2>Explore a graph</h2>
+          <h3>Explore a graph</h3>
           <p>Use Euler Lens to see how a parameter changes a graph. Try the same function in the offline graphing calculator.</p>
         </article>
         <article class="card">
-          <h2>Check your reasoning</h2>
+          <h3>Check your reasoning</h3>
           <p>Ask your AI to check your handwritten solution step by step. Compare its feedback with the worked example. AI can make mistakes.</p>
         </article>
         <article class="card">
-          <h2>Review and take exams</h2>
+          <h3>Review and take exams</h3>
           <p>Solve each required exercise category for topic mastery. Return for a delayed unit review and take the course exams when you’re ready.</p>
         </article>
       </div>
@@ -116,6 +119,9 @@
       <p class="note">Every book in the library has its own post in #book-talk, and #app-feedback takes bugs, ideas and questions. The community is for adults, like the app. Discord’s terms and privacy policy apply there; the app sends nothing to Discord.</p>
       <div class="actions">
         <a class="button" href="https://discord.gg/Vpp8vscev5">Join on Discord</a>
+      </div>
+      <div class="badge">
+        <a href="https://www.producthunt.com/products/professor-euler?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-professor-euler" target="_blank" rel="noopener noreferrer"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1346198&amp;theme=neutral&amp;t=1796572260809" alt="Professor Euler on Product Hunt" width="250" height="54" /></a>
       </div>
     </section>
 
@@ -142,13 +148,15 @@
 
     <section>
       <h2>Made in Switzerland</h2>
-      <p class="lede">David Schmid built Professor Euler for the way he wants to study: keep the depth, and make the desk comfortable. Two fictional professors, Euler and Eulie, can keep you company while you work. Choose one or turn them off in the timer panel.</p>
+      <p class="lede">David Schmid built Professor Euler in Switzerland for adults who want to study mathematics independently. Two fictional professors, Euler and Eulie, can keep you company while you work. Choose one or turn them off in the timer panel.</p>
       <p id="support" class="note">If Professor Euler helps you study, you can leave David a tip on Ko-fi. It helps pay for the AI tools he uses to develop the app. All features stay free, and your own AI provider’s charges remain separate.</p>
       <div class="actions">
         <a class="button-quiet" href="https://ko-fi.com/professor_euler" target="_blank" rel="noopener noreferrer">Support Professor Euler on Ko-fi</a>
       </div>
-      <p class="note">Android 10 or later, on a phone or a tablet; a stylus is welcome, a finger works too. Questions: <a href="mailto:ai.professor.euler@gmail.com">ai.professor.euler@gmail.com</a>.</p>
+      <p class="note">Use a finger or a stylus on a phone or tablet running Android 10 or later. For questions, email <a href="mailto:ai.professor.euler@gmail.com">ai.professor.euler@gmail.com</a>.</p>
     </section>
+
+    </main>
 
     <footer class="site">
       <span>Professor Euler · David Schmid</span>
