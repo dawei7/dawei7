@@ -1,6 +1,6 @@
 {
-  "version": "8.10.1",
-  "notes": "Learn mathematics by doing mathematics.\n\nLook for Professor Euler’s red wax seal on a papyrus letter against a green chalkboard. The handwritten equation on the seal is Euler’s identity. Your books, handwriting and study progress stay where they are.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.10.1.exe",
-  "sha256": "34ad61b0d746e63a05bbb17ee5f60c168ab51c1f722d74f9bbb9d8325efa8770"
+  "version": "8.11.0",
+  "notes": "Exams and reviews now require 100%. Your work stays on this device, even after you pass. See your score for each exercise and retry missed questions one at a time. Unchanged answers with full marks keep their scores. Detailed feedback unlocks when you pass.\n\nOpen Music to listen to AI Bach, a free track by dawei7 created with Suno.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.11.0.exe",
+  "sha256": "72bbbff60395f424c8e537e43fe9dd6444d51c991eddc1d8b0f94b24dee87115"
 }
