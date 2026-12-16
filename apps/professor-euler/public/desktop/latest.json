@@ -1,6 +1,6 @@
 {
-  "version": "8.10.0",
-  "notes": "Learn mathematics by doing mathematics.\n\nLook for Professor Euler’s new portrait against the Swiss Alps. The app keeps its familiar name on your device. The welcome screen and About now share the same motto in all 22 languages. About also includes an optional link to support development on Ko-fi. All app features remain free. Your AI provider’s charges are separate.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.10.0.exe",
-  "sha256": "c71b20582af29398f143602592dbdf3e9d0fe3ef70153738e3178e02d0daf71f"
+  "version": "8.10.1",
+  "notes": "Learn mathematics by doing mathematics.\n\nLook for Professor Euler’s red wax seal on a papyrus letter against a green chalkboard. The handwritten equation on the seal is Euler’s identity. Your books, handwriting and study progress stay where they are.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.10.1.exe",
+  "sha256": "34ad61b0d746e63a05bbb17ee5f60c168ab51c1f722d74f9bbb9d8325efa8770"
 }
