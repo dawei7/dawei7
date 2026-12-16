@@ -1,6 +1,6 @@
 {
-  "version": "8.11.0",
-  "notes": "Exams and reviews now require 100%. Your work stays on this device, even after you pass. See your score for each exercise and retry missed questions one at a time. Unchanged answers with full marks keep their scores. Detailed feedback unlocks when you pass.\n\nOpen Music to listen to AI Bach, a free track by dawei7 created with Suno.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.11.0.exe",
-  "sha256": "72bbbff60395f424c8e537e43fe9dd6444d51c991eddc1d8b0f94b24dee87115"
+  "version": "8.12.0",
+  "notes": "Tap an exercise in a curriculum PDF and choose “Work on it” to open its sheet. Use the PDF button on the exercise desk to return to the printed page. Your handwriting stays on the sheet.\n\nFind a section in the searchable contents, follow links in the PDF and jump back to where you were. Use the question mark to ask about a selected area or up to five pages.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.12.0.exe",
+  "sha256": "741defa518d9bc47e57822d56bf27edc4fac09c6724350f1d95ed48f13746840"
 }
