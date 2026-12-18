@@ -166,3 +166,50 @@ footer.site a { display: inline-block; padding-block: .45rem; }
   :root { --graph: none; --grain: none; }
   .button, .button-quiet { border-color: ButtonText; }
 }
+
+/* A standalone place to start before installing the app. */
+.homepage-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem) var(--gutter);
+  border: 1px solid #005951;
+  border-radius: 20px;
+  background: #064f45;
+  color: #fffdf4;
+  text-decoration: none;
+}
+.homepage-showcase:hover { color: #fffdf4; background: #09463e; }
+.homepage-showcase-copy { display: grid; gap: .2rem; }
+.homepage-showcase-kicker {
+  color: #ffe2a7;
+  font: 650 .77rem/1.35 ui-monospace, Consolas, monospace;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.homepage-showcase strong { font-size: clamp(1.25rem, 2.35vw, 1.7rem); line-height: 1.2; }
+.homepage-showcase #homepage-showcase-description { max-width: 66ch; color: #edf5ef; }
+.homepage-showcase-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  width: max-content;
+  padding: .45rem .75rem;
+  border: 1px solid #c1d6c9;
+  border-radius: 999px;
+  font-size: .94rem;
+  font-weight: 650;
+}
+.homepage-showcase:hover .homepage-showcase-action { background: #fffdf4; color: #064f45; }
+@media (max-width: 35rem) {
+  .homepage-showcase { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+}
+@media (forced-colors: active) {
+  .homepage-showcase, .homepage-showcase:hover, .homepage-showcase-kicker,
+  .homepage-showcase #homepage-showcase-description, .homepage-showcase-action {
+    background: Canvas; color: LinkText; border-color: LinkText;
+  }
+}

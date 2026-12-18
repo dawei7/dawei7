@@ -1,4 +1,4 @@
-FROM ghcr.io/dawei7/professor-euler@sha256:2dca74d9a720b92c9d147be1ed850fd2dd1aa2fa4fa89faccd41c6099f52c68c AS algebra1_showcase_seed
+FROM ghcr.io/dawei7/professor-euler@sha256:403258679a767ba0979012390c55900ba23956890a9aadccde54d3f5762631d5 AS algebra1_showcase_seed
 
 FROM nginx:1.27-alpine
 
