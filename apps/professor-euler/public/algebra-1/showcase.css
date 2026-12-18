@@ -1,0 +1,41 @@
+/* Algebra 1 showcase uses the site's common colors, typography and spacing. */
+.showcase-intro { background: var(--graph), var(--grain) var(--canvas); }
+.showcase-intro h1 { font-size: clamp(1.85rem, 4vw, 3.1rem); }
+.showcase-intro > p:not(.kicker), .showcase-rights p { max-width: 69ch; }
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.workbook {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.workbook .kicker { margin-bottom: .45rem; }
+.workbook-description { color: var(--secondary); }
+.workbook table { width: 100%; margin-top: 1rem; border-collapse: collapse; }
+.workbook th, .workbook td { border-bottom: 1px solid var(--line); padding: .28rem .18rem; text-align: left; }
+.workbook thead th { padding-block: .45rem; color: var(--secondary); font-size: .86rem; }
+.workbook tbody th { font-weight: 600; }
+.workbook td, .workbook thead th:not(:first-child) { text-align: center; }
+.workbook tr:last-child td, .workbook tr:last-child th { border-bottom: 0; }
+.workbook .unavailable { color: var(--muted); font-size: .85rem; }
+.pdf-link {
+  display: inline-grid;
+  align-content: center;
+  min-width: 3.1rem;
+  min-height: 44px;
+  padding: .12rem .25rem;
+  font-weight: 650;
+}
+.pdf-link span { color: var(--secondary); font-size: .72rem; font-weight: 500; text-decoration: none; }
+.showcase-rights h2 { font-size: 1.15rem; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+@media (max-width: 50rem) { .showcase-grid { grid-template-columns: minmax(0, 1fr); } }
