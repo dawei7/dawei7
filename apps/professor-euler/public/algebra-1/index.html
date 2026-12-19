@@ -10,6 +10,25 @@
   <link rel="icon" href="/favicon.ico?v=811">
   <link rel="stylesheet" href="/style.css?v=paper-2">
   <link rel="stylesheet" href="/algebra-1/showcase.css?v=cc0-1">
+  <style>
+    .showcase-availability-panel { border: 1px solid var(--line); background: var(--surface); padding: 1rem clamp(.9rem, 3vw, 1.4rem); margin: .9rem 0 1.25rem; }
+    .showcase-availability-panel p { margin: 0; }
+    .showcase-availability-panel nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-top: .65rem; }
+    .showcase-availability-panel a { text-decoration: underline; text-underline-offset: .2em; }
+    .showcase-availability-panel label { display: inline-block; margin-right: .5rem; font-weight: 650; }
+    .showcase-availability-panel select { max-width: 100%; min-height: 2.75rem; padding: .35rem .55rem; border: 1px solid var(--secondary); border-radius: .25rem; background: var(--canvas); color: inherit; font: inherit; }
+    .showcase-availability-panel select:focus-visible, .showcase-availability-panel a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .showcase-availability-panel #showcase-language-control { margin-top: .65rem; }
+    .showcase-availability-panel #showcase-language-status { margin-top: .3rem; color: var(--secondary); }
+    .workbook .showcase-language-gloss { display: block; font-size: .76rem; font-weight: 400; color: var(--secondary); }
+    .workbook .unavailable { color: var(--secondary); }
+    .workbook tr[hidden] { display: none; }
+    @media (max-width: 27rem) {
+      .showcase-availability-panel label { display: block; margin: 0 0 .35rem; }
+      .showcase-availability-panel select { width: 100%; }
+      .workbook th, .workbook td { overflow-wrap: anywhere; }
+    }
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -23,7 +42,42 @@
         <h1 id="showcase-title">Algebra 1 workbook showcase</h1>
         <a class="showcase-license" href="#reuse"><span>CC0 1.0</span> Free to reuse, even commercially</a>
         <p>Pick a workbook, language and screen size. The PDFs include the full workbook, with worked examples, practice and solutions. No app or sign-in is required.</p>
-        <p><strong>Tablet</strong> is the wider edition. <strong>Phone</strong> is formatted for a narrow screen. Editions without a PDF link aren’t available here yet.</p>
+        <p><strong>Tablet</strong> is the wider edition. <strong>Phone</strong> is formatted for a narrow screen. “Not available” means this edition is not offered for download here.</p>
+      </section>
+      <section class="showcase-availability-panel" aria-labelledby="showcase-availability-heading">
+        <p id="showcase-availability-heading"><strong>30 PDFs available.</strong> Browse 22 languages across all four workbooks.</p>
+        <div id="showcase-language-control" hidden>
+          <label for="showcase-language">Filter by language</label>
+          <select id="showcase-language" aria-controls="workbook-1 workbook-2 workbook-3 workbook-4">
+            <option value="">All 22 languages</option>
+            <option value="en" lang="en" data-english="English">English</option>
+            <option value="de" lang="de" data-english="German">Deutsch</option>
+            <option value="ar" lang="ar" dir="rtl" data-english="Arabic">العربية</option>
+            <option value="es" lang="es" data-english="Spanish">Español</option>
+            <option value="fa" lang="fa" dir="rtl" data-english="Persian">فارسی</option>
+            <option value="fr" lang="fr" data-english="French">Français</option>
+            <option value="pt-BR" lang="pt-BR" data-english="Portuguese (Brazil)">Português (Brasil)</option>
+            <option value="tr" lang="tr" data-english="Turkish">Türkçe</option>
+            <option value="he" lang="he" dir="rtl" data-english="Hebrew">עברית</option>
+            <option value="hi" lang="hi" data-english="Hindi">हिन्दी</option>
+            <option value="id" lang="id" data-english="Indonesian">Bahasa Indonesia</option>
+            <option value="it" lang="it" data-english="Italian">italiano</option>
+            <option value="ja" lang="ja" data-english="Japanese">日本語</option>
+            <option value="ko" lang="ko" data-english="Korean">한국어</option>
+            <option value="nl" lang="nl" data-english="Dutch">Nederlands</option>
+            <option value="pl" lang="pl" data-english="Polish">polski</option>
+            <option value="ru" lang="ru" data-english="Russian">русский</option>
+            <option value="th" lang="th" data-english="Thai">ไทย</option>
+            <option value="uk" lang="uk" data-english="Ukrainian">українська</option>
+            <option value="vi" lang="vi" data-english="Vietnamese">Tiếng Việt</option>
+            <option value="zh-Hans" lang="zh-Hans" data-english="Chinese (Simplified)">中文（简体）</option>
+            <option value="zh-Hant" lang="zh-Hant" data-english="Chinese (Traditional)">中文（繁體）</option>
+          </select>
+          <p id="showcase-language-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <nav aria-label="Jump to a workbook">
+<a href="#workbook-1">Workbook 1</a> <a href="#workbook-2">Workbook 2</a> <a href="#workbook-3">Workbook 3</a> <a href="#workbook-4">Workbook 4</a>
+        </nav>
       </section>
       <div class="showcase-grid" aria-label="Algebra 1 workbooks">
       <article class="workbook" id="workbook-1" aria-labelledby="title-1">
@@ -33,7 +87,30 @@
         <table>
           <caption class="visually-hidden">Workbook 1: language and PDF layout</caption>
           <thead><tr><th scope="col">Language</th><th scope="col">Tablet</th><th scope="col">Phone</th></tr></thead>
-          <tbody><tr><th scope="row"><span lang="en">English</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, English, 1.2 MB">PDF<span>1.2 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, English, 1.3 MB">PDF<span>1.3 MB</span></a></td></tr><tr><th scope="row"><span lang="de">Deutsch</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-de.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, German, 1.2 MB">PDF<span>1.2 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-de-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, German, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr><tr><th scope="row"><span lang="ar" dir="rtl">العربية</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-ar.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Arabic, 1.5 MB">PDF<span>1.5 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-ar-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Arabic, 1.6 MB">PDF<span>1.6 MB</span></a></td></tr><tr><th scope="row"><span lang="es">Español</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-es.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Spanish, 1.2 MB">PDF<span>1.2 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-es-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Spanish, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr><tr><th scope="row"><span lang="fa" dir="rtl">فارسی</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-fa.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Persian, 1.5 MB">PDF<span>1.5 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-fa-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Persian, 1.6 MB">PDF<span>1.6 MB</span></a></td></tr><tr><th scope="row"><span lang="fr">Français</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-fr.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, French, 1.3 MB">PDF<span>1.3 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-fr-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, French, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr><tr><th scope="row"><span lang="pt-BR">Português (Brasil)</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-pt-BR.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Brazilian Portuguese, 1.2 MB">PDF<span>1.2 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-pt-BR-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Brazilian Portuguese, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr><tr><th scope="row"><span lang="tr">Türkçe</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-tr.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Turkish, 1.2 MB">PDF<span>1.2 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-tr-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Turkish, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr><tr><th scope="row"><span lang="nl">Nederlands</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-nl.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Dutch, 1.0 MB">PDF<span>1.0 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB1-nl-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Dutch, 1.1 MB">PDF<span>1.1 MB</span></a></td></tr></tbody>
+          <tbody>
+            <tr data-showcase-locale="en"><th scope="row"><span lang="en">English</span></th><td data-layout="tablet"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB1.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, English, 1.2 MB">PDF<span>1.2 MB</span></a></td><td data-layout="phone"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB1-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, English, 1.3 MB">PDF<span>1.3 MB</span></a></td></tr>
+            <tr data-showcase-locale="de"><th scope="row"><span lang="de">Deutsch</span><small class="showcase-language-gloss">German</small></th><td data-layout="tablet"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB1-de.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, German, 1.2 MB">PDF<span>1.2 MB</span></a></td><td data-layout="phone"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB1-de-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, German, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr>
+            <tr data-showcase-locale="ar"><th scope="row"><span lang="ar" dir="rtl">العربية</span><small class="showcase-language-gloss">Arabic</small></th><td data-layout="tablet"><a hreflang="ar" class="pdf-link" href="/algebra-1/files/ALG1-WB1-ar.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Arabic, 1.5 MB">PDF<span>1.5 MB</span></a></td><td data-layout="phone"><a hreflang="ar" class="pdf-link" href="/algebra-1/files/ALG1-WB1-ar-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Arabic, 1.6 MB">PDF<span>1.6 MB</span></a></td></tr>
+            <tr data-showcase-locale="es"><th scope="row"><span lang="es">Español</span><small class="showcase-language-gloss">Spanish</small></th><td data-layout="tablet"><a hreflang="es" class="pdf-link" href="/algebra-1/files/ALG1-WB1-es.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Spanish, 1.2 MB">PDF<span>1.2 MB</span></a></td><td data-layout="phone"><a hreflang="es" class="pdf-link" href="/algebra-1/files/ALG1-WB1-es-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Spanish, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr>
+            <tr data-showcase-locale="fa"><th scope="row"><span lang="fa" dir="rtl">فارسی</span><small class="showcase-language-gloss">Persian</small></th><td data-layout="tablet"><a hreflang="fa" class="pdf-link" href="/algebra-1/files/ALG1-WB1-fa.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Persian, 1.5 MB">PDF<span>1.5 MB</span></a></td><td data-layout="phone"><a hreflang="fa" class="pdf-link" href="/algebra-1/files/ALG1-WB1-fa-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Persian, 1.6 MB">PDF<span>1.6 MB</span></a></td></tr>
+            <tr data-showcase-locale="fr"><th scope="row"><span lang="fr">Français</span><small class="showcase-language-gloss">French</small></th><td data-layout="tablet"><a hreflang="fr" class="pdf-link" href="/algebra-1/files/ALG1-WB1-fr.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, French, 1.3 MB">PDF<span>1.3 MB</span></a></td><td data-layout="phone"><a hreflang="fr" class="pdf-link" href="/algebra-1/files/ALG1-WB1-fr-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, French, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr>
+            <tr data-showcase-locale="pt-BR"><th scope="row"><span lang="pt-BR">Português (Brasil)</span><small class="showcase-language-gloss">Portuguese (Brazil)</small></th><td data-layout="tablet"><a hreflang="pt-BR" class="pdf-link" href="/algebra-1/files/ALG1-WB1-pt-BR.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Brazilian Portuguese, 1.2 MB">PDF<span>1.2 MB</span></a></td><td data-layout="phone"><a hreflang="pt-BR" class="pdf-link" href="/algebra-1/files/ALG1-WB1-pt-BR-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Brazilian Portuguese, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr>
+            <tr data-showcase-locale="tr"><th scope="row"><span lang="tr">Türkçe</span><small class="showcase-language-gloss">Turkish</small></th><td data-layout="tablet"><a hreflang="tr" class="pdf-link" href="/algebra-1/files/ALG1-WB1-tr.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Turkish, 1.2 MB">PDF<span>1.2 MB</span></a></td><td data-layout="phone"><a hreflang="tr" class="pdf-link" href="/algebra-1/files/ALG1-WB1-tr-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Turkish, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr>
+            <tr data-showcase-locale="he"><th scope="row"><span lang="he" dir="rtl">עברית</span><small class="showcase-language-gloss">Hebrew</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="hi"><th scope="row"><span lang="hi">हिन्दी</span><small class="showcase-language-gloss">Hindi</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="id"><th scope="row"><span lang="id">Bahasa Indonesia</span><small class="showcase-language-gloss">Indonesian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="it"><th scope="row"><span lang="it">italiano</span><small class="showcase-language-gloss">Italian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ja"><th scope="row"><span lang="ja">日本語</span><small class="showcase-language-gloss">Japanese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ko"><th scope="row"><span lang="ko">한국어</span><small class="showcase-language-gloss">Korean</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="nl"><th scope="row"><span lang="nl">Nederlands</span><small class="showcase-language-gloss">Dutch</small></th><td data-layout="tablet"><a hreflang="nl" class="pdf-link" href="/algebra-1/files/ALG1-WB1-nl.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 1, Dutch, 1.0 MB">PDF<span>1.0 MB</span></a></td><td data-layout="phone"><a hreflang="nl" class="pdf-link" href="/algebra-1/files/ALG1-WB1-nl-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 1, Dutch, 1.1 MB">PDF<span>1.1 MB</span></a></td></tr>
+            <tr data-showcase-locale="pl"><th scope="row"><span lang="pl">polski</span><small class="showcase-language-gloss">Polish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ru"><th scope="row"><span lang="ru">русский</span><small class="showcase-language-gloss">Russian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="th"><th scope="row"><span lang="th">ไทย</span><small class="showcase-language-gloss">Thai</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="uk"><th scope="row"><span lang="uk">українська</span><small class="showcase-language-gloss">Ukrainian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="vi"><th scope="row"><span lang="vi">Tiếng Việt</span><small class="showcase-language-gloss">Vietnamese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="zh-Hans"><th scope="row"><span lang="zh-Hans">中文（简体）</span><small class="showcase-language-gloss">Chinese (Simplified)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="zh-Hant"><th scope="row"><span lang="zh-Hant">中文（繁體）</span><small class="showcase-language-gloss">Chinese (Traditional)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+          </tbody>
         </table>
       </article>
       <article class="workbook" id="workbook-2" aria-labelledby="title-2">
@@ -43,7 +120,30 @@
         <table>
           <caption class="visually-hidden">Workbook 2: language and PDF layout</caption>
           <thead><tr><th scope="col">Language</th><th scope="col">Tablet</th><th scope="col">Phone</th></tr></thead>
-          <tbody><tr><th scope="row"><span lang="en">English</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB2.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 2, English, 2.6 MB">PDF<span>2.6 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB2-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 2, English, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr><tr><th scope="row"><span lang="de">Deutsch</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB2-de.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 2, German, 2.7 MB">PDF<span>2.7 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB2-de-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 2, German, 3.0 MB">PDF<span>3.0 MB</span></a></td></tr><tr><th scope="row"><span lang="ar" dir="rtl">العربية</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="es">Español</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="fa" dir="rtl">فارسی</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="fr">Français</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="pt-BR">Português (Brasil)</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="tr">Türkçe</span></th><td colspan="2" class="unavailable">Not yet available</td></tr></tbody>
+          <tbody>
+            <tr data-showcase-locale="en"><th scope="row"><span lang="en">English</span></th><td data-layout="tablet"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB2.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 2, English, 2.6 MB">PDF<span>2.6 MB</span></a></td><td data-layout="phone"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB2-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 2, English, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr>
+            <tr data-showcase-locale="de"><th scope="row"><span lang="de">Deutsch</span><small class="showcase-language-gloss">German</small></th><td data-layout="tablet"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB2-de.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 2, German, 2.7 MB">PDF<span>2.7 MB</span></a></td><td data-layout="phone"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB2-de-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 2, German, 3.0 MB">PDF<span>3.0 MB</span></a></td></tr>
+            <tr data-showcase-locale="ar"><th scope="row"><span lang="ar" dir="rtl">العربية</span><small class="showcase-language-gloss">Arabic</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="es"><th scope="row"><span lang="es">Español</span><small class="showcase-language-gloss">Spanish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="fa"><th scope="row"><span lang="fa" dir="rtl">فارسی</span><small class="showcase-language-gloss">Persian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="fr"><th scope="row"><span lang="fr">Français</span><small class="showcase-language-gloss">French</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="pt-BR"><th scope="row"><span lang="pt-BR">Português (Brasil)</span><small class="showcase-language-gloss">Portuguese (Brazil)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="tr"><th scope="row"><span lang="tr">Türkçe</span><small class="showcase-language-gloss">Turkish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="he"><th scope="row"><span lang="he" dir="rtl">עברית</span><small class="showcase-language-gloss">Hebrew</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="hi"><th scope="row"><span lang="hi">हिन्दी</span><small class="showcase-language-gloss">Hindi</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="id"><th scope="row"><span lang="id">Bahasa Indonesia</span><small class="showcase-language-gloss">Indonesian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="it"><th scope="row"><span lang="it">italiano</span><small class="showcase-language-gloss">Italian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ja"><th scope="row"><span lang="ja">日本語</span><small class="showcase-language-gloss">Japanese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ko"><th scope="row"><span lang="ko">한국어</span><small class="showcase-language-gloss">Korean</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="nl"><th scope="row"><span lang="nl">Nederlands</span><small class="showcase-language-gloss">Dutch</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="pl"><th scope="row"><span lang="pl">polski</span><small class="showcase-language-gloss">Polish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ru"><th scope="row"><span lang="ru">русский</span><small class="showcase-language-gloss">Russian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="th"><th scope="row"><span lang="th">ไทย</span><small class="showcase-language-gloss">Thai</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="uk"><th scope="row"><span lang="uk">українська</span><small class="showcase-language-gloss">Ukrainian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="vi"><th scope="row"><span lang="vi">Tiếng Việt</span><small class="showcase-language-gloss">Vietnamese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="zh-Hans"><th scope="row"><span lang="zh-Hans">中文（简体）</span><small class="showcase-language-gloss">Chinese (Simplified)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="zh-Hant"><th scope="row"><span lang="zh-Hant">中文（繁體）</span><small class="showcase-language-gloss">Chinese (Traditional)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+          </tbody>
         </table>
       </article>
       <article class="workbook" id="workbook-3" aria-labelledby="title-3">
@@ -53,7 +153,30 @@
         <table>
           <caption class="visually-hidden">Workbook 3: language and PDF layout</caption>
           <thead><tr><th scope="col">Language</th><th scope="col">Tablet</th><th scope="col">Phone</th></tr></thead>
-          <tbody><tr><th scope="row"><span lang="en">English</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB3.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 3, English, 2.4 MB">PDF<span>2.4 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB3-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 3, English, 2.7 MB">PDF<span>2.7 MB</span></a></td></tr><tr><th scope="row"><span lang="de">Deutsch</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB3-de.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 3, German, 2.5 MB">PDF<span>2.5 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB3-de-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 3, German, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr><tr><th scope="row"><span lang="ar" dir="rtl">العربية</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="es">Español</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="fa" dir="rtl">فارسی</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="fr">Français</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="pt-BR">Português (Brasil)</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="tr">Türkçe</span></th><td colspan="2" class="unavailable">Not yet available</td></tr></tbody>
+          <tbody>
+            <tr data-showcase-locale="en"><th scope="row"><span lang="en">English</span></th><td data-layout="tablet"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB3.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 3, English, 2.4 MB">PDF<span>2.4 MB</span></a></td><td data-layout="phone"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB3-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 3, English, 2.7 MB">PDF<span>2.7 MB</span></a></td></tr>
+            <tr data-showcase-locale="de"><th scope="row"><span lang="de">Deutsch</span><small class="showcase-language-gloss">German</small></th><td data-layout="tablet"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB3-de.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 3, German, 2.5 MB">PDF<span>2.5 MB</span></a></td><td data-layout="phone"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB3-de-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 3, German, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr>
+            <tr data-showcase-locale="ar"><th scope="row"><span lang="ar" dir="rtl">العربية</span><small class="showcase-language-gloss">Arabic</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="es"><th scope="row"><span lang="es">Español</span><small class="showcase-language-gloss">Spanish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="fa"><th scope="row"><span lang="fa" dir="rtl">فارسی</span><small class="showcase-language-gloss">Persian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="fr"><th scope="row"><span lang="fr">Français</span><small class="showcase-language-gloss">French</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="pt-BR"><th scope="row"><span lang="pt-BR">Português (Brasil)</span><small class="showcase-language-gloss">Portuguese (Brazil)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="tr"><th scope="row"><span lang="tr">Türkçe</span><small class="showcase-language-gloss">Turkish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="he"><th scope="row"><span lang="he" dir="rtl">עברית</span><small class="showcase-language-gloss">Hebrew</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="hi"><th scope="row"><span lang="hi">हिन्दी</span><small class="showcase-language-gloss">Hindi</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="id"><th scope="row"><span lang="id">Bahasa Indonesia</span><small class="showcase-language-gloss">Indonesian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="it"><th scope="row"><span lang="it">italiano</span><small class="showcase-language-gloss">Italian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ja"><th scope="row"><span lang="ja">日本語</span><small class="showcase-language-gloss">Japanese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ko"><th scope="row"><span lang="ko">한국어</span><small class="showcase-language-gloss">Korean</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="nl"><th scope="row"><span lang="nl">Nederlands</span><small class="showcase-language-gloss">Dutch</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="pl"><th scope="row"><span lang="pl">polski</span><small class="showcase-language-gloss">Polish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ru"><th scope="row"><span lang="ru">русский</span><small class="showcase-language-gloss">Russian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="th"><th scope="row"><span lang="th">ไทย</span><small class="showcase-language-gloss">Thai</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="uk"><th scope="row"><span lang="uk">українська</span><small class="showcase-language-gloss">Ukrainian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="vi"><th scope="row"><span lang="vi">Tiếng Việt</span><small class="showcase-language-gloss">Vietnamese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="zh-Hans"><th scope="row"><span lang="zh-Hans">中文（简体）</span><small class="showcase-language-gloss">Chinese (Simplified)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="zh-Hant"><th scope="row"><span lang="zh-Hant">中文（繁體）</span><small class="showcase-language-gloss">Chinese (Traditional)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+          </tbody>
         </table>
       </article>
       <article class="workbook" id="workbook-4" aria-labelledby="title-4">
@@ -63,7 +186,30 @@
         <table>
           <caption class="visually-hidden">Workbook 4: language and PDF layout</caption>
           <thead><tr><th scope="col">Language</th><th scope="col">Tablet</th><th scope="col">Phone</th></tr></thead>
-          <tbody><tr><th scope="row"><span lang="en">English</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB4.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 4, English, 2.5 MB">PDF<span>2.5 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB4-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 4, English, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr><tr><th scope="row"><span lang="de">Deutsch</span></th><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB4-de.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 4, German, 2.6 MB">PDF<span>2.6 MB</span></a></td><td><a class="pdf-link" href="/algebra-1/files/ALG1-WB4-de-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 4, German, 2.9 MB">PDF<span>2.9 MB</span></a></td></tr><tr><th scope="row"><span lang="ar" dir="rtl">العربية</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="es">Español</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="fa" dir="rtl">فارسی</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="fr">Français</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="pt-BR">Português (Brasil)</span></th><td colspan="2" class="unavailable">Not yet available</td></tr><tr><th scope="row"><span lang="tr">Türkçe</span></th><td colspan="2" class="unavailable">Not yet available</td></tr></tbody>
+          <tbody>
+            <tr data-showcase-locale="en"><th scope="row"><span lang="en">English</span></th><td data-layout="tablet"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB4.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 4, English, 2.5 MB">PDF<span>2.5 MB</span></a></td><td data-layout="phone"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB4-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 4, English, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr>
+            <tr data-showcase-locale="de"><th scope="row"><span lang="de">Deutsch</span><small class="showcase-language-gloss">German</small></th><td data-layout="tablet"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB4-de.pdf?v=cc0-1" aria-label="Tablet PDF, Workbook 4, German, 2.6 MB">PDF<span>2.6 MB</span></a></td><td data-layout="phone"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB4-de-phone.pdf?v=cc0-1" aria-label="Phone PDF, Workbook 4, German, 2.9 MB">PDF<span>2.9 MB</span></a></td></tr>
+            <tr data-showcase-locale="ar"><th scope="row"><span lang="ar" dir="rtl">العربية</span><small class="showcase-language-gloss">Arabic</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="es"><th scope="row"><span lang="es">Español</span><small class="showcase-language-gloss">Spanish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="fa"><th scope="row"><span lang="fa" dir="rtl">فارسی</span><small class="showcase-language-gloss">Persian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="fr"><th scope="row"><span lang="fr">Français</span><small class="showcase-language-gloss">French</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="pt-BR"><th scope="row"><span lang="pt-BR">Português (Brasil)</span><small class="showcase-language-gloss">Portuguese (Brazil)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="tr"><th scope="row"><span lang="tr">Türkçe</span><small class="showcase-language-gloss">Turkish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="he"><th scope="row"><span lang="he" dir="rtl">עברית</span><small class="showcase-language-gloss">Hebrew</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="hi"><th scope="row"><span lang="hi">हिन्दी</span><small class="showcase-language-gloss">Hindi</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="id"><th scope="row"><span lang="id">Bahasa Indonesia</span><small class="showcase-language-gloss">Indonesian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="it"><th scope="row"><span lang="it">italiano</span><small class="showcase-language-gloss">Italian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ja"><th scope="row"><span lang="ja">日本語</span><small class="showcase-language-gloss">Japanese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ko"><th scope="row"><span lang="ko">한국어</span><small class="showcase-language-gloss">Korean</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="nl"><th scope="row"><span lang="nl">Nederlands</span><small class="showcase-language-gloss">Dutch</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="pl"><th scope="row"><span lang="pl">polski</span><small class="showcase-language-gloss">Polish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="ru"><th scope="row"><span lang="ru">русский</span><small class="showcase-language-gloss">Russian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="th"><th scope="row"><span lang="th">ไทย</span><small class="showcase-language-gloss">Thai</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="uk"><th scope="row"><span lang="uk">українська</span><small class="showcase-language-gloss">Ukrainian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="vi"><th scope="row"><span lang="vi">Tiếng Việt</span><small class="showcase-language-gloss">Vietnamese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="zh-Hans"><th scope="row"><span lang="zh-Hans">中文（简体）</span><small class="showcase-language-gloss">Chinese (Simplified)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+            <tr data-showcase-locale="zh-Hant"><th scope="row"><span lang="zh-Hant">中文（繁體）</span><small class="showcase-language-gloss">Chinese (Traditional)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
+          </tbody>
         </table>
       </article>
       </div>
@@ -79,5 +225,31 @@
       <a href="/">Back to Professor Euler</a>
     </footer>
   </div>
+  <script>
+    (() => {
+      const control = document.getElementById('showcase-language-control');
+      const filter = document.getElementById('showcase-language');
+      const status = document.getElementById('showcase-language-status');
+      const rows = [...document.querySelectorAll('[data-showcase-locale]')];
+      if (!control || !filter || !status || !rows.length) return;
+      function showLanguage() {
+        if (!filter.value) {
+          rows.forEach(row => { row.hidden = false; });
+          status.textContent = 'Showing all 22 languages.';
+          return;
+        }
+        rows.forEach(row => { row.hidden = row.dataset.showcaseLocale !== filter.value; });
+        const visible = rows.filter(row => !row.hidden);
+        const available = visible.reduce((count, row) => count + row.querySelectorAll('.pdf-link').length, 0);
+        const name = filter.selectedOptions[0].dataset.english;
+        status.textContent = available === 0
+          ? 'Showing ' + name + '. No PDF downloads on this showcase.'
+          : 'Showing ' + name + '. ' + available + ' of 8 PDF editions available.';
+      }
+      filter.addEventListener('change', showLanguage);
+      showLanguage();
+      control.hidden = false;
+    })();
+  </script>
 </body>
 </html>
