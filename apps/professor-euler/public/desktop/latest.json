@@ -1,6 +1,6 @@
 {
-  "version": "8.12.0",
-  "notes": "Tap an exercise in a curriculum PDF and choose “Work on it” to open its sheet. Use the PDF button on the exercise desk to return to the printed page. Your handwriting stays on the sheet.\n\nFind a section in the searchable contents, follow links in the PDF and jump back to where you were. Use the question mark to ask about a selected area or up to five pages.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.12.0.exe",
-  "sha256": "741defa518d9bc47e57822d56bf27edc4fac09c6724350f1d95ed48f13746840"
+  "version": "8.12.2",
+  "notes": "Look for the red wax seal in the Start menu and on the taskbar. The English window title is now Math Books: Professor Euler. The Start menu shortcut is still called Professor Euler.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.12.2.exe",
+  "sha256": "00b3cc343f101f5c7378af8d42b459524e66cf859ecc7ee92ee9a147bbd51ab3"
 }
