@@ -49,14 +49,15 @@ header.site, footer.site {
   padding: 1.25rem 0;
 }
 .brand {
-  font-size: 1.2rem;
-  font-weight: 650;
-  color: var(--ink);
+  flex-wrap: nowrap;
+  font: 1.125rem/1.1 Georgia, serif;
+  color: var(--accent-text);
   text-decoration: none;
   letter-spacing: -.025em;
   gap: .65rem;
 }
-.brand img { border-radius: 50%; }
+.brand img { flex: none; }
+.brand strong { display: block; font-size: 1.55rem; }
 nav { gap: 0 .25rem; }
 nav a {
   color: var(--secondary);
