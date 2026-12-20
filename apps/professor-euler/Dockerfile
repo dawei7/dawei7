@@ -8,6 +8,27 @@ RUN apk add --no-cache curl unzip \
  && test "$(find . -mindepth 1 | wc -l)" -eq 54 \
  && sha256sum -c /tmp/showcase-pdfs.sha256
 
+FROM alpine:3.22 AS library
+RUN apk add --no-cache curl unzip python3
+WORKDIR /library
+COPY first-workbooks.sha256 ./
+RUN curl -fLsS --retry 3 -o /tmp/books.zip https://github.com/dawei7/dawei7/releases/download/first-workbooks-en-1/first-workbooks.zip \
+ && echo '71986402fefe0ce51c8095c1decdd1647884852bae58b3eb4ec3dfeb45377dc2  /tmp/books.zip' | sha256sum -c - \
+ && mkdir -p /site/workbooks/files && cd /site/workbooks/files \
+ && unzip -q /tmp/books.zip \
+ && test "$(find . -mindepth 1 | wc -l)" -eq "$(wc -l < /library/first-workbooks.sha256)" \
+ && sha256sum -c /library/first-workbooks.sha256
+# Bundle the PDF.js viewer locally. No learner requests go to a third party.
+RUN curl -fLsS --retry 3 -o /tmp/pdfjs.tgz https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.4.624.tgz \
+ && echo '5c387457cd03cc2e7b9c9b1ed642e8148d1ba44c3b8e5b5b771526feb24b61b9  /tmp/pdfjs.tgz' | sha256sum -c - \
+ && mkdir -p /site/workbooks/pdfjs \
+ && tar -xzf /tmp/pdfjs.tgz package/build/pdf.min.mjs package/build/pdf.worker.min.mjs package/LICENSE \
+ && cp package/LICENSE /site/workbooks/pdfjs/LICENSE.txt \
+ && cp package/build/pdf.min.mjs /site/workbooks/pdfjs/pdf.js \
+ && cp package/build/pdf.worker.min.mjs /site/workbooks/pdfjs/worker.js
+COPY workbooks.json library.py showcase-pdfs.sha256 ./
+RUN python3 library.py /site
+
 FROM nginx:1.27-alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
@@ -22,6 +43,7 @@ RUN apk add --no-cache curl \
  && apk del curl
 
 COPY --from=showcase /pdfs/ /usr/share/nginx/html/algebra-1/files/
+COPY --from=library /site/ /usr/share/nginx/html/
 RUN --mount=type=bind,source=showcase-pdfs.sha256,target=/tmp/showcase-pdfs.sha256,readonly \
     test "$(find /usr/share/nginx/html/algebra-1/files -maxdepth 1 -type f | wc -l)" -eq 54 \
  && cd /usr/share/nginx/html/algebra-1/files \
