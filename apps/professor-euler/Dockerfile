@@ -17,7 +17,8 @@ RUN curl -fLsS --retry 3 -o /tmp/books.zip https://github.com/dawei7/dawei7/rele
  && mkdir -p /site/workbooks/files && cd /site/workbooks/files \
  && unzip -q /tmp/books.zip \
  && test "$(find . -mindepth 1 | wc -l)" -eq "$(wc -l < /library/first-workbooks.sha256)" \
- && sha256sum -c /library/first-workbooks.sha256
+ && sha256sum -c /library/first-workbooks.sha256 \
+ && chmod 0644 ./*.pdf
 # Bundle the PDF.js viewer locally. No learner requests go to a third party.
 RUN curl -fLsS --retry 3 -o /tmp/pdfjs.tgz https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.4.624.tgz \
  && echo '5c387457cd03cc2e7b9c9b1ed642e8148d1ba44c3b8e5b5b771526feb24b61b9  /tmp/pdfjs.tgz' | sha256sum -c - \
@@ -48,5 +49,12 @@ RUN --mount=type=bind,source=showcase-pdfs.sha256,target=/tmp/showcase-pdfs.sha2
     test "$(find /usr/share/nginx/html/algebra-1/files -maxdepth 1 -type f | wc -l)" -eq 54 \
  && cd /usr/share/nginx/html/algebra-1/files \
  && sha256sum -c /tmp/showcase-pdfs.sha256
+
+# Check permissions with the same account as the nginx workers.
+USER nginx
+RUN --mount=type=bind,source=first-workbooks.sha256,target=/tmp/first-workbooks.sha256,readonly \
+    cd /usr/share/nginx/html/workbooks/files \
+ && sha256sum -c /tmp/first-workbooks.sha256
+USER root
 
 EXPOSE 8080
