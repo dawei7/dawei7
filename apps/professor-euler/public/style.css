@@ -171,7 +171,7 @@ footer.site a { display: inline-block; padding-block: .45rem; }
 /* A standalone place to start before installing the app. */
 .homepage-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 16% auto;
   align-items: center;
   gap: .75rem 1.5rem;
   margin-bottom: 1rem;
@@ -190,7 +190,12 @@ footer.site a { display: inline-block; padding-block: .45rem; }
   letter-spacing: .07em;
   text-transform: uppercase;
 }
-.homepage-showcase strong { font-size: clamp(1.25rem, 2.35vw, 1.7rem); line-height: 1.2; }
+.homepage-showcase strong { font: normal clamp(1.85rem, 3.15vw, 2.6rem)/1.17 Georgia, serif; letter-spacing: -.035em; }
+.homepage-showcase .collection-graph { width: 100%; max-height: 115px; }
+@media (max-width: 60rem) {
+  .homepage-showcase { grid-template-columns: minmax(0, 1fr) auto; }
+  .homepage-showcase .collection-graph { display: none; }
+}
 .homepage-showcase #homepage-showcase-description { max-width: 66ch; color: #edf5ef; }
 .homepage-showcase-action {
   display: inline-flex;

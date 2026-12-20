@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Algebra 1 Workbook Showcase | Math Books: Professor Euler</title>
+  <title>Free Algebra 1 Workbooks with Solutions | Math Books: Professor Euler</title>
   <meta name="description" content="Download, print, adapt and share Professor Euler Algebra 1 workbooks for free. Choose a workbook, language and tablet or phone layout.">
   <meta name="theme-color" content="#f1ede3">
   <link rel="canonical" href="https://euler.dawei7.com/algebra-1/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://euler.dawei7.com/algebra-1/">
-  <meta property="og:title" content="Algebra 1 Workbook Showcase | Math Books: Professor Euler">
+  <meta property="og:title" content="Free Algebra 1 Workbooks | Math Books: Professor Euler">
   <meta property="og:image" content="https://euler.dawei7.com/professor-euler.jpg?v=seal-1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,248 +18,394 @@
   <link rel="icon" href="/favicon.ico?v=seal-1" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=seal-1">
   <link rel="stylesheet" href="/style.css?v=seal-1">
-  <link rel="stylesheet" href="/algebra-1/showcase.css?v=free-3">
-  <style>
-    .showcase-availability-panel { border: 1px solid var(--line); background: var(--surface); padding: 1rem clamp(.9rem, 3vw, 1.4rem); margin: .9rem 0 1.25rem; }
-    .showcase-availability-panel p { margin: 0; }
-    .showcase-availability-panel nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-top: .65rem; }
-    .showcase-availability-panel a { text-decoration: underline; text-underline-offset: .2em; }
-    .showcase-availability-panel label { display: inline-block; margin-right: .5rem; font-weight: 650; }
-    .showcase-availability-panel select { max-width: 100%; min-height: 2.75rem; padding: .35rem .55rem; border: 1px solid var(--secondary); border-radius: .25rem; background: var(--canvas); color: inherit; font: inherit; }
-    .showcase-availability-panel select:focus-visible, .showcase-availability-panel a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .showcase-availability-panel #showcase-language-control { margin-top: .65rem; }
-    .showcase-availability-panel #showcase-language-status { margin-top: .3rem; color: var(--secondary); }
-    .workbook .showcase-language-gloss { display: block; font-size: .76rem; font-weight: 400; color: var(--secondary); }
-    .workbook .unavailable { color: var(--secondary); }
-    .workbook tr[hidden] { display: none; }
-    @media (max-width: 27rem) {
-      .showcase-availability-panel label { display: block; margin: 0 0 .35rem; }
-      .showcase-availability-panel select { width: 100%; }
-      .workbook th, .workbook td { overflow-wrap: anywhere; }
-    }
-  </style>
+<link rel="stylesheet" href="/algebra-1/showcase.css?v=desk-1">
 </head>
-<body>
+<body class="algebra">
+  <a href="#workbooks" class="skip">Skip to workbooks</a>
   <div class="wrap">
     <header class="site">
       <a class="brand" href="/"><img src="/logo.png?v=seal-1" alt="" width="60" height="60"><span>Math Books: <strong>Professor Euler</strong></span></a>
-      <nav aria-label="Main"><a href="/#curriculum">Curriculum</a></nav>
+      <nav aria-label="Main">
+        <a href="#workbooks">Workbooks</a><a href="#reuse">Reuse</a><a class="app-link" href="#app">Get the app <span aria-hidden="true">↘</span></a>
+      </nav>
     </header>
     <main>
-      <section class="showcase-intro" aria-labelledby="showcase-title">
-        <p class="kicker">Professor Euler curriculum · Grade 9</p>
-        <h1 id="showcase-title">Algebra 1 workbook showcase</h1>
-        <a class="showcase-license" href="#reuse"><span>Free to share</span> Do not charge for these materials</a>
-        <p>Pick a workbook, language and screen size. The PDFs include the full workbook, with worked examples, practice and solutions. No app or sign-in is required.</p>
-        <p><strong>Tablet</strong> is the wider edition. <strong>Phone</strong> is formatted for a narrow screen. “Not available” means this edition is not offered for download here.</p>
-      </section>
-      <section class="showcase-availability-panel" aria-labelledby="showcase-availability-heading">
-        <p id="showcase-availability-heading"><strong>54 PDFs available.</strong> Browse 22 languages across all four workbooks.</p>
-        <div id="showcase-language-control" hidden>
-          <label for="showcase-language">Filter by language</label>
-          <select id="showcase-language" aria-controls="workbook-1 workbook-2 workbook-3 workbook-4">
-            <option value="">All 22 languages</option>
-            <option value="en" lang="en" data-english="English">English</option>
-            <option value="de" lang="de" data-english="German">Deutsch</option>
-            <option value="ar" lang="ar" dir="rtl" data-english="Arabic">العربية</option>
-            <option value="es" lang="es" data-english="Spanish">Español</option>
-            <option value="fa" lang="fa" dir="rtl" data-english="Persian">فارسی</option>
-            <option value="fr" lang="fr" data-english="French">Français</option>
-            <option value="pt-BR" lang="pt-BR" data-english="Portuguese (Brazil)">Português (Brasil)</option>
-            <option value="tr" lang="tr" data-english="Turkish">Türkçe</option>
-            <option value="he" lang="he" dir="rtl" data-english="Hebrew">עברית</option>
-            <option value="hi" lang="hi" data-english="Hindi">हिन्दी</option>
-            <option value="id" lang="id" data-english="Indonesian">Bahasa Indonesia</option>
-            <option value="it" lang="it" data-english="Italian">italiano</option>
-            <option value="ja" lang="ja" data-english="Japanese">日本語</option>
-            <option value="ko" lang="ko" data-english="Korean">한국어</option>
-            <option value="nl" lang="nl" data-english="Dutch">Nederlands</option>
-            <option value="pl" lang="pl" data-english="Polish">polski</option>
-            <option value="ru" lang="ru" data-english="Russian">русский</option>
-            <option value="th" lang="th" data-english="Thai">ไทย</option>
-            <option value="uk" lang="uk" data-english="Ukrainian">українська</option>
-            <option value="vi" lang="vi" data-english="Vietnamese">Tiếng Việt</option>
-            <option value="zh-Hans" lang="zh-Hans" data-english="Chinese (Simplified)">中文（简体）</option>
-            <option value="zh-Hant" lang="zh-Hant" data-english="Chinese (Traditional)">中文（繁體）</option>
-          </select>
-          <p id="showcase-language-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="intro">
+        <div class="pitch">
+          <p class="eyebrow">Free workbook collection &nbsp; / &nbsp; Grade 9</p>
+          <h1>Algebra 1<svg viewBox="0 0 360 21" aria-hidden="true"><path d="M4 15Q124 -2 352 9Q144 5 64 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"/></svg></h1>
+          <p class="standfirst">Four complete workbooks. <strong>2,910 exercises</strong> with solutions. Start with a simple equation and work your way up to quadratics.</p>
+          <div class="actions">
+            <a class="button" href="#workbooks">Choose a workbook <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#app">Explore the app</a>
+          </div>
+          <p class="distinction">The free PDFs are for reading and printing. <a href="#app">Math Canvas and AI grading</a> are available in the Professor Euler app.</p>
         </div>
-        <nav aria-label="Jump to a workbook">
-<a href="#workbook-1">Workbook 1</a> <a href="#workbook-2">Workbook 2</a> <a href="#workbook-3">Workbook 3</a> <a href="#workbook-4">Workbook 4</a>
-        </nav>
-      </section>
-      <div class="showcase-grid" aria-label="Algebra 1 workbooks">
-      <article class="workbook" id="workbook-1" aria-labelledby="title-1">
-        <p class="kicker">Workbook 1</p>
-        <h2 id="title-1">Foundations and Linear Equations</h2>
-        <p class="workbook-description">Build fluency with expressions and equations, then apply it to real situations.</p>
-        <table>
-          <caption class="visually-hidden">Workbook 1: language and PDF layout</caption>
-          <thead><tr><th scope="col">Language</th><th scope="col">Tablet</th><th scope="col">Phone</th></tr></thead>
-          <tbody>
-            <tr data-showcase-locale="en"><th scope="row"><span lang="en">English</span></th><td data-layout="tablet"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB1.pdf?v=free-3" aria-label="Tablet PDF, Workbook 1, English, 1.3 MB">PDF<span>1.3 MB</span></a></td><td data-layout="phone"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB1-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 1, English, 1.5 MB">PDF<span>1.5 MB</span></a></td></tr>
-            <tr data-showcase-locale="de"><th scope="row"><span lang="de">Deutsch</span><small class="showcase-language-gloss">German</small></th><td data-layout="tablet"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB1-de.pdf?v=free-3" aria-label="Tablet PDF, Workbook 1, German, 1.4 MB">PDF<span>1.4 MB</span></a></td><td data-layout="phone"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB1-de-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 1, German, 1.5 MB">PDF<span>1.5 MB</span></a></td></tr>
-            <tr data-showcase-locale="ar"><th scope="row"><span lang="ar" dir="rtl">العربية</span><small class="showcase-language-gloss">Arabic</small></th><td data-layout="tablet"><a hreflang="ar" class="pdf-link" href="/algebra-1/files/ALG1-WB1-ar.pdf?v=free-3" aria-label="Tablet PDF, Workbook 1, Arabic, 1.7 MB">PDF<span>1.7 MB</span></a></td><td data-layout="phone"><a hreflang="ar" class="pdf-link" href="/algebra-1/files/ALG1-WB1-ar-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 1, Arabic, 1.8 MB">PDF<span>1.8 MB</span></a></td></tr>
-            <tr data-showcase-locale="es"><th scope="row"><span lang="es">Español</span><small class="showcase-language-gloss">Spanish</small></th><td data-layout="tablet"><a hreflang="es" class="pdf-link" href="/algebra-1/files/ALG1-WB1-es.pdf?v=free-3" aria-label="Tablet PDF, Workbook 1, Spanish, 1.4 MB">PDF<span>1.4 MB</span></a></td><td data-layout="phone"><a hreflang="es" class="pdf-link" href="/algebra-1/files/ALG1-WB1-es-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 1, Spanish, 1.5 MB">PDF<span>1.5 MB</span></a></td></tr>
-            <tr data-showcase-locale="fa"><th scope="row"><span lang="fa" dir="rtl">فارسی</span><small class="showcase-language-gloss">Persian</small></th><td data-layout="tablet"><a hreflang="fa" class="pdf-link" href="/algebra-1/files/ALG1-WB1-fa.pdf?v=free-3" aria-label="Tablet PDF, Workbook 1, Persian, 1.7 MB">PDF<span>1.7 MB</span></a></td><td data-layout="phone"><a hreflang="fa" class="pdf-link" href="/algebra-1/files/ALG1-WB1-fa-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 1, Persian, 1.8 MB">PDF<span>1.8 MB</span></a></td></tr>
-            <tr data-showcase-locale="fr"><th scope="row"><span lang="fr">Français</span><small class="showcase-language-gloss">French</small></th><td data-layout="tablet"><a hreflang="fr" class="pdf-link" href="/algebra-1/files/ALG1-WB1-fr.pdf?v=free-3" aria-label="Tablet PDF, Workbook 1, French, 1.4 MB">PDF<span>1.4 MB</span></a></td><td data-layout="phone"><a hreflang="fr" class="pdf-link" href="/algebra-1/files/ALG1-WB1-fr-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 1, French, 1.6 MB">PDF<span>1.6 MB</span></a></td></tr>
-            <tr data-showcase-locale="pt-BR"><th scope="row"><span lang="pt-BR">Português (Brasil)</span><small class="showcase-language-gloss">Portuguese (Brazil)</small></th><td data-layout="tablet"><a hreflang="pt-BR" class="pdf-link" href="/algebra-1/files/ALG1-WB1-pt-BR.pdf?v=free-3" aria-label="Tablet PDF, Workbook 1, Brazilian Portuguese, 1.4 MB">PDF<span>1.4 MB</span></a></td><td data-layout="phone"><a hreflang="pt-BR" class="pdf-link" href="/algebra-1/files/ALG1-WB1-pt-BR-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 1, Brazilian Portuguese, 1.5 MB">PDF<span>1.5 MB</span></a></td></tr>
-            <tr data-showcase-locale="tr"><th scope="row"><span lang="tr">Türkçe</span><small class="showcase-language-gloss">Turkish</small></th><td data-layout="tablet"><a hreflang="tr" class="pdf-link" href="/algebra-1/files/ALG1-WB1-tr.pdf?v=free-3" aria-label="Tablet PDF, Workbook 1, Turkish, 1.4 MB">PDF<span>1.4 MB</span></a></td><td data-layout="phone"><a hreflang="tr" class="pdf-link" href="/algebra-1/files/ALG1-WB1-tr-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 1, Turkish, 1.5 MB">PDF<span>1.5 MB</span></a></td></tr>
-            <tr data-showcase-locale="he"><th scope="row"><span lang="he" dir="rtl">עברית</span><small class="showcase-language-gloss">Hebrew</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="hi"><th scope="row"><span lang="hi">हिन्दी</span><small class="showcase-language-gloss">Hindi</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="id"><th scope="row"><span lang="id">Bahasa Indonesia</span><small class="showcase-language-gloss">Indonesian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="it"><th scope="row"><span lang="it">italiano</span><small class="showcase-language-gloss">Italian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ja"><th scope="row"><span lang="ja">日本語</span><small class="showcase-language-gloss">Japanese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ko"><th scope="row"><span lang="ko">한국어</span><small class="showcase-language-gloss">Korean</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="nl"><th scope="row"><span lang="nl">Nederlands</span><small class="showcase-language-gloss">Dutch</small></th><td data-layout="tablet"><a hreflang="nl" class="pdf-link" href="/algebra-1/files/ALG1-WB1-nl.pdf?v=free-3" aria-label="Tablet PDF, Workbook 1, Dutch, 1.3 MB">PDF<span>1.3 MB</span></a></td><td data-layout="phone"><a hreflang="nl" class="pdf-link" href="/algebra-1/files/ALG1-WB1-nl-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 1, Dutch, 1.4 MB">PDF<span>1.4 MB</span></a></td></tr>
-            <tr data-showcase-locale="pl"><th scope="row"><span lang="pl">polski</span><small class="showcase-language-gloss">Polish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ru"><th scope="row"><span lang="ru">русский</span><small class="showcase-language-gloss">Russian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="th"><th scope="row"><span lang="th">ไทย</span><small class="showcase-language-gloss">Thai</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="uk"><th scope="row"><span lang="uk">українська</span><small class="showcase-language-gloss">Ukrainian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="vi"><th scope="row"><span lang="vi">Tiếng Việt</span><small class="showcase-language-gloss">Vietnamese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="zh-Hans"><th scope="row"><span lang="zh-Hans">中文（简体）</span><small class="showcase-language-gloss">Chinese (Simplified)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="zh-Hant"><th scope="row"><span lang="zh-Hant">中文（繁體）</span><small class="showcase-language-gloss">Chinese (Traditional)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-          </tbody>
-        </table>
-      </article>
-      <article class="workbook" id="workbook-2" aria-labelledby="title-2">
-        <p class="kicker">Workbook 2</p>
-        <h2 id="title-2">Inequalities, Functions and Linear Graphs</h2>
-        <p class="workbook-description">Solve inequalities, read functions and use graphs to describe linear relationships.</p>
-        <table>
-          <caption class="visually-hidden">Workbook 2: language and PDF layout</caption>
-          <thead><tr><th scope="col">Language</th><th scope="col">Tablet</th><th scope="col">Phone</th></tr></thead>
-          <tbody>
-            <tr data-showcase-locale="en"><th scope="row"><span lang="en">English</span></th><td data-layout="tablet"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB2.pdf?v=free-3" aria-label="Tablet PDF, Workbook 2, English, 2.7 MB">PDF<span>2.7 MB</span></a></td><td data-layout="phone"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB2-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 2, English, 3.0 MB">PDF<span>3.0 MB</span></a></td></tr>
-            <tr data-showcase-locale="de"><th scope="row"><span lang="de">Deutsch</span><small class="showcase-language-gloss">German</small></th><td data-layout="tablet"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB2-de.pdf?v=free-3" aria-label="Tablet PDF, Workbook 2, German, 2.8 MB">PDF<span>2.8 MB</span></a></td><td data-layout="phone"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB2-de-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 2, German, 3.1 MB">PDF<span>3.1 MB</span></a></td></tr>
-            <tr data-showcase-locale="ar"><th scope="row"><span lang="ar" dir="rtl">العربية</span><small class="showcase-language-gloss">Arabic</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="es"><th scope="row"><span lang="es">Español</span><small class="showcase-language-gloss">Spanish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="fa"><th scope="row"><span lang="fa" dir="rtl">فارسی</span><small class="showcase-language-gloss">Persian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="fr"><th scope="row"><span lang="fr">Français</span><small class="showcase-language-gloss">French</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="pt-BR"><th scope="row"><span lang="pt-BR">Português (Brasil)</span><small class="showcase-language-gloss">Portuguese (Brazil)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="tr"><th scope="row"><span lang="tr">Türkçe</span><small class="showcase-language-gloss">Turkish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="he"><th scope="row"><span lang="he" dir="rtl">עברית</span><small class="showcase-language-gloss">Hebrew</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="hi"><th scope="row"><span lang="hi">हिन्दी</span><small class="showcase-language-gloss">Hindi</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="id"><th scope="row"><span lang="id">Bahasa Indonesia</span><small class="showcase-language-gloss">Indonesian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="it"><th scope="row"><span lang="it">italiano</span><small class="showcase-language-gloss">Italian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ja"><th scope="row"><span lang="ja">日本語</span><small class="showcase-language-gloss">Japanese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ko"><th scope="row"><span lang="ko">한국어</span><small class="showcase-language-gloss">Korean</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="nl"><th scope="row"><span lang="nl">Nederlands</span><small class="showcase-language-gloss">Dutch</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="pl"><th scope="row"><span lang="pl">polski</span><small class="showcase-language-gloss">Polish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ru"><th scope="row"><span lang="ru">русский</span><small class="showcase-language-gloss">Russian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="th"><th scope="row"><span lang="th">ไทย</span><small class="showcase-language-gloss">Thai</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="uk"><th scope="row"><span lang="uk">українська</span><small class="showcase-language-gloss">Ukrainian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="vi"><th scope="row"><span lang="vi">Tiếng Việt</span><small class="showcase-language-gloss">Vietnamese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="zh-Hans"><th scope="row"><span lang="zh-Hans">中文（简体）</span><small class="showcase-language-gloss">Chinese (Simplified)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="zh-Hant"><th scope="row"><span lang="zh-Hant">中文（繁體）</span><small class="showcase-language-gloss">Chinese (Traditional)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-          </tbody>
-        </table>
-      </article>
-      <article class="workbook" id="workbook-3" aria-labelledby="title-3">
-        <p class="kicker">Workbook 3</p>
-        <h2 id="title-3">Data, Systems and Exponential Functions</h2>
-        <p class="workbook-description">Interpret data, solve systems and model repeated change.</p>
-        <table>
-          <caption class="visually-hidden">Workbook 3: language and PDF layout</caption>
-          <thead><tr><th scope="col">Language</th><th scope="col">Tablet</th><th scope="col">Phone</th></tr></thead>
-          <tbody>
-            <tr data-showcase-locale="en"><th scope="row"><span lang="en">English</span></th><td data-layout="tablet"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB3.pdf?v=free-3" aria-label="Tablet PDF, Workbook 3, English, 2.5 MB">PDF<span>2.5 MB</span></a></td><td data-layout="phone"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB3-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 3, English, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr>
-            <tr data-showcase-locale="de"><th scope="row"><span lang="de">Deutsch</span><small class="showcase-language-gloss">German</small></th><td data-layout="tablet"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB3-de.pdf?v=free-3" aria-label="Tablet PDF, Workbook 3, German, 2.6 MB">PDF<span>2.6 MB</span></a></td><td data-layout="phone"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB3-de-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 3, German, 2.9 MB">PDF<span>2.9 MB</span></a></td></tr>
-            <tr data-showcase-locale="ar"><th scope="row"><span lang="ar" dir="rtl">العربية</span><small class="showcase-language-gloss">Arabic</small></th><td data-layout="tablet"><a hreflang="ar" class="pdf-link" href="/algebra-1/files/ALG1-WB3-ar.pdf?v=free-3" aria-label="Tablet PDF, Workbook 3, Arabic, 3.1 MB">PDF<span>3.1 MB</span></a></td><td data-layout="phone"><a hreflang="ar" class="pdf-link" href="/algebra-1/files/ALG1-WB3-ar-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 3, Arabic, 3.3 MB">PDF<span>3.3 MB</span></a></td></tr>
-            <tr data-showcase-locale="es"><th scope="row"><span lang="es">Español</span><small class="showcase-language-gloss">Spanish</small></th><td data-layout="tablet"><a hreflang="es" class="pdf-link" href="/algebra-1/files/ALG1-WB3-es.pdf?v=free-3" aria-label="Tablet PDF, Workbook 3, Spanish, 2.5 MB">PDF<span>2.5 MB</span></a></td><td data-layout="phone"><a hreflang="es" class="pdf-link" href="/algebra-1/files/ALG1-WB3-es-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 3, Spanish, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr>
-            <tr data-showcase-locale="fa"><th scope="row"><span lang="fa" dir="rtl">فارسی</span><small class="showcase-language-gloss">Persian</small></th><td data-layout="tablet"><a hreflang="fa" class="pdf-link" href="/algebra-1/files/ALG1-WB3-fa.pdf?v=free-3" aria-label="Tablet PDF, Workbook 3, Persian, 3.0 MB">PDF<span>3.0 MB</span></a></td><td data-layout="phone"><a hreflang="fa" class="pdf-link" href="/algebra-1/files/ALG1-WB3-fa-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 3, Persian, 3.2 MB">PDF<span>3.2 MB</span></a></td></tr>
-            <tr data-showcase-locale="fr"><th scope="row"><span lang="fr">Français</span><small class="showcase-language-gloss">French</small></th><td data-layout="tablet"><a hreflang="fr" class="pdf-link" href="/algebra-1/files/ALG1-WB3-fr.pdf?v=free-3" aria-label="Tablet PDF, Workbook 3, French, 2.6 MB">PDF<span>2.6 MB</span></a></td><td data-layout="phone"><a hreflang="fr" class="pdf-link" href="/algebra-1/files/ALG1-WB3-fr-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 3, French, 2.9 MB">PDF<span>2.9 MB</span></a></td></tr>
-            <tr data-showcase-locale="pt-BR"><th scope="row"><span lang="pt-BR">Português (Brasil)</span><small class="showcase-language-gloss">Portuguese (Brazil)</small></th><td data-layout="tablet"><a hreflang="pt-BR" class="pdf-link" href="/algebra-1/files/ALG1-WB3-pt-BR.pdf?v=free-3" aria-label="Tablet PDF, Workbook 3, Brazilian Portuguese, 2.5 MB">PDF<span>2.5 MB</span></a></td><td data-layout="phone"><a hreflang="pt-BR" class="pdf-link" href="/algebra-1/files/ALG1-WB3-pt-BR-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 3, Brazilian Portuguese, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr>
-            <tr data-showcase-locale="tr"><th scope="row"><span lang="tr">Türkçe</span><small class="showcase-language-gloss">Turkish</small></th><td data-layout="tablet"><a hreflang="tr" class="pdf-link" href="/algebra-1/files/ALG1-WB3-tr.pdf?v=free-3" aria-label="Tablet PDF, Workbook 3, Turkish, 2.5 MB">PDF<span>2.5 MB</span></a></td><td data-layout="phone"><a hreflang="tr" class="pdf-link" href="/algebra-1/files/ALG1-WB3-tr-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 3, Turkish, 2.8 MB">PDF<span>2.8 MB</span></a></td></tr>
-            <tr data-showcase-locale="he"><th scope="row"><span lang="he" dir="rtl">עברית</span><small class="showcase-language-gloss">Hebrew</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="hi"><th scope="row"><span lang="hi">हिन्दी</span><small class="showcase-language-gloss">Hindi</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="id"><th scope="row"><span lang="id">Bahasa Indonesia</span><small class="showcase-language-gloss">Indonesian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="it"><th scope="row"><span lang="it">italiano</span><small class="showcase-language-gloss">Italian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ja"><th scope="row"><span lang="ja">日本語</span><small class="showcase-language-gloss">Japanese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ko"><th scope="row"><span lang="ko">한국어</span><small class="showcase-language-gloss">Korean</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="nl"><th scope="row"><span lang="nl">Nederlands</span><small class="showcase-language-gloss">Dutch</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="pl"><th scope="row"><span lang="pl">polski</span><small class="showcase-language-gloss">Polish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ru"><th scope="row"><span lang="ru">русский</span><small class="showcase-language-gloss">Russian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="th"><th scope="row"><span lang="th">ไทย</span><small class="showcase-language-gloss">Thai</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="uk"><th scope="row"><span lang="uk">українська</span><small class="showcase-language-gloss">Ukrainian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="vi"><th scope="row"><span lang="vi">Tiếng Việt</span><small class="showcase-language-gloss">Vietnamese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="zh-Hans"><th scope="row"><span lang="zh-Hans">中文（简体）</span><small class="showcase-language-gloss">Chinese (Simplified)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="zh-Hant"><th scope="row"><span lang="zh-Hant">中文（繁體）</span><small class="showcase-language-gloss">Chinese (Traditional)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-          </tbody>
-        </table>
-      </article>
-      <article class="workbook" id="workbook-4" aria-labelledby="title-4">
-        <p class="kicker">Workbook 4</p>
-        <h2 id="title-4">Polynomials, Factoring, Quadratics and Radicals</h2>
-        <p class="workbook-description">Work with polynomials and radicals, factor expressions and solve quadratic equations.</p>
-        <table>
-          <caption class="visually-hidden">Workbook 4: language and PDF layout</caption>
-          <thead><tr><th scope="col">Language</th><th scope="col">Tablet</th><th scope="col">Phone</th></tr></thead>
-          <tbody>
-            <tr data-showcase-locale="en"><th scope="row"><span lang="en">English</span></th><td data-layout="tablet"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB4.pdf?v=free-3" aria-label="Tablet PDF, Workbook 4, English, 2.7 MB">PDF<span>2.7 MB</span></a></td><td data-layout="phone"><a hreflang="en" class="pdf-link" href="/algebra-1/files/ALG1-WB4-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 4, English, 2.9 MB">PDF<span>2.9 MB</span></a></td></tr>
-            <tr data-showcase-locale="de"><th scope="row"><span lang="de">Deutsch</span><small class="showcase-language-gloss">German</small></th><td data-layout="tablet"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB4-de.pdf?v=free-3" aria-label="Tablet PDF, Workbook 4, German, 2.8 MB">PDF<span>2.8 MB</span></a></td><td data-layout="phone"><a hreflang="de" class="pdf-link" href="/algebra-1/files/ALG1-WB4-de-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 4, German, 3.1 MB">PDF<span>3.1 MB</span></a></td></tr>
-            <tr data-showcase-locale="ar"><th scope="row"><span lang="ar" dir="rtl">العربية</span><small class="showcase-language-gloss">Arabic</small></th><td data-layout="tablet"><a hreflang="ar" class="pdf-link" href="/algebra-1/files/ALG1-WB4-ar.pdf?v=free-3" aria-label="Tablet PDF, Workbook 4, Arabic, 3.2 MB">PDF<span>3.2 MB</span></a></td><td data-layout="phone"><a hreflang="ar" class="pdf-link" href="/algebra-1/files/ALG1-WB4-ar-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 4, Arabic, 3.4 MB">PDF<span>3.4 MB</span></a></td></tr>
-            <tr data-showcase-locale="es"><th scope="row"><span lang="es">Español</span><small class="showcase-language-gloss">Spanish</small></th><td data-layout="tablet"><a hreflang="es" class="pdf-link" href="/algebra-1/files/ALG1-WB4-es.pdf?v=free-3" aria-label="Tablet PDF, Workbook 4, Spanish, 2.6 MB">PDF<span>2.6 MB</span></a></td><td data-layout="phone"><a hreflang="es" class="pdf-link" href="/algebra-1/files/ALG1-WB4-es-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 4, Spanish, 2.9 MB">PDF<span>2.9 MB</span></a></td></tr>
-            <tr data-showcase-locale="fa"><th scope="row"><span lang="fa" dir="rtl">فارسی</span><small class="showcase-language-gloss">Persian</small></th><td data-layout="tablet"><a hreflang="fa" class="pdf-link" href="/algebra-1/files/ALG1-WB4-fa.pdf?v=free-3" aria-label="Tablet PDF, Workbook 4, Persian, 3.1 MB">PDF<span>3.1 MB</span></a></td><td data-layout="phone"><a hreflang="fa" class="pdf-link" href="/algebra-1/files/ALG1-WB4-fa-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 4, Persian, 3.3 MB">PDF<span>3.3 MB</span></a></td></tr>
-            <tr data-showcase-locale="fr"><th scope="row"><span lang="fr">Français</span><small class="showcase-language-gloss">French</small></th><td data-layout="tablet"><a hreflang="fr" class="pdf-link" href="/algebra-1/files/ALG1-WB4-fr.pdf?v=free-3" aria-label="Tablet PDF, Workbook 4, French, 2.7 MB">PDF<span>2.7 MB</span></a></td><td data-layout="phone"><a hreflang="fr" class="pdf-link" href="/algebra-1/files/ALG1-WB4-fr-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 4, French, 3.0 MB">PDF<span>3.0 MB</span></a></td></tr>
-            <tr data-showcase-locale="pt-BR"><th scope="row"><span lang="pt-BR">Português (Brasil)</span><small class="showcase-language-gloss">Portuguese (Brazil)</small></th><td data-layout="tablet"><a hreflang="pt-BR" class="pdf-link" href="/algebra-1/files/ALG1-WB4-pt-BR.pdf?v=free-3" aria-label="Tablet PDF, Workbook 4, Brazilian Portuguese, 2.6 MB">PDF<span>2.6 MB</span></a></td><td data-layout="phone"><a hreflang="pt-BR" class="pdf-link" href="/algebra-1/files/ALG1-WB4-pt-BR-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 4, Brazilian Portuguese, 2.9 MB">PDF<span>2.9 MB</span></a></td></tr>
-            <tr data-showcase-locale="tr"><th scope="row"><span lang="tr">Türkçe</span><small class="showcase-language-gloss">Turkish</small></th><td data-layout="tablet"><a hreflang="tr" class="pdf-link" href="/algebra-1/files/ALG1-WB4-tr.pdf?v=free-3" aria-label="Tablet PDF, Workbook 4, Turkish, 2.6 MB">PDF<span>2.6 MB</span></a></td><td data-layout="phone"><a hreflang="tr" class="pdf-link" href="/algebra-1/files/ALG1-WB4-tr-phone.pdf?v=free-3" aria-label="Phone PDF, Workbook 4, Turkish, 2.9 MB">PDF<span>2.9 MB</span></a></td></tr>
-            <tr data-showcase-locale="he"><th scope="row"><span lang="he" dir="rtl">עברית</span><small class="showcase-language-gloss">Hebrew</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="hi"><th scope="row"><span lang="hi">हिन्दी</span><small class="showcase-language-gloss">Hindi</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="id"><th scope="row"><span lang="id">Bahasa Indonesia</span><small class="showcase-language-gloss">Indonesian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="it"><th scope="row"><span lang="it">italiano</span><small class="showcase-language-gloss">Italian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ja"><th scope="row"><span lang="ja">日本語</span><small class="showcase-language-gloss">Japanese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ko"><th scope="row"><span lang="ko">한국어</span><small class="showcase-language-gloss">Korean</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="nl"><th scope="row"><span lang="nl">Nederlands</span><small class="showcase-language-gloss">Dutch</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="pl"><th scope="row"><span lang="pl">polski</span><small class="showcase-language-gloss">Polish</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="ru"><th scope="row"><span lang="ru">русский</span><small class="showcase-language-gloss">Russian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="th"><th scope="row"><span lang="th">ไทย</span><small class="showcase-language-gloss">Thai</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="uk"><th scope="row"><span lang="uk">українська</span><small class="showcase-language-gloss">Ukrainian</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="vi"><th scope="row"><span lang="vi">Tiếng Việt</span><small class="showcase-language-gloss">Vietnamese</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="zh-Hans"><th scope="row"><span lang="zh-Hans">中文（简体）</span><small class="showcase-language-gloss">Chinese (Simplified)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-            <tr data-showcase-locale="zh-Hant"><th scope="row"><span lang="zh-Hant">中文（繁體）</span><small class="showcase-language-gloss">Chinese (Traditional)</small></th><td class="unavailable" data-layout="tablet">Not available</td><td class="unavailable" data-layout="phone">Not available</td></tr>
-          </tbody>
-        </table>
-      </article>
+        <aside class="lab" aria-label="Interactive example from quadratic functions">
+          <div class="sheet">
+            <div class="sheet-head"><span>Workbook 4 &nbsp; / &nbsp; Quadratics</span><a href="#workbook-4">Find the book ↘</a></div>
+            <svg class="plot" viewBox="0 0 440 220" role="img" aria-labelledby="graph-name">
+              <title id="graph-name">Parabola y equals x squared minus four. Vertex at zero, negative four.</title>
+              <defs>
+                <pattern id="squares" x="2" y="7" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#c7dad7" stroke-width="1.25"/></pattern>
+                <clipPath id="cut"><rect x="0" y="1" width="440" height="217" rx="4"/></clipPath>
+              </defs>
+              <g clip-path="url(#cut)">
+                <rect width="440" height="220" fill="url(#squares)"/>
+                <path d="M10 95H430m-6-4 6 4-6 4M266 214V6m-4 6 4-6 4 6" class="axis"/>
+                <g class="ticks"><text x="429" y="113">x</text><text x="276" y="16">y</text>
+                  <text x="172" y="112">−4</text><text x="349" y="112">4</text><text x="251" y="112">0</text>
+                </g>
+                <path class="reference" d="M178 -257 Q266 447 354 -257"/>
+                <path id="parabola" d="M178 -257 Q266 447 354 -257" transform="translate(0 88)"/>
+                <g id="vertex" transform="translate(266 183)"><circle r="5.7"/><text x="14" y="14">(0, −4)</text></g>
+                <text id="formula" x="13" y="45">y = x² − 4</text>
+                <g id="direction" transform="translate(85 147)"><path d="M24 22 Q88 19 151 36"/><path id="arrowhead" d="M-11 -6L0 0L-11 6" transform="translate(151 36) rotate(15)"/><text x="-61" y="37">down 4</text></g>
+              </g>
+            </svg>
+            <div class="slider" hidden>
+              <label for="shift">Shift the curve</label><input id="shift" type="range" min="-4" max="3" step="1" value="-4" aria-describedby="observation"><output for="shift" id="constant">c = −4</output>
+            </div>
+            <span id="observation" class="sr-only">Move the slider to change c in y = x squared plus c.</span>
+          </div>
+        </aside>
       </div>
+      <section id="workbooks" aria-labelledby="shelf-title">
+        <div class="shelf-head">
+          <div><h2 id="shelf-title">Choose a workbook</h2>
+            <p>Tablet for a wider page or print. Phone for a narrow screen.</p>
+          </div>
+          <div id="showcase-language-control" hidden>
+            <label for="showcase-language">PDF language</label>
+            <select id="showcase-language">
+              <option value="en" lang="en" data-english="English">English</option>
+              <option value="de" lang="de" data-english="German">Deutsch</option>
+              <option value="ar" lang="ar" dir="rtl" data-english="Arabic">العربية</option>
+              <option value="es" lang="es" data-english="Spanish">Español</option>
+              <option value="fa" lang="fa" dir="rtl" data-english="Persian">فارسی</option>
+              <option value="fr" lang="fr" data-english="French">Français</option>
+              <option value="pt-BR" lang="pt-BR" data-english="Portuguese (Brazil)">Português (Brasil)</option>
+              <option value="tr" lang="tr" data-english="Turkish">Türkçe</option>
+              <option value="nl" lang="nl" data-english="Dutch">Nederlands</option>
+            </select>
+          </div>
+        </div>
+        <div class="availability"><p id="showcase-language-status" role="status"></p><a href="#reuse">Free to print and share &middot; Do not charge</a></div>
+        <div class="shelf">
+          <article class="workbook" id="workbook-1" aria-labelledby="title-1">
+            <div class="cover" aria-hidden="true">
+              <span class="serial">01</span>
+              <svg viewBox="0 0 166 107"><path d="M10 34H154M82 34L55 94H109ZM32 35L9 70H55ZM133 35L110 70H156Z"/><circle cx="82" cy="34" r="5"/><text x="26" y="25">x</text><text x="127" y="25">5</text></svg>
+            </div>
+            <div class="book-body">
+              <p class="eyebrow">Workbook 1</p>
+              <h3 id="title-1">Foundations and linear equations</h3>
+              <p class="totals">22 topics &middot; 540 exercises</p>
+              <div class="editions">
+                <div class="edition" data-showcase-locale="en" data-phone-page="122" data-page="96" data-lesson="Two-step equations">
+                  <span class="locale">English</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in English, workbook 1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1.pdf?v=free-3" hreflang="en" aria-label="Tablet PDF, Workbook 1, English, 1.3 MB" download><span>Tablet PDF</span><small>1.3 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-phone.pdf?v=free-3" hreflang="en" aria-label="Phone PDF, Workbook 1, English, 1.5 MB" download><span>Phone PDF</span><small>1.5 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="de" data-phone-page="132" data-page="98" data-lesson="Gleichungen mit zwei Äquivalenzumformungen lösen">
+                  <span class="locale">German</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in German, workbook 1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-de.pdf?v=free-3" hreflang="de" aria-label="Tablet PDF, Workbook 1, German, 1.4 MB" download><span>Tablet PDF</span><small>1.4 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-de-phone.pdf?v=free-3" hreflang="de" aria-label="Phone PDF, Workbook 1, German, 1.5 MB" download><span>Phone PDF</span><small>1.5 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="ar" data-phone-page="109" data-page="95" data-lesson="معادلات من خطوتين">
+                  <span class="locale">Arabic</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Arabic, workbook 1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-ar.pdf?v=free-3" hreflang="ar" aria-label="Tablet PDF, Workbook 1, Arabic, 1.7 MB" download><span>Tablet PDF</span><small>1.7 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-ar-phone.pdf?v=free-3" hreflang="ar" aria-label="Phone PDF, Workbook 1, Arabic, 1.8 MB" download><span>Phone PDF</span><small>1.8 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="es" data-phone-page="131" data-page="99" data-lesson="Ecuaciones de dos pasos">
+                  <span class="locale">Spanish</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Spanish, workbook 1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-es.pdf?v=free-3" hreflang="es" aria-label="Tablet PDF, Workbook 1, Spanish, 1.4 MB" download><span>Tablet PDF</span><small>1.4 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-es-phone.pdf?v=free-3" hreflang="es" aria-label="Phone PDF, Workbook 1, Spanish, 1.5 MB" download><span>Phone PDF</span><small>1.5 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="fa" data-phone-page="116" data-page="95" data-lesson="معادله‌های دومرحله‌ای">
+                  <span class="locale">Persian</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Persian, workbook 1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-fa.pdf?v=free-3" hreflang="fa" aria-label="Tablet PDF, Workbook 1, Persian, 1.7 MB" download><span>Tablet PDF</span><small>1.7 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-fa-phone.pdf?v=free-3" hreflang="fa" aria-label="Phone PDF, Workbook 1, Persian, 1.8 MB" download><span>Phone PDF</span><small>1.8 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="fr" data-phone-page="133" data-page="100" data-lesson="Équations en deux étapes">
+                  <span class="locale">French</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in French, workbook 1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-fr.pdf?v=free-3" hreflang="fr" aria-label="Tablet PDF, Workbook 1, French, 1.4 MB" download><span>Tablet PDF</span><small>1.4 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-fr-phone.pdf?v=free-3" hreflang="fr" aria-label="Phone PDF, Workbook 1, French, 1.6 MB" download><span>Phone PDF</span><small>1.6 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="pt-BR" data-phone-page="131" data-page="99" data-lesson="Equações de duas etapas">
+                  <span class="locale">Portuguese (Brazil)</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Portuguese (Brazil), workbook 1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-pt-BR.pdf?v=free-3" hreflang="pt-BR" aria-label="Tablet PDF, Workbook 1, Brazilian Portuguese, 1.4 MB" download><span>Tablet PDF</span><small>1.4 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-pt-BR-phone.pdf?v=free-3" hreflang="pt-BR" aria-label="Phone PDF, Workbook 1, Brazilian Portuguese, 1.5 MB" download><span>Phone PDF</span><small>1.5 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="tr" data-phone-page="130" data-page="100" data-lesson="İki adımlı denklemler">
+                  <span class="locale">Turkish</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Turkish, workbook 1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-tr.pdf?v=free-3" hreflang="tr" aria-label="Tablet PDF, Workbook 1, Turkish, 1.4 MB" download><span>Tablet PDF</span><small>1.4 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-tr-phone.pdf?v=free-3" hreflang="tr" aria-label="Phone PDF, Workbook 1, Turkish, 1.5 MB" download><span>Phone PDF</span><small>1.5 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="nl" data-phone-page="130" data-page="97" data-lesson="Vergelijkingen in twee stappen">
+                  <span class="locale">Dutch</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Dutch, workbook 1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-nl.pdf?v=free-3" hreflang="nl" aria-label="Tablet PDF, Workbook 1, Dutch, 1.3 MB" download><span>Tablet PDF</span><small>1.3 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB1-nl-phone.pdf?v=free-3" hreflang="nl" aria-label="Phone PDF, Workbook 1, Dutch, 1.4 MB" download><span>Phone PDF</span><small>1.4 MB &darr;</small></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="workbook" id="workbook-2" aria-labelledby="title-2">
+            <div class="cover" aria-hidden="true">
+              <span class="serial">02</span>
+              <svg viewBox="0 0 166 107"><path d="M10 83H158M33 7V101M12 89L151 10M57 63H121V27" /><circle cx="57" cy="63" r="4"/><circle cx="121" cy="27" r="4"/></svg>
+            </div>
+            <div class="book-body">
+              <p class="eyebrow">Workbook 2</p>
+              <h3 id="title-2">Inequalities, functions and linear graphs</h3>
+              <p class="totals">29 topics &middot; 730 exercises</p>
+              <div class="editions">
+                <div class="edition" data-showcase-locale="en" data-phone-page="301" data-page="222" data-lesson="Slope of a line through two points">
+                  <span class="locale">English</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in English, workbook 2"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB2.pdf?v=free-3" hreflang="en" aria-label="Tablet PDF, Workbook 2, English, 2.7 MB" download><span>Tablet PDF</span><small>2.7 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB2-phone.pdf?v=free-3" hreflang="en" aria-label="Phone PDF, Workbook 2, English, 3.0 MB" download><span>Phone PDF</span><small>3.0 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="de" data-phone-page="321" data-page="237" data-lesson="Steigung einer Geraden durch zwei Punkte">
+                  <span class="locale">German</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in German, workbook 2"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB2-de.pdf?v=free-3" hreflang="de" aria-label="Tablet PDF, Workbook 2, German, 2.8 MB" download><span>Tablet PDF</span><small>2.8 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB2-de-phone.pdf?v=free-3" hreflang="de" aria-label="Phone PDF, Workbook 2, German, 3.1 MB" download><span>Phone PDF</span><small>3.1 MB &darr;</small></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="workbook" id="workbook-3" aria-labelledby="title-3">
+            <div class="cover" aria-hidden="true">
+              <span class="serial">03</span>
+              <svg viewBox="0 0 166 107"><path d="M9 76H157M33 8V100M8 13L145 92M11 98L156 8"/><circle cx="80.4" cy="54.8" r="5"/></svg>
+            </div>
+            <div class="book-body">
+              <p class="eyebrow">Workbook 3</p>
+              <h3 id="title-3">Data, systems and exponential functions</h3>
+              <p class="totals">27 topics &middot; 690 exercises</p>
+              <div class="editions">
+                <div class="edition" data-showcase-locale="en" data-phone-page="160" data-page="126" data-lesson="Solving systems of linear equations by graphing">
+                  <span class="locale">English</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in English, workbook 3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3.pdf?v=free-3" hreflang="en" aria-label="Tablet PDF, Workbook 3, English, 2.5 MB" download><span>Tablet PDF</span><small>2.5 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-phone.pdf?v=free-3" hreflang="en" aria-label="Phone PDF, Workbook 3, English, 2.8 MB" download><span>Phone PDF</span><small>2.8 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="de" data-phone-page="172" data-page="131" data-lesson="Lineare Gleichungssysteme grafisch lösen">
+                  <span class="locale">German</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in German, workbook 3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-de.pdf?v=free-3" hreflang="de" aria-label="Tablet PDF, Workbook 3, German, 2.6 MB" download><span>Tablet PDF</span><small>2.6 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-de-phone.pdf?v=free-3" hreflang="de" aria-label="Phone PDF, Workbook 3, German, 2.9 MB" download><span>Phone PDF</span><small>2.9 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="ar" data-phone-page="139" data-page="115" data-lesson="حلّ أنظمة المعادلات الخطية بالرسم البياني">
+                  <span class="locale">Arabic</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Arabic, workbook 3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-ar.pdf?v=free-3" hreflang="ar" aria-label="Tablet PDF, Workbook 3, Arabic, 3.1 MB" download><span>Tablet PDF</span><small>3.1 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-ar-phone.pdf?v=free-3" hreflang="ar" aria-label="Phone PDF, Workbook 3, Arabic, 3.3 MB" download><span>Phone PDF</span><small>3.3 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="es" data-phone-page="167" data-page="131" data-lesson="Resolución gráfica de sistemas de ecuaciones lineales">
+                  <span class="locale">Spanish</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Spanish, workbook 3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-es.pdf?v=free-3" hreflang="es" aria-label="Tablet PDF, Workbook 3, Spanish, 2.5 MB" download><span>Tablet PDF</span><small>2.5 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-es-phone.pdf?v=free-3" hreflang="es" aria-label="Phone PDF, Workbook 3, Spanish, 2.8 MB" download><span>Phone PDF</span><small>2.8 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="fa" data-phone-page="143" data-page="118" data-lesson="حل دستگاه معادلات خطی با روش ترسیمی">
+                  <span class="locale">Persian</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Persian, workbook 3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-fa.pdf?v=free-3" hreflang="fa" aria-label="Tablet PDF, Workbook 3, Persian, 3.0 MB" download><span>Tablet PDF</span><small>3.0 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-fa-phone.pdf?v=free-3" hreflang="fa" aria-label="Phone PDF, Workbook 3, Persian, 3.2 MB" download><span>Phone PDF</span><small>3.2 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="fr" data-phone-page="171" data-page="130" data-lesson="Résolution graphique de systèmes d’équations linéaires">
+                  <span class="locale">French</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in French, workbook 3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-fr.pdf?v=free-3" hreflang="fr" aria-label="Tablet PDF, Workbook 3, French, 2.6 MB" download><span>Tablet PDF</span><small>2.6 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-fr-phone.pdf?v=free-3" hreflang="fr" aria-label="Phone PDF, Workbook 3, French, 2.9 MB" download><span>Phone PDF</span><small>2.9 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="pt-BR" data-phone-page="169" data-page="130" data-lesson="Resolução gráfica de sistemas de equações lineares">
+                  <span class="locale">Portuguese (Brazil)</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Portuguese (Brazil), workbook 3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-pt-BR.pdf?v=free-3" hreflang="pt-BR" aria-label="Tablet PDF, Workbook 3, Brazilian Portuguese, 2.5 MB" download><span>Tablet PDF</span><small>2.5 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-pt-BR-phone.pdf?v=free-3" hreflang="pt-BR" aria-label="Phone PDF, Workbook 3, Brazilian Portuguese, 2.8 MB" download><span>Phone PDF</span><small>2.8 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="tr" data-phone-page="162" data-page="131" data-lesson="Doğrusal denklem sistemlerini grafikle çözme">
+                  <span class="locale">Turkish</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Turkish, workbook 3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-tr.pdf?v=free-3" hreflang="tr" aria-label="Tablet PDF, Workbook 3, Turkish, 2.5 MB" download><span>Tablet PDF</span><small>2.5 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB3-tr-phone.pdf?v=free-3" hreflang="tr" aria-label="Phone PDF, Workbook 3, Turkish, 2.8 MB" download><span>Phone PDF</span><small>2.8 MB &darr;</small></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="workbook" id="workbook-4" aria-labelledby="title-4">
+            <div class="cover" aria-hidden="true">
+              <span class="serial">04</span>
+              <svg viewBox="0 0 166 107"><path d="M7 54H158M82 8V100M22 5Q82 171 142 5"/><circle cx="82" cy="88" r="4"/><circle cx="43.6" cy="54" r="4"/><circle cx="120.4" cy="54" r="4"/></svg>
+            </div>
+            <div class="book-body">
+              <p class="eyebrow">Workbook 4</p>
+              <h3 id="title-4">Polynomials, factoring, quadratics and radicals</h3>
+              <p class="totals">34 topics &middot; 950 exercises</p>
+              <div class="editions">
+                <div class="edition" data-showcase-locale="en" data-phone-page="253" data-page="194" data-lesson="Vertex form and transformations of parabolas">
+                  <span class="locale">English</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in English, workbook 4"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4.pdf?v=free-3" hreflang="en" aria-label="Tablet PDF, Workbook 4, English, 2.7 MB" download><span>Tablet PDF</span><small>2.7 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-phone.pdf?v=free-3" hreflang="en" aria-label="Phone PDF, Workbook 4, English, 2.9 MB" download><span>Phone PDF</span><small>2.9 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="de" data-phone-page="270" data-page="198" data-lesson="Die Scheitelpunktform; Parabeln verschieben, spiegeln und strecken">
+                  <span class="locale">German</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in German, workbook 4"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-de.pdf?v=free-3" hreflang="de" aria-label="Tablet PDF, Workbook 4, German, 2.8 MB" download><span>Tablet PDF</span><small>2.8 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-de-phone.pdf?v=free-3" hreflang="de" aria-label="Phone PDF, Workbook 4, German, 3.1 MB" download><span>Phone PDF</span><small>3.1 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="ar" data-phone-page="226" data-page="186" data-lesson="صيغة الرأس وتحويلات القطوع المكافئة">
+                  <span class="locale">Arabic</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Arabic, workbook 4"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-ar.pdf?v=free-3" hreflang="ar" aria-label="Tablet PDF, Workbook 4, Arabic, 3.2 MB" download><span>Tablet PDF</span><small>3.2 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-ar-phone.pdf?v=free-3" hreflang="ar" aria-label="Phone PDF, Workbook 4, Arabic, 3.4 MB" download><span>Phone PDF</span><small>3.4 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="es" data-phone-page="259" data-page="195" data-lesson="Forma de vértice y transformaciones de parábolas">
+                  <span class="locale">Spanish</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Spanish, workbook 4"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-es.pdf?v=free-3" hreflang="es" aria-label="Tablet PDF, Workbook 4, Spanish, 2.6 MB" download><span>Tablet PDF</span><small>2.6 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-es-phone.pdf?v=free-3" hreflang="es" aria-label="Phone PDF, Workbook 4, Spanish, 2.9 MB" download><span>Phone PDF</span><small>2.9 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="fa" data-phone-page="232" data-page="186" data-lesson="صورت رأسی و تبدیل‌های سهمی">
+                  <span class="locale">Persian</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Persian, workbook 4"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-fa.pdf?v=free-3" hreflang="fa" aria-label="Tablet PDF, Workbook 4, Persian, 3.1 MB" download><span>Tablet PDF</span><small>3.1 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-fa-phone.pdf?v=free-3" hreflang="fa" aria-label="Phone PDF, Workbook 4, Persian, 3.3 MB" download><span>Phone PDF</span><small>3.3 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="fr" data-phone-page="267" data-page="198" data-lesson="Forme canonique et transformations de paraboles">
+                  <span class="locale">French</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in French, workbook 4"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-fr.pdf?v=free-3" hreflang="fr" aria-label="Tablet PDF, Workbook 4, French, 2.7 MB" download><span>Tablet PDF</span><small>2.7 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-fr-phone.pdf?v=free-3" hreflang="fr" aria-label="Phone PDF, Workbook 4, French, 3.0 MB" download><span>Phone PDF</span><small>3.0 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="pt-BR" data-phone-page="260" data-page="195" data-lesson="Forma de vértice e transformações de parábolas">
+                  <span class="locale">Portuguese (Brazil)</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Portuguese (Brazil), workbook 4"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-pt-BR.pdf?v=free-3" hreflang="pt-BR" aria-label="Tablet PDF, Workbook 4, Brazilian Portuguese, 2.6 MB" download><span>Tablet PDF</span><small>2.6 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-pt-BR-phone.pdf?v=free-3" hreflang="pt-BR" aria-label="Phone PDF, Workbook 4, Brazilian Portuguese, 2.9 MB" download><span>Phone PDF</span><small>2.9 MB &darr;</small></a>
+                  </div>
+                </div>
+                <div class="edition" data-showcase-locale="tr" data-phone-page="261" data-page="196" data-lesson="Tepe noktası biçimi ve parabol dönüşümleri">
+                  <span class="locale">Turkish</span>
+                  <button class="peek" hidden type="button" aria-haspopup="dialog" aria-label="Preview a lesson in Turkish, workbook 4"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Preview a lesson</button>
+                  <div class="formats">
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-tr.pdf?v=free-3" hreflang="tr" aria-label="Tablet PDF, Workbook 4, Turkish, 2.6 MB" download><span>Tablet PDF</span><small>2.6 MB &darr;</small></a>
+                    <a class="pdf-link" href="/algebra-1/files/ALG1-WB4-tr-phone.pdf?v=free-3" hreflang="tr" aria-label="Phone PDF, Workbook 4, Turkish, 2.9 MB" download><span>Phone PDF</span><small>2.9 MB &darr;</small></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+</div>
+        <details class="languages">
+          <summary>Which languages are available?</summary>
+          <p>English and German cover all four workbooks. Arabic, Spanish, Persian, French, Brazilian Portuguese and Turkish cover Workbooks 1, 3 and 4. Dutch is available for Workbook 1.</p>
+          <p>We plan to offer all four books in 22 languages. Other editions will appear in the menu when their PDFs are ready.</p>
+        </details>
+      </section>
+      <section id="app" aria-labelledby="app-title">
+        <div class="app-copy">
+          <p class="eyebrow">In the Professor Euler app</p>
+          <h2 id="app-title">Write on Math Canvas. Get AI feedback.</h2>
+          <p>The PDFs contain the workbooks only. For interactive practice, open the app and choose Algebra 1 in the curriculum.</p>
+          <div class="feature"><h3>Math Canvas</h3><p>Write with a pen, finger or mouse. Keep a worked example beside your calculations and zoom in on a single step.</p></div>
+          <div class="feature"><h3>AI grading</h3><p>Use Check to get feedback on your handwritten steps. Compare the feedback with the solution and try again.</p></div>
+          <div class="actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.mathn.tablet">Get it on Google Play</a>
+            <a class="button-quiet" href="/#windows">Get it for Windows</a>
+          </div>
+          <p class="fine">The app is free. Direct AI grading uses your own provider key. Provider charges may apply, and AI can make mistakes. <a href="/#account">How it works</a></p>
+        </div>
+        <a class="preview" href="/algebra-workspace.png">
+          <img src="/algebra-workspace.png" alt="The Professor Euler app showing a water tank problem next to a handwritten equation and a graph." width="2560" height="1600" loading="lazy">
+          <span>See the Math Canvas at full size ↗</span>
+        </a>
+      </section>
       <section class="showcase-rights" id="reuse" aria-labelledby="rights-title">
         <h2 id="rights-title">Do not charge for these materials</h2>
         <p>Use these workbooks for yourself or with students. You may download, print, copy, adapt, translate and share them. Keep the materials free, including any versions you make.</p>
-        <p>© David Schmid. David Schmid retains copyright in new original content and revisions. All rights not granted here are reserved.</p>
+        <p>© David Schmid. The author retains copyright in new original content and revisions. All rights not granted here are reserved.</p>
         <p>Material previously released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> remains under CC0. We ask everyone to keep those materials free too.</p>
-        <p>This applies only to these Algebra 1 showcase PDF editions. It does not cover the Professor Euler app, other workbooks, names, logos or trademarks, or third-party material such as embedded fonts.</p>
+        <p>This permission covers only these Algebra 1 PDFs. It excludes the app, other workbooks, names, logos, trademarks and third-party material such as embedded fonts.</p>
       </section>
     </main>
     <footer class="site">
       <span>© David Schmid · Professor Euler</span>
-      <a href="/">Back to Professor Euler</a>
+      <span><a href="/">Professor Euler</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
     </footer>
   </div>
-  <script>
-    (() => {
-      const control = document.getElementById('showcase-language-control');
-      const filter = document.getElementById('showcase-language');
-      const status = document.getElementById('showcase-language-status');
-      const rows = [...document.querySelectorAll('[data-showcase-locale]')];
-      if (!control || !filter || !status || !rows.length) return;
-      function showLanguage() {
-        if (!filter.value) {
-          rows.forEach(row => { row.hidden = false; });
-          status.textContent = 'Showing all 22 languages.';
-          return;
-        }
-        rows.forEach(row => { row.hidden = row.dataset.showcaseLocale !== filter.value; });
-        const visible = rows.filter(row => !row.hidden);
-        const available = visible.reduce((count, row) => count + row.querySelectorAll('.pdf-link').length, 0);
-        const name = filter.selectedOptions[0].dataset.english;
-        status.textContent = available === 0
-          ? 'Showing ' + name + '. No PDF downloads on this showcase.'
-          : 'Showing ' + name + '. ' + available + ' of 8 PDF editions available.';
-      }
-      filter.addEventListener('change', showLanguage);
-      showLanguage();
-      control.hidden = false;
-    })();
-  </script>
+  <dialog id="sample" aria-labelledby="sample-title">
+    <div class="dialog-head">
+      <div><span class="eyebrow" id="sample-label"></span><h2 id="sample-title" dir="auto"></h2></div>
+      <form method="dialog"><button aria-label="Close preview" autofocus>×</button></form>
+    </div>
+    <div class="page-view" tabindex="0"><img id="sample-page" alt=""><p hidden id="sample-error">Preview unavailable. Open the full PDF below.</p></div>
+    <div class="dialog-actions"><a class="button" id="open-lesson">Open lesson in PDF ↗</a><a class="text-link" href="#app" id="try-app">Explore the app</a></div>
+  </dialog>
+  <script src="/algebra-1/showcase.js?v=desk-1" defer></script>
 </body>
 </html>
