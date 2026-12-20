@@ -2,8 +2,8 @@ FROM alpine:3.22 AS showcase
 COPY showcase-pdfs.sha256 /tmp/showcase-pdfs.sha256
 WORKDIR /pdfs
 RUN apk add --no-cache curl unzip \
- && curl -fLsS --retry 3 -o /tmp/pdfs.zip https://github.com/dawei7/dawei7/releases/download/algebra1-free-v1/algebra1-free-v1.zip \
- && echo '14395c374247823272187b43d2c25189f5f9141a6cab994049cb9897e9be67ed  /tmp/pdfs.zip' | sha256sum -c - \
+ && curl -fLsS --retry 3 -o /tmp/pdfs.zip https://github.com/dawei7/dawei7/releases/download/algebra1-free-v2/algebra1-free-v2.zip \
+ && echo '4ba8c36cf138bb7e1fffe7414dc464070513f4251f284393a27a80bb11b9f6b0  /tmp/pdfs.zip' | sha256sum -c - \
  && unzip -q /tmp/pdfs.zip \
  && test "$(find . -mindepth 1 | wc -l)" -eq 30 \
  && sha256sum -c /tmp/showcase-pdfs.sha256
