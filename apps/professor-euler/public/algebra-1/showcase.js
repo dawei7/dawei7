@@ -41,62 +41,71 @@
   });
   byId('try-app').addEventListener('click', () => dialog.close());
 
-  for (const book of books) {
-    const fallback = document.createElement('div');
-    fallback.className = 'fallback';
-    fallback.append(document.createElement('p'));
-    const alternatives = document.createElement('div');
-    fallback.append(alternatives);
+  const collection = books.map((book, index) => {
+    const editions = new Map();
     for (const edition of book.querySelectorAll('.edition')) {
+      editions.set(edition.dataset.showcaseLocale, edition);
       const button = edition.querySelector('.peek');
       if (dialog.showModal) {
         button.hidden = false;
         button.onclick = () => preview(edition, book);
       }
-      const lang = edition.dataset.showcaseLocale;
-      if (lang === 'en' || lang === 'de') {
-        const alternate = document.createElement('button');
-        alternate.type = 'button';
-        alternate.textContent = lang === 'en' ? 'English' : 'Deutsch';
-        alternate.onclick = () => {
-          filter.value = lang;
-          filter.dispatchEvent(new Event('change'));
-          edition.querySelector('.pdf-link').focus({ preventScroll: true });
-        };
-        alternatives.append(alternate);
-      }
     }
-    book.querySelector('.editions').append(fallback);
-  }
+    // Only offer languages with a published pair for this particular book.
+    const label = document.createElement('label');
+    label.className = 'edition-choice';
+    const caption = document.createElement('span');
+    caption.id = book.id + '-availability';
+    const picker = document.createElement('select');
+    picker.setAttribute('aria-label', 'Workbook ' + (index + 1) + ' PDF language');
+    picker.setAttribute('aria-describedby', caption.id);
+    for (const option of filter.options) {
+      if (editions.has(option.value)) picker.append(option.cloneNode(true));
+    }
+    label.append(caption, picker);
+    book.querySelector('.editions').before(label);
 
-  function select(lang) {
+    function show(value) {
+      picker.value = value;
+      for (const [lang, edition] of editions) edition.hidden = lang !== value;
+    }
+    const param = 'wb' + (index + 1);
+    picker.addEventListener('change', () => {
+      show(picker.value);
+      const next = new URL(location.href);
+      next.searchParams.set('lang', filter.value);
+      next.searchParams.set(param, picker.value);
+      if (location.protocol !== 'file:') history.replaceState(null, '', next);
+    });
+    return { editions, caption, param, show };
+  });
+
+  function select(lang, preferences) {
     filter.value = lang;
     let count = 0;
-    for (const book of books) {
-      let found = false;
-      for (const edition of book.querySelectorAll('.edition')) {
-        edition.hidden = edition.dataset.showcaseLocale !== lang;
-        if (!edition.hidden) found = true;
-      }
-      const fallback = book.querySelector('.fallback');
-      fallback.hidden = found;
-      fallback.querySelector('p').textContent = 'Not yet in ' + languages.get(lang) + '. Switch collection to';
-      if (found) count++;
+    for (const { editions, caption, param, show } of collection) {
+      const available = editions.has(lang);
+      if (available) count++;
+      caption.textContent = available ? 'PDF language' : 'Not yet in ' + languages.get(lang);
+      caption.classList.toggle('other-edition', !available);
+      const choice = [preferences.get(param), lang, 'en'].find(value => editions.has(value));
+      show(choice || editions.keys().next().value);
     }
     status.textContent = (count === books.length ? 'All four workbooks' : count + ' of ' + books.length + ' workbooks') +
-      ' available in ' + languages.get(lang) + '.';
+      ' available in ' + languages.get(lang) + '. You can change the language for each book.';
   }
   const url = new URL(location.href);
   const browserLang = navigator.language.split('-')[0];
   const preferred = browserLang === 'pt' ? 'pt-BR' : browserLang;
   const lang = [url.searchParams.get('lang'), preferred, 'en'].find(l => languages.has(l));
-  select(lang);
+  select(lang, url.searchParams);
   byId('showcase-language-control').hidden = false;
   document.querySelector('.shelf').classList.add('filtered');
   filter.addEventListener('change', () => {
-    select(filter.value);
     const next = new URL(location.href);
+    for (const book of collection) next.searchParams.delete(book.param);
     next.searchParams.set('lang', filter.value);
+    select(filter.value, next.searchParams);
     if (location.protocol !== 'file:') history.replaceState(null, '', next);
   });
 

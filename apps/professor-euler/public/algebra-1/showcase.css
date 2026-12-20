@@ -80,16 +80,17 @@ select { background:var(--card); border:1px solid #897e6a; border-radius:8px; co
 .locale { display:block; padding-top:.7rem; font-weight:600 }
 .filtered .locale { display:none }
 .peek { display:flex; gap:7px; align-items:center; min-height:46px; color:var(--accent-text); font-size:.92rem; font-weight:600 }
-.peek:hover,.fallback button { text-decoration:underline; text-underline-offset:3px }
+.peek:hover { text-decoration:underline; text-underline-offset:3px }
 .formats { display:grid; grid-template-columns:1fr 1fr; gap:.45rem }
 .pdf-link { text-align:center; text-decoration:none; border-radius:7px; background:var(--accent); color:white; font-size:.86rem; padding:.58rem .12rem; font-weight:650; border:1px solid var(--accent) }
 .pdf-link small { font-size:.76rem; font-weight:400; display:block }
 .pdf-link + .pdf-link { background:var(--card); color:var(--accent-text) }
 .pdf-link:hover { background:var(--deep); color:white }
-.fallback { font-size:.88rem; color:var(--secondary); min-height:108px }
-.fallback p { margin:.65rem 0 .25rem }
-.fallback div { display:flex; gap:1rem }
-.fallback button { min-height:42px; color:var(--accent-text); font-weight:600 }
+.edition-choice { display:grid; gap:.35rem; border-top:1px solid var(--line); padding-top:.75rem; margin-top:.85rem }
+.edition-choice span { color:var(--muted); font-size:.825rem; font-weight:600 }
+.edition-choice .other-edition { color:var(--brick) }
+.edition-choice select { width:100%; min-width:0; min-height:44px; padding:.5rem .65rem; font-size:.94rem; background:white; border-color:#b4ad9a }
+.edition-choice select:hover { border-color:var(--accent) }
 .languages { margin-top:1.25rem; font-size:.92rem }
 .languages summary { cursor:pointer; color:var(--accent-text); font-weight:600; width:fit-content; padding:.4rem 0 }
 .languages p { max-width:84ch; color:var(--secondary) }
