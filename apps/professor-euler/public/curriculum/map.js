@@ -12,6 +12,7 @@
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
+  const courseName = (c) => '<bdi lang="en" dir="ltr" translate="no">' + esc(c.title) + "</bdi>";
   const lineColors = ["#3d7bf5", "#f08a24", "#9b59d0", "#13a89e", "#e5484d", "#c9a227", "#d6409f", "#2bb3e3"];
   const palette = ["2e9e5b", "138a8a", "2f6fd6", "7a45c8", "c2314f"];
   function tint(n) {
@@ -415,7 +416,7 @@
         "<b>" +
         c.difficulty +
         "</b><span>" +
-        esc(c.title) +
+        courseName(c) +
         "</span>" +
         (marks ? "<small>" + marks + "</small>" : "");
       b.onclick = () => {
@@ -470,7 +471,7 @@
       '<div class="related"><strong>' +
       label +
       "</strong>" +
-      ids.map((k) => '<button data-go="' + k + '">' + esc(by.get(k).title) + "</button>").join("") +
+      ids.map((k) => '<button data-go="' + k + '">' + courseName(by.get(k)) + "</button>").join("") +
       "</div>"
     );
   }
@@ -482,7 +483,7 @@
         '</span><button id="close-info" aria-label="' +
         txt("common_close", "Clear selection") +
         '">×</button></div><h2>' +
-        esc(c.title) +
+        courseName(c) +
         '</h2><p class="stats">' +
         fieldNames[c.fields[0]] +
         " · " +
@@ -571,15 +572,15 @@
           "</h3><p>" +
           txt("path_start", "Start") +
           " · " +
-          (start ? esc(by.get(start).title) : txt("path_from_start", "First prerequisites")) +
+          (start ? courseName(by.get(start)) : txt("path_from_start", "First prerequisites")) +
           "</p>" +
-          goals.map((k) => '<button data-go="' + k + '">' + esc(by.get(k).title) + "</button>").join("") +
+          goals.map((k) => '<button data-go="' + k + '">' + courseName(by.get(k)) + "</button>").join("") +
           (apart.length
             ? translated
               ? "<p>" +
                 words.course_requires +
                 " · " +
-                apart.map((k) => esc(by.get(k).title)).join(", ") +
+                apart.map((k) => courseName(by.get(k))).join(", ") +
                 "</p>"
               : "<p>Some goals are on a separate branch. Their prerequisites are included.</p>"
             : "") +
@@ -615,13 +616,13 @@
   function search() {
     const q = find.value.toLowerCase().trim();
     const list = courses
-      .filter((c) => (c.title + " " + c.original + " " + c.code).toLowerCase().includes(q))
+      .filter((c) => (c.title + " " + c.searchAlias + " " + c.code).toLowerCase().includes(q))
       .sort((a, b) => Number(b.code.toLowerCase() === q) - Number(a.code.toLowerCase() === q));
     matches.hidden = !q;
     matches.replaceChildren();
     for (const c of list.slice(0, 9)) {
       const b = document.createElement("button");
-      b.innerText = c.title + " · " + levels[c.level];
+      b.innerHTML = courseName(c) + " · " + esc(levels[c.level]);
       b.onclick = () => {
         matches.hidden = true;
         find.value = "";

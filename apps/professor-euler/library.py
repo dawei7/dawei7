@@ -85,7 +85,11 @@ def page(path, title, description, main, languages, script=""):
     routes = alternatives(path, languages)
     nav = ui.switch(routes, names, locale) if not path.startswith(base) else ""
     direction = "rtl" if locale in ui.rtl else "ltr"
-    alg = h(next(b["course"] for b in editions[locale] if b["id"] == "ALG1-WB1"))
+    alg = (
+        contents.course_name(contents.course_index["ALG1"])
+        if map_page
+        else h(next(b["course"] for b in editions[locale] if b["id"] == "ALG1-WB1"))
+    )
     if locale != "en":
         if map_page:
             title = (

@@ -41,8 +41,13 @@ def link(c):
     return base + c["code"].lower() + "/"
 
 
+def course_name(c):
+    # Keep published course names identical in every locale, even with browser translation.
+    return f'<bdi lang="en" dir="ltr" translate="no">{h(c["title"])}</bdi>'
+
+
 def relations(group):
-    return "".join(f'<a href="{link(c)}">{h(c["title"])}</a>' for c in group)
+    return "".join(f'<a href="{link(c)}">{course_name(c)}</a>' for c in group)
 
 
 def offer(code):
@@ -55,10 +60,7 @@ def generate(locale, page, public, topic_path, course_path, app):
     home = base.removesuffix("curriculum/")
     levels = {key: t("level_" + key.lower(), val) for key, val in level_names.items()}
     translated = data["headings"].get(locale, {})
-    courses = {
-        k: dict(c, title=translated.get(k, c["title"]), original=c["title"])
-        for k, c in course_index.items()
-    }
+    courses = course_index
     short = []
     directory = ""
     for c in courses.values():
@@ -70,6 +72,8 @@ def generate(locale, page, public, topic_path, course_path, app):
         short.append(
             dict((k, v) for k, v in c.items() if k not in ("units", "books"))
             | dict(
+                # Retain the translated term only for matching local-language searches.
+                searchAlias=translated.get(code, ""),
                 count=len(books),
                 available=current,
                 topics=topics,
@@ -79,7 +83,7 @@ def generate(locale, page, public, topic_path, course_path, app):
                 else None,
             )
         )
-        name = h(c["title"])
+        name = course_name(c)
         units = {u["id"]: u for u in c["units"]}
         parents = relations(courses[p] for p in c["requires"])
         children = relations(b for b in courses.values() if code in b["requires"])
@@ -146,7 +150,7 @@ def generate(locale, page, public, topic_path, course_path, app):
         )
     for level, title in levels.items():
         items = "".join(
-            f'<a href="{c["href"]}"><span style="background:#{colors[c["fields"][0]]}"></span><b>{h(c["title"])}</b><small>{n(c["count"], "workbooks", "workbooks") if c["available"] else t("status_planned", "Planned")}</small></a>'
+            f'<a href="{c["href"]}"><span style="background:#{colors[c["fields"][0]]}"></span><b>{course_name(c)}</b><small>{n(c["count"], "workbooks", "workbooks") if c["available"] else t("status_planned", "Planned")}</small></a>'
             for c in short
             if c["level"] == level
         )
@@ -203,5 +207,5 @@ def generate(locale, page, public, topic_path, course_path, app):
         f"Explore {len(short)} math courses from middle school to master’s level. Trace prerequisites, plan a study path and browse every workbook’s contents.",
         body,
         ["en"],
-        '<script defer src="/curriculum/map.js?v=2"></script>',
+        '<script defer src="/curriculum/map.js?v=3"></script>',
     )
