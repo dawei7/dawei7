@@ -5,9 +5,10 @@ const results = document.querySelector('#results');
 const list = results.querySelector('ol');
 const courses = [...catalog.querySelectorAll('.book')].map(a =>
   [a.querySelector('h3').textContent, 'Course', a.getAttribute('href')]);
-const normalize = s => s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const normalize = s => s.normalize('NFKD').toLocaleLowerCase(query.lang)
+  .replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
-fetch('/workbooks/topics.json').then(r => r.json()).then(topics => {
+fetch('topics.json').then(r => r.json()).then(topics => {
   const records = courses.concat(topics).map(([title,subject,url]) =>
     ({title,subject,url,words:normalize(title+' '+subject)}));
   function filter() {
@@ -26,6 +27,8 @@ fetch('/workbooks/topics.json').then(r => r.json()).then(topics => {
       const label = document.createElement('span');
       label.textContent = subject;
       a.href = url;
+      a.lang = query.lang;
+      a.dir = 'auto';
       a.append(label,title);
       li.append(a);
       list.append(li);

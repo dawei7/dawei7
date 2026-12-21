@@ -1,0 +1,27 @@
+<div class="map-title">
+  <div><p class="label">Professor Euler · @@course-count@@ courses</p><h1>Curriculum map</h1></div>
+  <a class="button-quiet" href="#directory">Browse all courses ↓</a>
+</div>
+<div id="atlas">
+  <div class="controls">
+    <div class="scopes" role="group" aria-label="Map view"></div>
+    <div class="tools">
+      <div class="find"><label for="find">Find a course</label><input type="search" id="find" autocomplete="off" placeholder="Search all @@course-count@@ courses" aria-controls="matches"><div id="matches" hidden></div></div>
+      <label>Field<select id="field"></select></label>
+      <label>Study track<select id="track"><option value="">All tracks</option></select></label>
+      <button id="focus" aria-pressed="false">Focus tree</button>
+      <button id="fit" aria-label="Expand map" title="Expand map">⛶</button>
+    </div>
+  </div>
+  <div class="map-body">
+    <div class="board">
+      <div id="viewport" tabindex="0" role="region" aria-label="Course map. Select a course to see its prerequisites and contents."><div id="world"><div id="graph"></div></div></div>
+      <div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="actual" title="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button></div>
+    </div>
+    <aside id="panel" aria-label="Course information"><div id="info" aria-live="polite"></div><div id="route"></div></aside>
+  </div>
+  <div class="key"><span><i></i>Prerequisites</span><span><i></i>Leads to</span><span><b>∎</b> Proof-based</span><span>Difficulty 1 <em></em> 99</span><span>Faded cards are planned or outside the selected path.</span></div>
+</div>
+<noscript>Choose a course below to see its contents. Enable JavaScript to use the interactive map.</noscript>
+<section id="directory"><p class="label">All levels</p><h2>Course directory</h2><p>Explore all @@book-count@@ workbooks, including planned courses. Each contents page shows which books you can read online or open in the app.</p>@@directory@@</section>
+<script type="application/json" id="map-data">@@data@@</script>

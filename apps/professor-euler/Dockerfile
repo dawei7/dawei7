@@ -12,8 +12,8 @@ FROM alpine:3.22 AS library
 RUN apk add --no-cache curl unzip python3
 WORKDIR /library
 COPY first-workbooks.sha256 ./
-RUN curl -fLsS --retry 3 -o /tmp/books.zip https://github.com/dawei7/dawei7/releases/download/first-workbooks-en-1/first-workbooks.zip \
- && echo '71986402fefe0ce51c8095c1decdd1647884852bae58b3eb4ec3dfeb45377dc2  /tmp/books.zip' | sha256sum -c - \
+RUN curl -fLsS --retry 3 -o /tmp/books.zip https://github.com/dawei7/dawei7/releases/download/first-workbooks-multi-2/first-workbooks.zip \
+ && echo '4e6c238d434fda86b93c25d8c49ebb93ad46dbe3da82b64871ae9401274f4cfb  /tmp/books.zip' | sha256sum -c - \
  && mkdir -p /site/workbooks/files && cd /site/workbooks/files \
  && unzip -q /tmp/books.zip \
  && test "$(find . -mindepth 1 | wc -l)" -eq "$(wc -l < /library/first-workbooks.sha256)" \
@@ -27,7 +27,7 @@ RUN curl -fLsS --retry 3 -o /tmp/pdfjs.tgz https://registry.npmjs.org/pdfjs-dist
  && cp package/LICENSE /site/workbooks/pdfjs/LICENSE.txt \
  && cp package/build/pdf.min.mjs /site/workbooks/pdfjs/pdf.js \
  && cp package/build/pdf.worker.min.mjs /site/workbooks/pdfjs/worker.js
-COPY workbooks.json library.py showcase-pdfs.sha256 ./
+COPY workbooks.json library.py contents.py curriculum-map.json map.html showcase-pdfs.sha256 ./
 RUN python3 library.py /site
 
 FROM nginx:1.27-alpine
