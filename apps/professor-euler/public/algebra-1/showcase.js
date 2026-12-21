@@ -95,8 +95,10 @@
       ' available in ' + languages.get(lang) + '. You can change the language for each book.';
   }
   const url = new URL(location.href);
-  const browserLang = navigator.language.split('-')[0];
-  const preferred = browserLang === 'pt' ? 'pt-BR' : browserLang;
+  const locale = new Intl.Locale(navigator.language);
+  const preferred = locale.language === 'zh'
+    ? (locale.maximize().script === 'Hant' ? 'zh-Hant' : 'zh-Hans')
+    : locale.language === 'pt' ? 'pt-BR' : locale.language;
   const lang = [url.searchParams.get('lang'), preferred, 'en'].find(l => languages.has(l));
   select(lang, url.searchParams);
   byId('showcase-language-control').hidden = false;

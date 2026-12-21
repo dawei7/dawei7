@@ -2,10 +2,10 @@ FROM alpine:3.22 AS showcase
 COPY showcase-pdfs.sha256 /tmp/showcase-pdfs.sha256
 WORKDIR /pdfs
 RUN apk add --no-cache curl unzip \
- && curl -fLsS --retry 3 -o /tmp/pdfs.zip https://github.com/dawei7/dawei7/releases/download/algebra1-free-v3/algebra1-free-v3.zip \
- && echo 'a703c0cc40b532548a95750ec6a5f18f32d2160e66ea7b68a015c4c71de9242a  /tmp/pdfs.zip' | sha256sum -c - \
+ && curl -fLsS --retry 3 -o /tmp/pdfs.zip https://github.com/dawei7/dawei7/releases/download/algebra1-free-v4/algebra1-free-v4.zip \
+ && echo '85ea8d8d0dad0b971272055105f14693e96a958cf614ca827480363a7c8b8496  /tmp/pdfs.zip' | sha256sum -c - \
  && unzip -q /tmp/pdfs.zip \
- && test "$(find . -mindepth 1 | wc -l)" -eq 54 \
+ && test "$(find . -mindepth 1 | wc -l)" -eq 80 \
  && sha256sum -c /tmp/showcase-pdfs.sha256
 
 FROM alpine:3.22 AS library
@@ -46,7 +46,7 @@ RUN apk add --no-cache curl \
 COPY --from=showcase /pdfs/ /usr/share/nginx/html/algebra-1/files/
 COPY --from=library /site/ /usr/share/nginx/html/
 RUN --mount=type=bind,source=showcase-pdfs.sha256,target=/tmp/showcase-pdfs.sha256,readonly \
-    test "$(find /usr/share/nginx/html/algebra-1/files -maxdepth 1 -type f | wc -l)" -eq 54 \
+    test "$(find /usr/share/nginx/html/algebra-1/files -maxdepth 1 -type f | wc -l)" -eq 80 \
  && cd /usr/share/nginx/html/algebra-1/files \
  && sha256sum -c /tmp/showcase-pdfs.sha256
 
