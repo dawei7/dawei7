@@ -27,7 +27,9 @@ RUN curl -fLsS --retry 3 -o /tmp/pdfjs.tgz https://registry.npmjs.org/pdfjs-dist
  && cp package/LICENSE /site/workbooks/pdfjs/LICENSE.txt \
  && cp package/build/pdf.min.mjs /site/workbooks/pdfjs/pdf.js \
  && cp package/build/pdf.worker.min.mjs /site/workbooks/pdfjs/worker.js
-COPY workbooks.json library.py contents.py curriculum-map.json map.html showcase-pdfs.sha256 ./
+COPY public/index.html ./public/index.html
+COPY public/algebra-1/index.html ./public/algebra-1/index.html
+COPY localize.py locales.json workbooks.json library.py contents.py curriculum-map.json map.html showcase-pdfs.sha256 ./
 RUN python3 library.py /site
 
 FROM nginx:1.27-alpine

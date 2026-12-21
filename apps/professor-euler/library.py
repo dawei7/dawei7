@@ -6,6 +6,7 @@ import json
 import re
 import sys
 import contents
+import localize as ui
 
 out = Path(sys.argv[1])
 origin = "https://euler.dawei7.com"
@@ -55,35 +56,73 @@ def prefix(lang):
 
 
 def alternatives(path, languages):
+    if not path.startswith(base):
+        tail = path.removeprefix(ui.path(locale))
+        return {lang: ui.path(lang) + tail for lang in names}
     relative = path.removeprefix(root)
     return {lang: prefix(lang) + relative for lang in names if lang in languages}
 
 
 def picker(path, languages):
-    links = alternatives(path, languages)
-    options = "".join(
-        f'<option lang="{lang}" dir="auto" value="{url}"{" selected" if lang == locale else ""}>{names[lang]}</option>'
-        for lang, url in links.items()
+    return ui.switch(alternatives(path, languages), names, locale)
+
+
+def tr(key, english):
+    return ui.labels[locale][key] if locale != "en" else english
+
+
+def number(count, key, english):
+    return (
+        str(count) + " " + english
+        if locale == "en"
+        else tr(key, english) + " · " + str(count)
     )
-    fallback = " · ".join(
-        f'<a lang="{lang}" dir="auto" href="{url}">{names[lang]}</a>'
-        for lang, url in links.items()
-    )
-    return f"""<div class="language"><label hidden>Workbook language
-    <select>{options}</select></label><noscript><details><summary>Workbook language</summary>{fallback}</details></noscript></div>"""
 
 
 def page(path, title, description, main, languages, script=""):
-    map_page = path.startswith("/curriculum/")
+    home = ui.path(locale)
+    map_page = path.startswith(home + "curriculum/")
+    routes = alternatives(path, languages)
+    nav = ui.switch(routes, names, locale) if not path.startswith(base) else ""
+    direction = "rtl" if locale in ui.rtl else "ltr"
+    alg = h(next(b["course"] for b in editions[locale] if b["id"] == "ALG1-WB1"))
+    if locale != "en":
+        if map_page:
+            title = (
+                tr("map_title", "")
+                if path == home + "curriculum/"
+                else title.split(" · Course contents")[0]
+                + " · "
+                + tr("reader_contents", "")
+            )
+            description = (
+                title
+                + " · "
+                + tr("course_requires", "")
+                + " · "
+                + tr("course_leads", "")
+                + " · "
+                + tr("workbooks", "")
+            )
+        elif path.startswith(base):
+            description = tr("intro", "")
+            if path == root:
+                title = tr("free", "")
+            elif title.startswith("Free "):
+                title = title[5:].split(" workbook")[0] + " · " + tr("free", "")
+    data = {
+        k: v
+        for k, v in ui.labels.get(locale, {}).items()
+        if k not in ("home", "cta", "intro", "conditions")
+        and (
+            map_page or k in ("find", "scope_show_page", "view_courses", "library_open")
+        )
+    }
+    strings = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
     stylesheet = (
         '<link rel="stylesheet" href="/curriculum/map.css?v=1">' if map_page else ""
     )
-    alternates = "".join(
-        f'<link rel="alternate" hreflang="{lang}" href="{origin}{url}">'
-        for lang, url in alternatives(path, languages).items()
-    )
-    if map_page:
-        alternates = ""
+    alternates = ui.head(routes, path in ("/workbooks/", "/curriculum/"))
     if locale != "en":
         title += " · " + names[locale]
     if path in urls:
@@ -93,7 +132,7 @@ def page(path, title, description, main, languages, script=""):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(
         f"""<!doctype html>
-<html lang="en"><head>
+<html lang="{locale}" dir="{direction}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} | Math Notes - Professor Euler</title>
 <meta name="description" content="{h(description)}">
@@ -111,14 +150,14 @@ def page(path, title, description, main, languages, script=""):
 <link rel="icon" href="/favicon.ico?v=notes-1">
 <link rel="stylesheet" href="/style.css?v=desk-1">
 <link rel="stylesheet" href="{base}library.css?v=2">{stylesheet}</head>
-<body><div class="wrap">
-<header class="site"><a class="brand" href="/"><img src="/logo.png?v=notes-1" alt="" width="60" height="60">
+<body><script type="application/json" id="words">{strings}</script><div class="wrap">
+<header class="site"><a class="brand" href="{home}" dir="ltr"><img src="/logo.png?v=notes-1" alt="" width="60" height="60">
 <span>Math Notes - <strong>Professor Euler</strong></span></a>
-<nav aria-label="Main"><a href="{root}">Free workbooks</a><a href="/curriculum/">Curriculum map</a><a href="/algebra-1/">Algebra 1</a><a href="/#app">Get the app ↗</a></nav></header>
+<nav aria-label="Main"><a href="{root}">{tr("free", "Free workbooks")}</a><a href="{home}curriculum/">{tr("map_title", "Curriculum map")}</a><a href="{home}algebra-1/">{alg}</a><a href="{home}#app">{tr("app", "Get the app")} ↗</a>{nav}</nav></header>
 <main>{main}</main>
 <footer class="site"><span>© David Schmid · Professor Euler</span>
-<span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span></footer>
-</div><script src="/workbooks/languages.js?v=1" defer></script>{script}</body></html>""",
+<span lang="en" dir="ltr"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>{" · English" if locale != "en" else ""}</span></footer>
+</div><script src="/workbooks/languages.js?v=2" defer></script>{script}</body></html>""",
         encoding="utf8",
     )
 
@@ -135,6 +174,10 @@ def pdf(b, phone=False):
 
 
 def rights(b):
+    if locale != "en":
+        if b["id"].startswith("ALG1-"):
+            return '<p class="rights" lang="en" dir="ltr"><a href="/algebra-1/?lang=en#reuse">Algebra 1 · Do not charge for these materials ↗</a></p>'
+        return f'<details class="rights"><summary>{tr("conditions", "")}</summary><p lang="en" dir="ltr">{permission}</p></details>'
     if b["id"].startswith("ALG1-"):
         return '<p class="rights">Algebra 1 has <a href="/algebra-1/#reuse">separate sharing terms</a>. Keep it free of charge. <a href="/algebra-1/#workbooks">See every available language</a>.</p>'
     return f'<p class="rights">{permission}</p>'
@@ -144,7 +187,7 @@ def downloads(b):
     return (
         '<div class="downloads">'
         + "".join(
-            f'<a download href="{pdf(b, i)}" class="button{suffix}">{label} PDF <small>{b["sizes"][i] / 1e6:.1f} MB ↓</small></a>'
+            f'<a download href="{pdf(b, i)}" class="button{suffix}">{tr("workbook_pages_phone" if i else "workbook_pages_tablet", label)} PDF <small>{b["sizes"][i] / 1e6:.1f} MB ↓</small></a>'
             for i, (label, suffix) in enumerate((("Tablet", ""), ("Phone", "-quiet")))
         )
         + "</div>"
@@ -169,29 +212,41 @@ def reader(b, t, adjacent):
     code, title, tablet, phone = t
     course = h(b["course"])
     n = b["id"].split("-WB")[1]
-    crumbs = f'<a href="{root}">Workbooks</a> / <a href="{course_path(b)}#book-{n}"><bdi lang="{locale}">{course}</bdi></a> / {code.split(".", 1)[1]}'
+    crumbs = f'<a href="{root}">{tr("workbooks", "Workbooks")}</a> / <a href="{course_path(b)}#book-{n}"><bdi lang="{locale}">{course}</bdi></a> / {code.split(".", 1)[1]}'
     jumps = "".join(
         f'<a href="{pdf(b)}#page={tablet[i]}" data-jump="{i}">{name}</a>'
-        for i, name in enumerate(("Lesson", "Worked examples", "Exercises"))
+        for i, name in enumerate(
+            (
+                tr("markdown_read", "Lesson"),
+                tr("desk_examples", "Worked examples"),
+                tr("contents_label_exercises", "Exercises"),
+            )
+        )
     )
     links = "".join(
         f'<a href="{topic_path(b, other)}">{label}</a>' if other else "<span></span>"
-        for other, label in zip(adjacent, ("← Previous lesson", "Next lesson →"))
+        for other, label in zip(
+            adjacent,
+            (
+                "← " + tr("reader_previous", "Previous lesson"),
+                tr("reader_next", "Next lesson") + " →",
+            ),
+        )
     )
     body = f"""<article class="lesson"><div class="reader-head"><p class="crumb">{crumbs}</p>{picker(topic_path(b, t), b["languages"])}</div><h1 lang="{locale}" dir="auto">{h(title)}</h1>
     <div class="reader">
     <div id="viewer" data-tablet="{pdf(b)}" data-phone="{pdf(b, True)}" data-pages="{json.dumps([tablet, phone])}">
       <div class="jumps">{jumps}</div>
-      <div class="pager" hidden><button id="back" aria-label="Previous page">←</button>
-      <span role="status"></span><button id="next" aria-label="Next page">→</button></div>
+      <div class="pager" hidden><button id="back" aria-label="{tr("reader_previous", "Previous page")}">←</button>
+      <span role="status"></span><button id="next" aria-label="{tr("reader_next", "Next page")}">→</button></div>
       <div id="paper"></div>
-      <button id="continue" hidden>Next page →</button>
-      <p id="fallback">Read the lesson on pages {tablet[0]}–{tablet[-1]} of the <a href="{pdf(b)}#page={tablet[0]}">tablet PDF</a>
-      or pages {phone[0]}–{phone[-1]} of the <a href="{pdf(b, True)}#page={phone[0]}">phone PDF</a>.</p>
+      <button id="continue" hidden>{tr("reader_next", "Next page")} →</button>
+      <p id="fallback"><a href="{pdf(b)}#page={tablet[0]}">{tr("workbook_pages_tablet", "Tablet")} PDF · {tablet[0]}–{tablet[-1]}</a>
+       · <a href="{pdf(b, True)}#page={phone[0]}">{tr("workbook_pages_phone", "Phone")} PDF · {phone[0]}–{phone[-1]}</a>.</p>
       <div class="adjacent">{links}</div>
     </div>
-    <aside class="side"><p class="label">Workbook {n} · {names[locale]}</p><h2 lang="{locale}" dir="auto">{h(b["title"])}</h2>
-      <p>Download the full workbook with solutions.</p>{downloads(b)}{rights(b)}
+    <aside class="side"><p class="label">{tr("book", "Workbook")} {n} · {names[locale]}</p><h2 lang="{locale}" dir="auto">{h(b["title"])}</h2>
+      <p>{tr("intro", "Download the full workbook with solutions.")}</p>{downloads(b)}{rights(b)}
       {contents.offer(b["id"].split("-WB")[0])}{app}</aside>
     </div></article>"""
     page(
@@ -200,7 +255,7 @@ def reader(b, t, adjacent):
         f"Study {title} in {b['course']}. Read the free lesson, follow worked examples and try the exercises. Download Workbook {n} with solutions.",
         body,
         b["languages"],
-        '<script type="module" src="/workbooks/reader.js?v=1"></script>',
+        '<script type="module" src="/workbooks/reader.js?v=2"></script>',
     )
 
 
@@ -221,23 +276,23 @@ def volume(b):
             f'<li><a href="{topic_path(b, t)}"><span>{t[0].split(".", 1)[1]}</span><bdi lang="{locale}">{h(t[1])}</bdi></a></li>'
         )
     return f"""<section id="book-{n}" class="volume"><div>
-    <p class="label">Workbook {n} · {names[locale]} · {len(rows)} lessons</p>
-    <h2 lang="{locale}" dir="auto">{h(b["title"])}</h2><p>Free PDF with worked examples, exercises and solutions.</p>
-    {downloads(b)}{rights(b)}</div><div><h3>Read a lesson</h3><ol>{"".join(rows)}</ol></div></section>"""
+    <p class="label">{tr("book", "Workbook")} {n} · {names[locale]} · {number(len(rows), "lessons", "lessons")}</p>
+    <h2 lang="{locale}" dir="auto">{h(b["title"])}</h2><p>{tr("intro", "Free PDF with worked examples, exercises and solutions.")}</p>
+    {downloads(b)}{rights(b)}</div><div><h3>{tr("lessons", "Read a lesson")}</h3><ol>{"".join(rows)}</ol></div></section>"""
 
 
 def course(group):
     b = group[0]
     name = b["course"]
-    level = levels[b["level"]]
+    level = tr("level_" + b["level"].lower(), levels[b["level"]])
     count = sum(len(x["topics"]) for x in group)
     intro = (
-        '<a href="/algebra-1/">Explore the multilingual Algebra 1 showcase ↗</a>'
+        f'<a href="{ui.path(locale)}algebra-1/">{tr("interactive", "Explore the multilingual Algebra 1 showcase")} ↗</a>'
         if b["id"].startswith("ALG1-")
         else ""
     )
-    body = f"""<div class="intro"><a class="crumb" href="{root}">← All workbooks</a>
-    {picker(course_path(b), b["languages"])}<h1 lang="{locale}" dir="auto">{h(name)}</h1><p>{level} · {count} lessons · {names[locale]}</p><div class="course-nav">{contents.offer(b["id"].split("-WB")[0])}{intro}</div></div>{app}"""
+    body = f"""<div class="intro"><a class="crumb" href="{root}">← {tr("workbooks", "All workbooks")}</a>
+    {picker(course_path(b), b["languages"])}<h1 lang="{locale}" dir="auto">{h(name)}</h1><p>{level} · {number(count, "lessons", "lessons")} · {names[locale]}</p><div class="course-nav">{contents.offer(b["id"].split("-WB")[0])}{intro}</div></div>{app}"""
     page(
         course_path(b),
         "Free " + name + " workbook" + ("s" if b["id"].startswith("ALG1-") else ""),
@@ -245,9 +300,9 @@ def course(group):
         body + "".join(map(volume, group)),
         b["languages"],
     )
-    return f"""<a href="{course_path(b)}" class="book"><span class="label">{count} lessons · {len(group)} {"books" if len(group) > 1 else "book"}</span>
+    return f"""<a href="{course_path(b)}" class="book"><span class="label">{number(count, "lessons", "lessons")} · {number(len(group), "workbooks", "books" if len(group) > 1 else "book")}</span>
     <h3 lang="{locale}" dir="auto">{h(name)}</h3><p lang="{locale}" dir="auto">{h(b["title"])}</p>
-    <span class="browse">Lessons &amp; PDFs · {len(b["languages"])} languages →</span></a>"""
+    <span class="browse">{tr("lessons", "Lessons")} &amp; PDF · {number(len(b["languages"]), "langs", "languages")} →</span></a>"""
 
 
 editions = {}
@@ -282,7 +337,12 @@ for book in books:
 if files != set(pdfs):
     raise ValueError("Unexpected PDFs")
 
+ui.english(out, names)
+english_app = app
 for locale, volumes in editions.items():
+    app = english_app if locale == "en" else ui.promo(locale)
+    contents.base = ui.path(locale) + "curriculum/"
+    contents.words = ui.labels.get(locale, {})
     root = prefix(locale)
     suffix = "" if locale == "en" else "-" + locale
     courses = {}
@@ -294,20 +354,25 @@ for locale, volumes in editions.items():
         groups = [g for g in courses.values() if g[0]["level"] == key]
         if not groups:
             continue
-        levels_nav += f'<a href="#{slug(level)}">{level}</a>'
-        cards += f'<section class="shelf" id="{slug(level)}"><h2>{level} <small>{len(groups)} {"course" if len(groups) == 1 else "courses"}</small></h2><div class="books">{"".join(map(course, groups))}</div></section>'
+        level_name = tr("level_" + key.lower(), level)
+        levels_nav += f'<a href="#{slug(level)}">{level_name}</a>'
+        cards += f'<section class="shelf" id="{slug(level)}"><h2>{level_name} <small>{number(len(groups), "view_courses", "course" if len(groups) == 1 else "courses")}</small></h2><div class="books">{"".join(map(course, groups))}</div></section>'
     topics = [
         [t[1], b["course"], topic_path(b, t)] for b in volumes for t in b["topics"]
     ]
     (out / root.strip("/") / "topics.json").write_text(
         json.dumps(topics, ensure_ascii=False), encoding="utf8"
     )
-    index = f"""<div class="intro landing"><div><p class="label">{len(courses)} {"course" if len(courses) == 1 else "courses"} · {len(topics)} lessons · {names[locale]}</p>
-    <h1>Free math workbooks</h1>
-    <p>Choose a language to see the available courses. Read a lesson online or download the first workbook for phone or tablet. <a href="/algebra-1/">Algebra 1</a> starts in 22 languages.</p></div>
-    <div>{picker(root, editions)}<form hidden role="search"><label for="query">Find a course or lesson</label>
-    <input id="query" type="search" lang="{locale}" dir="auto" placeholder="Search titles in {names[locale]}" autocomplete="off"></form>
-    <div class="levels">{levels_nav}<a href="/curriculum/">Curriculum map →</a></div></div></div>
+    intro = tr(
+        "intro",
+        'Choose a language to see the available courses. Read a lesson online or download the first workbook for phone or tablet. <a href="/algebra-1/">Algebra 1</a> starts in 22 languages.',
+    )
+    index = f"""<div class="intro landing"><div><p class="label">{number(len(courses), "view_courses", "course" if len(courses) == 1 else "courses")} · {number(len(topics), "lessons", "lessons")} · {names[locale]}</p>
+    <h1>{tr("free", "Free math workbooks")}</h1>
+    <p>{intro}</p></div>
+    <div>{picker(root, editions)}<form hidden role="search"><label for="query">{tr("find", "Find a course or lesson")}</label>
+    <input id="query" type="search" lang="{locale}" dir="auto" placeholder="{tr("find", "Search titles in " + names[locale])}" autocomplete="off"></form>
+    <div class="levels">{levels_nav}<a href="{ui.path(locale)}curriculum/">{tr("map_title", "Curriculum map")} →</a></div></div></div>
     {app}<section id="results" hidden><h2 aria-live="polite"></h2><ol></ol></section><div id="catalog">{cards}</div>"""
     page(
         root,
@@ -315,12 +380,13 @@ for locale, volumes in editions.items():
         f"Find free math lessons and workbook PDFs in {names[locale]} for phone and tablet. Explore {len(topics)} lessons with exercises and solutions.",
         index,
         editions,
-        '<script src="/workbooks/search.js?v=2" defer></script>',
+        '<script src="/workbooks/search.js?v=3" defer></script>',
     )
-root, locale, suffix = base, "en", ""
-contents.generate(
-    out, page, {b["id"]: b for b in editions["en"]}, topic_path, course_path
-)
+    if locale != "en":
+        ui.home(page, locale, volumes, root, names)
+    contents.generate(
+        out, page, {b["id"]: b for b in volumes}, topic_path, course_path, app
+    )
 (out / "sitemap.xml").write_text(
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{origin}{url}</loc></url>\n" for url in sorted(urls))

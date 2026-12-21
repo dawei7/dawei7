@@ -6,8 +6,13 @@ from pathlib import Path
 
 base = "/curriculum/"
 data = json.loads(Path("curriculum-map.json").read_bytes())
-courses = {c["code"]: c for c in data["courses"]}
-levels = {"A": "Middle school", "B": "High school", "C": "Bachelor’s", "D": "Master’s"}
+course_index = {c["code"]: c for c in data["courses"]}
+level_names = {
+    "A": "Middle school",
+    "B": "High school",
+    "C": "Bachelor’s",
+    "D": "Master’s",
+}
 colors = dict(
     arithmetic="8d6e2f",
     algebra="3d7bf5",
@@ -21,6 +26,17 @@ colors = dict(
 )
 
 
+words = {}
+
+
+def t(k, en):
+    return words.get(k, en)
+
+
+def n(count, k, en):
+    return t(k, en) + " · " + str(count) if words else str(count) + " " + en
+
+
 def link(c):
     return base + c["code"].lower() + "/"
 
@@ -30,15 +46,28 @@ def relations(group):
 
 
 def offer(code):
-    c = courses[code]
+    c = course_index[code]
     count = len(c["books"])
-    return f'<a class="contents-link" href="{link(c)}">Full course contents · {count} workbooks →</a>'
+    return f'<a class="contents-link" href="{link(c)}">{t("reader_contents", "Full course contents")} · {n(count, "workbooks", "workbooks")} →</a>'
 
 
-def generate(out, page, public, topic_path, course_path):
+def generate(out, page, public, topic_path, course_path, app):
+    home = base.removesuffix("curriculum/")
+    levels = {key: t("level_" + key.lower(), val) for key, val in level_names.items()}
+    names = (
+        {book["id"].split("-WB")[0]: book["course"] for book in public.values()}
+        if words
+        else {}
+    )
+    courses = {
+        k: dict(c, title=names.get(k, c["title"]), original=c["title"])
+        for k, c in course_index.items()
+    }
+    translated = (
+        {x[0]: x[1] for b in public.values() for x in b["topics"]} if words else {}
+    )
     short = []
     directory = ""
-    app = '<aside class="inapp"><div><strong>Work through the course in the app</strong><p>Write solutions on Math Canvas, compare your steps with the worked examples and ask AI to check your reasoning. Your AI provider may charge fees.</p></div><a class="button" href="/#app">Get the app ↗</a></aside>'
     for c in courses.values():
         code = c["code"]
         books = c["books"]
@@ -62,38 +91,47 @@ def generate(out, page, public, topic_path, course_path):
         parents = relations(courses[p] for p in c["requires"])
         children = relations(b for b in courses.values() if code in b["requires"])
         links = ""
-        for label, items in [("Builds on", parents), ("Leads to", children)]:
+        for label, items in [
+            (t("course_requires", "Builds on"), parents),
+            (t("course_leads", "Leads to"), children),
+        ]:
             if items:
                 links += (
                     f'<div class="course-links"><strong>{label}</strong>{items}</div>'
                 )
         body = f"""<div class="intro course-title">
-        <a class="crumb" href="{base}?course={code}">← Show on the curriculum map</a>
-        <h1>{name}</h1><p>{levels[c["level"]]} · {len(books)} workbooks · {len(units)} units · {topics} topics</p>
-        <div class="course-links"><b>Difficulty {c["difficulty"]}/99</b> <span>{h(field.title())} · {"Proof-based" if c["defaultMode"] == "theory" else "Methods and applications"}</span></div>{links}</div>
-        <div class="contents-head"><h2>Course contents</h2><button hidden id="expand">Expand all units</button></div>"""
+        <a class="crumb" href="{base}?course={code}">← {t("show_on_map", "Show on the curriculum map")}</a>
+        <h1>{name}</h1><p>{levels[c["level"]]} · {n(len(books), "workbooks", "workbooks")} · {n(len(units), "units", "units")} · {n(topics, "search_topics", "topics")}</p>{'<p class="note">' + words["english"] + "</p>" if words else ""}
+        <div class="course-links"><b>{t("difficulty", "Difficulty")} {c["difficulty"]}/99</b> <span>{h(t("field_" + field, field.title()))}{" · " + t("proof", "Proof-based") if c["defaultMode"] == "theory" else ""}</span></div>{links}</div>
+        <div class="contents-head"><h2>{t("reader_contents", "Course contents")}</h2><button hidden id="expand">{t("expand", "Expand all units")}</button></div>"""
         for w in books:
             book = public.get(w["id"])
             available = w["status"] == "available"
-            label = "Free online" if book else "In the app" if available else "Planned"
+            label = (
+                t("read", "Free online")
+                if book
+                else t("status_available", "In the app")
+                if available
+                else t("status_planned", "Planned")
+            )
             kind = "free" if book else "installed" if available else "planned"
             action = (
-                f'<a class="button" href="{course_path(book)}#book-{w["n"]}">Read free · {len(book["languages"])} languages →</a>'
+                f'<a class="button" href="{course_path(book)}#book-{w["n"]}">{t("read", "Read free")} · {n(len(book["languages"]), "langs", "languages")} →</a>'
                 if book
-                else '<a href="/#app">Get the app ↗</a>'
+                else f'<a href="{home}#app">{t("app", "Get the app")} ↗</a>'
                 if available
                 else ""
             )
             body += f"""<section class="outline" id="book-{w["n"]}"><div class="volume-head"><div>
-            <p class="label">Workbook {w["n"]} <span class="access {kind}">{label}</span></p>
-            <h2>{h(w["title"])}</h2></div>{action}</div>"""
+            <p class="label">{t("book", "Workbook")} {w["n"]} <span class="access {kind}">{label}</span></p>
+            <h2>{h(book["title"] if book and words else w["title"])}</h2></div>{action}</div>"""
             free = {t[0]: topic_path(book, t) for t in book["topics"]} if book else {}
             for uid in w["units"]:
                 u = units[uid]
-                body += f"""<details class="unit"><summary><span class="unit-num">Unit {u["n"]}</span><b>{h(u["title"])}</b><span>{len(u["topics"])} topics</span></summary><ol>"""
+                body += f"""<details class="unit"><summary><span class="unit-num">{t("unit", "Unit")} {u["n"]}</span><b>{h(u["title"])}</b><span>{n(len(u["topics"]), "search_topics", "topics")}</span></summary><ol>"""
                 for tid, title in u["topics"]:
                     number = tid.partition(".")[2]
-                    row = f"<span>{h(number)}</span><bdi>{h(title)}</bdi>"
+                    row = f"<span>{h(number)}</span><bdi>{h(translated.get(tid, title))}</bdi>"
                     if tid in free:
                         row = f'<a href="{free[tid]}">{row}</a>'
                     else:
@@ -103,7 +141,7 @@ def generate(out, page, public, topic_path, course_path):
             body += "</section>"
             if w["n"] == 1 and current:
                 body += app
-        if not current:
+        if not current and not words:
             body += '<p class="rights">This course is planned. Its contents may change before publication.</p>'
         page(
             link(c),
@@ -111,20 +149,55 @@ def generate(out, page, public, topic_path, course_path):
             f"Explore the curriculum for {c['title']}, including {len(books)} workbooks and {topics} topics. See prerequisites, follow-on courses and availability.",
             body,
             ["en"],
-            '<script defer src="/curriculum/contents.js?v=1"></script>',
+            '<script defer src="/curriculum/contents.js?v=2"></script>',
         )
     for level, title in levels.items():
         items = "".join(
-            f'<a href="{c["href"]}"><span style="background:#{colors[c["fields"][0]]}"></span><b>{h(c["title"])}</b><small>{str(c["count"]) + " workbooks" if c["available"] else "Planned"}</small></a>'
+            f'<a href="{c["href"]}"><span style="background:#{colors[c["fields"][0]]}"></span><b>{h(c["title"])}</b><small>{n(c["count"], "workbooks", "workbooks") if c["available"] else t("status_planned", "Planned")}</small></a>'
             for c in short
             if c["level"] == level
         )
         directory += f'<details class="unit"><summary><b>{title}</b></summary><div class="directory">{items}</div></details>'
     payload = dict(levels=levels, tracks=data["tracks"], courses=short, colors=colors)
+    template = Path("map.html").read_text("utf8")
+    if words:
+        for label, key in {
+            "Curriculum map": "map_title",
+            "Browse all courses": "view_courses",
+            "Map view": "map_title",
+            "Find a course": "search",
+            "Search all @@course-count@@ courses": "search",
+            ">Field": ">courses_all_fields",
+            ">Study track": ">path_tab_tracks",
+            "All tracks": "reader_all",
+            "Focus tree": "map_tree",
+            "Expand map": "map_full_screen",
+            "Course map. Select a course to see its prerequisites and contents.": "map_title",
+            "Zoom out": "map_zoom_out",
+            "Reset zoom": "costs_reset_confirm",
+            "Zoom in": "map_zoom_in",
+            "Course information": "map_details",
+            "Prerequisites": "course_requires",
+            "Leads to": "course_leads",
+            "Proof-based": "proof",
+            "Difficulty": "difficulty",
+            "Faded cards are planned or outside the selected path.": "english",
+            "All levels": "courses_all_levels",
+            "Course directory": "view_courses",
+            "Choose a course below to see its contents. Enable JavaScript to use the interactive map.": "pick_course",
+        }.items():
+            template = template.replace(
+                label, (">" if key.startswith(">") else "") + h(words[key.lstrip(">")])
+            )
+        template = template.replace(
+            "@@course-count@@ courses", words["view_courses"] + " · @@course-count@@"
+        )
+        template = template.replace(
+            "Explore all @@book-count@@ workbooks, including planned courses. Each contents page shows which books you can read online or open in the app.",
+            words["workbooks"] + " · @@book-count@@ · " + words["english"],
+        )
     body = (
-        Path("map.html")
-        .read_text("utf8")
-        .replace("@@course-count@@", str(len(short)))
+        template.replace("@@course-count@@", str(len(short)))
         .replace("@@book-count@@", str(sum(c["count"] for c in short)))
         .replace("@@directory@@", directory)
         .replace(
@@ -137,5 +210,5 @@ def generate(out, page, public, topic_path, course_path):
         f"Explore {len(short)} math courses from middle school to master’s level. Trace prerequisites, plan a study path and browse every workbook’s contents.",
         body,
         ["en"],
-        '<script defer src="/curriculum/map.js?v=1"></script>',
+        '<script defer src="/curriculum/map.js?v=2"></script>',
     )

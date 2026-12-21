@@ -2,6 +2,9 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const { courses, tracks, colors, levels } = JSON.parse($("map-data").textContent);
+  const words = JSON.parse($("words").textContent);
+  const txt = (k, en) => words[k] || en;
+  const translated = Boolean(words.app);
   const by = new Map(courses.map((c) => [c.code, c]));
   const esc = (text) =>
     String(text)
@@ -9,16 +12,7 @@
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
-  const lineColors = [
-    "#3d7bf5",
-    "#f08a24",
-    "#9b59d0",
-    "#13a89e",
-    "#e5484d",
-    "#c9a227",
-    "#d6409f",
-    "#2bb3e3",
-  ];
+  const lineColors = ["#3d7bf5", "#f08a24", "#9b59d0", "#13a89e", "#e5484d", "#c9a227", "#d6409f", "#2bb3e3"];
   const palette = ["2e9e5b", "138a8a", "2f6fd6", "7a45c8", "c2314f"];
   function tint(n) {
     const t = ((n - 1) / 98) * 4,
@@ -39,6 +33,7 @@
     applied: "Applied mathematics",
     general: "General mathematics",
   };
+  for (const key of Object.keys(fieldNames)) fieldNames[key] = txt("field_" + key, fieldNames[key]);
   for (const c of courses) c.next = courses.filter((x) => x.requires.includes(c.code)).map((x) => x.code);
   function walk(code, dir) {
     const set = new Set();
@@ -66,7 +61,11 @@
     visible = [],
     graphW = 0,
     graphH = 0;
-  const scopes = { ...levels, all: "All courses", path: "My path" };
+  const scopes = {
+    ...levels,
+    all: txt("map_scope_whole", "All courses"),
+    path: txt("path_default_name", "My path"),
+  };
   for (const [key, label] of Object.entries(scopes)) {
     const b = document.createElement("button");
     b.textContent = label;
@@ -79,7 +78,7 @@
     };
     document.querySelector(".scopes").append(b);
   }
-  $("field").add(new Option("All fields", ""));
+  $("field").add(new Option(txt("courses_all_fields", "All fields"), ""));
   for (const [key, label] of Object.entries(fieldNames)) $("field").add(new Option(label, key));
   for (const t of tracks) $("track").add(new Option(t.name, t.id));
   function resetFilters() {
@@ -373,9 +372,7 @@
     graph.style.height = graphH + "px";
     graph.innerHTML =
       paths(layout, up, down, path) +
-      layout.bands
-        .map((b) => '<span class="band" style="top:' + b.y + 'px">' + b.label + "</span>")
-        .join("");
+      layout.bands.map((b) => '<span class="band" style="top:' + b.y + 'px">' + b.label + "</span>").join("");
     for (const c of visible) {
       const p = positions.get(c.code),
         b = document.createElement("button");
@@ -399,11 +396,21 @@
         ";--disc:" +
         tint(c.difficulty);
       b.title =
-        c.title + " · Difficulty " + c.difficulty + "/99" + (c.status === "planned" ? " · Planned" : "");
+        c.title +
+        " · " +
+        txt("difficulty", "Difficulty") +
+        " " +
+        c.difficulty +
+        "/99" +
+        (c.status === "planned" ? " · " + txt("status_planned", "Planned") + "" : "");
       b.setAttribute("aria-label", b.title);
       const marks =
         (c.defaultMode === "theory" ? "∎ " : "") +
-        (c.code === start ? "Start" : goals.includes(c.code) ? "Goal" : "");
+        (c.code === start
+          ? txt("path_start", "Start")
+          : goals.includes(c.code)
+            ? txt("map_goal", "Goal")
+            : "");
       b.innerHTML =
         "<b>" +
         c.difficulty +
@@ -472,42 +479,78 @@
     $("info").innerHTML = c
       ? '<div class="panel-head"><span class="label">' +
         esc(levels[c.level]) +
-        '</span><button id="close-info" aria-label="Clear selection">×</button></div><h2>' +
+        '</span><button id="close-info" aria-label="' +
+        txt("common_close", "Clear selection") +
+        '">×</button></div><h2>' +
         esc(c.title) +
         '</h2><p class="stats">' +
         fieldNames[c.fields[0]] +
-        " · Difficulty " +
+        " · " +
+        txt("difficulty", "Difficulty") +
+        " " +
         c.difficulty +
         "/99" +
-        (c.defaultMode === "theory" ? " · Proof-based" : "") +
+        (c.defaultMode === "theory" ? " · " + txt("proof", "Proof-based") + "" : "") +
         "</p><p>" +
         c.count +
-        " workbooks · " +
+        " " +
+        txt("workbooks", "workbooks") +
+        " · " +
         c.topics +
-        " topics" +
+        " " +
+        txt("search_topics", "topics") +
+        "" +
         (c.available === 0
-          ? " · Planned"
+          ? " · " + txt("status_planned", "Planned") + ""
           : c.available < c.count
-            ? " · " + c.available + " available"
+            ? " · " + c.available + " " + txt("status_available", "available") + ""
             : "") +
         '</p><div class="detail-links"><a class="button" href="' +
         c.href +
-        '">Full contents →</a>' +
+        '">' +
+        txt("reader_contents", "Full contents") +
+        " →</a>" +
         (c.free
-          ? '<a href="' + c.free + '">Read free</a>'
+          ? '<a href="' + c.free + '">' + txt("read", "Read free") + "</a>"
           : c.available
-            ? '<a href="/#app">Get the app</a>'
+            ? '<a href="' +
+              (translated ? "/" + document.documentElement.lang + "/" : "/") +
+              '#app" >' +
+              txt("app", "Get the app") +
+              "</a>"
             : "") +
         '</div><div class="path-actions"><button id="start">' +
-        (start === selected ? "Clear start" : "Start here") +
+        (start === selected
+          ? txt("costs_reset_confirm", "Clear start")
+          : txt("course_start_here", "Start here")) +
         '</button><button id="goal">' +
-        (goals.includes(selected) ? "Remove goal" : "+ Add goal") +
+        (goals.includes(selected)
+          ? translated
+            ? "− " + words.map_goal
+            : "Remove goal"
+          : "+ " + txt("path_add_goal", "Add goal")) +
         "</button></div>" +
-        chips(c.requires, "Builds on") +
-        chips(c.next, "Leads to")
+        chips(c.requires, txt("course_requires", "Builds on")) +
+        chips(c.next, txt("course_leads", "Leads to"))
       : '<p class="label">' +
         visible.length +
-        " courses</p><h2>Choose a course</h2><p>Select a card to see its prerequisites, follow-on courses and complete workbook contents.</p><p>Choose a start and add goals to draw your own path across levels.</p>";
+        (translated
+          ? " " +
+            words.view_courses +
+            "</p><h2>" +
+            words.pick_course +
+            "</h2><p>" +
+            words.course_requires +
+            " · " +
+            words.course_leads +
+            " · " +
+            words.reader_contents +
+            "</p><p>" +
+            words.course_start_here +
+            " → " +
+            words.path_add_goal +
+            "</p>"
+          : " courses</p><h2>Choose a course</h2><p>Select a card to see its prerequisites, follow-on courses and complete workbook contents.</p><p>Choose a start and add goals to draw your own path across levels.</p>");
     if (c) {
       $("close-info").onclick = () => select(null, false);
       $("start").onclick = () => {
@@ -523,16 +566,30 @@
     const apart = goals.filter((k) => start && k !== start && !walk(k, "requires").has(start));
     $("route").innerHTML =
       start || goals.length
-        ? "<h3>My path</h3><p>Start · " +
-          (start ? esc(by.get(start).title) : "First prerequisites") +
+        ? "<h3>" +
+          txt("path_default_name", "My path") +
+          "</h3><p>" +
+          txt("path_start", "Start") +
+          " · " +
+          (start ? esc(by.get(start).title) : txt("path_from_start", "First prerequisites")) +
           "</p>" +
           goals.map((k) => '<button data-go="' + k + '">' + esc(by.get(k).title) + "</button>").join("") +
           (apart.length
-            ? "<p>Some goals are on a separate branch. Their prerequisites are included.</p>"
+            ? translated
+              ? "<p>" +
+                words.course_requires +
+                " · " +
+                apart.map((k) => esc(by.get(k).title)).join(", ") +
+                "</p>"
+              : "<p>Some goals are on a separate branch. Their prerequisites are included.</p>"
             : "") +
           '<div class="path-actions">' +
-          (goals.length ? '<button id="route-show">Show path</button>' : "") +
-          '<button id="route-clear">Reset path</button></div>'
+          (goals.length
+            ? '<button id="route-show">' + txt("path_default_name", "Show path") + "</button>"
+            : "") +
+          '<button id="route-clear">' +
+          txt("path_clear", "Reset path") +
+          "</button></div>"
         : "";
     if ($("route-show"))
       $("route-show").onclick = () => {
@@ -558,7 +615,7 @@
   function search() {
     const q = find.value.toLowerCase().trim();
     const list = courses
-      .filter((c) => (c.title + " " + c.code).toLowerCase().includes(q))
+      .filter((c) => (c.title + " " + c.original + " " + c.code).toLowerCase().includes(q))
       .sort((a, b) => Number(b.code.toLowerCase() === q) - Number(a.code.toLowerCase() === q));
     matches.hidden = !q;
     matches.replaceChildren();
@@ -574,7 +631,7 @@
       };
       matches.append(b);
     }
-    if (!list.length) matches.textContent = "No courses found";
+    if (!list.length) matches.textContent = txt("courses_none", "No courses found");
   }
   find.oninput = search;
   find.onfocus = search;
@@ -589,7 +646,10 @@
     $("atlas").classList.toggle("expanded", flag);
     document.body.classList.toggle("no-scroll", flag);
     $("fit").textContent = flag ? "×" : "⛶";
-    $("fit").setAttribute("aria-label", flag ? "Exit expanded map" : "Expand map");
+    $("fit").setAttribute(
+      "aria-label",
+      flag ? txt("common_close", "Exit expanded map") : txt("map_full_screen", "Expand map"),
+    );
     redraw(true);
   }
   $("fit").onclick = () => expand(!$("atlas").classList.contains("expanded"));
