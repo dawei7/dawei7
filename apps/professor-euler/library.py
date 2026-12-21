@@ -385,7 +385,7 @@ for locale, volumes in editions.items():
     if locale != "en":
         ui.home(page, locale, volumes, root, names)
     contents.generate(
-        out, page, {b["id"]: b for b in volumes}, topic_path, course_path, app
+        locale, page, {b["id"]: b for b in volumes}, topic_path, course_path, app
     )
 (out / "sitemap.xml").write_text(
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

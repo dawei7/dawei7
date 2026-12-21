@@ -51,21 +51,14 @@ def offer(code):
     return f'<a class="contents-link" href="{link(c)}">{t("reader_contents", "Full course contents")} · {n(count, "workbooks", "workbooks")} →</a>'
 
 
-def generate(out, page, public, topic_path, course_path, app):
+def generate(locale, page, public, topic_path, course_path, app):
     home = base.removesuffix("curriculum/")
     levels = {key: t("level_" + key.lower(), val) for key, val in level_names.items()}
-    names = (
-        {book["id"].split("-WB")[0]: book["course"] for book in public.values()}
-        if words
-        else {}
-    )
+    translated = data["headings"].get(locale, {})
     courses = {
-        k: dict(c, title=names.get(k, c["title"]), original=c["title"])
+        k: dict(c, title=translated.get(k, c["title"]), original=c["title"])
         for k, c in course_index.items()
     }
-    translated = (
-        {x[0]: x[1] for b in public.values() for x in b["topics"]} if words else {}
-    )
     short = []
     directory = ""
     for c in courses.values():
@@ -124,11 +117,11 @@ def generate(out, page, public, topic_path, course_path, app):
             )
             body += f"""<section class="outline" id="book-{w["n"]}"><div class="volume-head"><div>
             <p class="label">{t("book", "Workbook")} {w["n"]} <span class="access {kind}">{label}</span></p>
-            <h2>{h(book["title"] if book and words else w["title"])}</h2></div>{action}</div>"""
+            <h2>{h(translated.get(w["id"], w["title"]))}</h2></div>{action}</div>"""
             free = {t[0]: topic_path(book, t) for t in book["topics"]} if book else {}
             for uid in w["units"]:
                 u = units[uid]
-                body += f"""<details class="unit"><summary><span class="unit-num">{t("unit", "Unit")} {u["n"]}</span><b>{h(u["title"])}</b><span>{n(len(u["topics"]), "search_topics", "topics")}</span></summary><ol>"""
+                body += f"""<details class="unit"><summary><span class="unit-num">{t("unit", "Unit")} {u["n"]}</span><b>{h(translated.get(uid, u["title"]))}</b><span>{n(len(u["topics"]), "search_topics", "topics")}</span></summary><ol>"""
                 for tid, title in u["topics"]:
                     number = tid.partition(".")[2]
                     row = f"<span>{h(number)}</span><bdi>{h(translated.get(tid, title))}</bdi>"
