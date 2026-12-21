@@ -169,13 +169,19 @@ footer.site a { display: inline-block; padding-block: .45rem; }
 }
 
 /* A standalone place to start before installing the app. */
+.free-collections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
 .homepage-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 16% auto;
-  align-items: center;
-  gap: .75rem 1.5rem;
-  margin-bottom: 1rem;
-  padding: clamp(1rem, 2.5vw, 1.5rem) var(--gutter);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  gap: .9rem 1rem;
+  align-items: start;
+  padding: clamp(1rem, 2vw, 1.7rem) clamp(1rem, 2.35vw, 2rem);
   border: 1px solid #005951;
   border-radius: 20px;
   background: #064f45;
@@ -183,35 +189,53 @@ footer.site a { display: inline-block; padding-block: .45rem; }
   text-decoration: none;
 }
 .homepage-showcase:hover { color: #fffdf4; background: #09463e; }
-.homepage-showcase-copy { display: grid; gap: .2rem; }
+.homepage-showcase-copy { display: grid; gap: .32rem; grid-column: 1 / -1; }
 .homepage-showcase-kicker {
   color: #ffe2a7;
-  font: 650 .77rem/1.35 ui-monospace, Consolas, monospace;
-  letter-spacing: .07em;
+  font: 650 .75rem/1.35 ui-monospace, Consolas, monospace;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
-.homepage-showcase strong { font: normal clamp(1.85rem, 3.15vw, 2.6rem)/1.17 Georgia, serif; letter-spacing: -.035em; }
-.homepage-showcase .collection-graph { width: 100%; max-height: 115px; }
-@media (max-width: 60rem) {
-  .homepage-showcase { grid-template-columns: minmax(0, 1fr) auto; }
-  .homepage-showcase .collection-graph { display: none; }
+.homepage-showcase strong { font: normal clamp(1.65rem, 2.65vw, 2.35rem)/1.14 Georgia, serif; letter-spacing: -.035em; }
+.homepage-showcase .collection-graph {
+  grid-column: 2;
+  grid-row: 2;
+  width: clamp(4rem, 7.5vw, 6.5rem);
+  height: 3.1rem;
+  align-self: center;
+  justify-self: end;
 }
-.homepage-showcase #homepage-showcase-description { max-width: 66ch; color: #edf5ef; }
+.homepage-showcase #homepage-showcase-description { color: #edf5ef; }
 .homepage-showcase-action {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
   display: inline-flex;
   align-items: center;
   gap: .4rem;
   min-height: 44px;
-  width: max-content;
-  padding: .45rem .75rem;
+  width: fit-content;
+  padding: .45rem .9rem;
   border: 1px solid #c1d6c9;
   border-radius: 999px;
   font-size: .94rem;
   font-weight: 650;
 }
 .homepage-showcase:hover .homepage-showcase-action { background: #fffdf4; color: #064f45; }
-@media (max-width: 35rem) {
-  .homepage-showcase { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.library-jump { color: var(--ink); background: var(--surface); border-color: var(--line); }
+.library-jump:hover { color: var(--ink); background: #fffdf5; border-color: var(--accent); }
+.library-jump .homepage-showcase-kicker { color: var(--companion); }
+.library-jump strong, .library-jump .collection-graph { color: var(--accent-text); }
+.library-jump .homepage-showcase-action { background: var(--accent); color: white; border-color: var(--accent); }
+.library-jump:hover .homepage-showcase-action { background: #064f45; color: white; }
+@media (max-width: 50rem) {
+  .free-collections { grid-template-columns: 1fr; gap: .7rem; }
+  .homepage-showcase { gap: .6rem; font-size: .94rem; }
+  .homepage-showcase .collection-graph { width: 4.4rem; height: 2.7rem; }
+}
+@media (max-width: 23rem) {
+  .homepage-showcase .collection-graph { display: none; }
+  .homepage-showcase-action { grid-column: 1 / -1; }
 }
 @media (forced-colors: active) {
   .homepage-showcase, .homepage-showcase:hover, .homepage-showcase-kicker,
