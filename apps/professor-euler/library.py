@@ -30,14 +30,24 @@ def page(path, title, description, main, script=""):
     (folder / "index.html").write_text(f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{h(title)} | Professor Euler</title>
+<title>{h(title)} | Math Notes - Professor Euler</title>
 <meta name="description" content="{h(description)}">
 <link rel="canonical" href="{origin}{path}">
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/style.css?v=desk-1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{origin}{path}">
+<meta property="og:title" content="{h(title)} | Math Notes - Professor Euler">
+<meta property="og:image" content="{origin}/professor-euler.jpg?v=notes-1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math Notes - Professor Euler. Learn mathematics by doing mathematics. A smiling Leonhard Euler in a folded cap and blue coat.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=notes-1">
+<link rel="icon" href="/favicon.ico?v=notes-1">
+<link rel="stylesheet" href="/style.css?v=desk-1">
 <link rel="stylesheet" href="{root}library.css?v=1"></head>
 <body><div class="wrap">
-<header class="site"><a class="brand" href="/"><img src="/logo.png?v=seal-1" alt="" width="60" height="60">
-<span>Math Books: <strong>Professor Euler</strong></span></a>
+<header class="site"><a class="brand" href="/"><img src="/logo.png?v=notes-1" alt="" width="60" height="60">
+<span>Math Notes - <strong>Professor Euler</strong></span></a>
 <nav aria-label="Main"><a href="{root}">Free workbooks</a><a href="/algebra-1/">Algebra 1</a><a href="/#app">Get the app ↗</a></nav></header>
 <main>{main}</main>
 <footer class="site"><span>© David Schmid · Professor Euler</span>

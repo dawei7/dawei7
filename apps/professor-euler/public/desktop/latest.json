@@ -1,6 +1,6 @@
 {
-  "version": "8.12.2",
-  "notes": "Look for the red wax seal in the Start menu and on the taskbar. The English window title is now Math Books: Professor Euler. The Start menu shortcut is still called Professor Euler.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.12.2.exe",
-  "sha256": "00b3cc343f101f5c7378af8d42b459524e66cf859ecc7ee92ee9a147bbd51ab3"
+  "version": "8.13.0",
+  "notes": "Look for Leonhard Euler in his blue coat and folded cap. The English window title is now Math Notes - Professor Euler. You can still find the app under Professor Euler in the Start menu.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.13.0.exe",
+  "sha256": "30ad0eca792e259011f7b985d51746c5ee915634cb86eef6c72dd9e504184610"
 }
