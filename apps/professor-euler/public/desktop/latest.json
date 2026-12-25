@@ -1,6 +1,6 @@
 {
-  "version": "8.13.0",
-  "notes": "Look for Leonhard Euler in his blue coat and folded cap. The English window title is now Math Notes - Professor Euler. You can still find the app under Professor Euler in the Start menu.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.13.0.exe",
-  "sha256": "30ad0eca792e259011f7b985d51746c5ee915634cb86eef6c72dd9e504184610"
+  "version": "8.14.0",
+  "notes": "Mark part of your own handwriting and ask your AI app about just that: tap the question mark and choose “Mark an area on my sheet”. Mastery exercises now run in the order of their numbers. A workbook’s menu has Open theory beside Read PDF. The page behind the question window stays still while you type.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.14.0.exe",
+  "sha256": "cf24d6a034ad935f612a751e550e036fc111f6eff444a01865229e7d90ab1dd3"
 }
