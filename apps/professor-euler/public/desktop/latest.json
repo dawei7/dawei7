@@ -1,6 +1,6 @@
 {
-  "version": "8.14.0",
-  "notes": "Mark part of your own handwriting and ask your AI app about just that: tap the question mark and choose “Mark an area on my sheet”. Mastery exercises now run in the order of their numbers. A workbook’s menu has Open theory beside Read PDF. The page behind the question window stays still while you type.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.14.0.exe",
-  "sha256": "cf24d6a034ad935f612a751e550e036fc111f6eff444a01865229e7d90ab1dd3"
+  "version": "8.14.1",
+  "notes": "Keeps the Windows app on the same version as the Android app, whose top bar was corrected on phones. Nothing else changes from 8.14.0. New with 8.14: mark part of your own handwriting and ask your AI app about just that, Mastery exercises in the order of their numbers, Open theory in a workbook’s menu, and a page that stays still while you type a question.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.14.1.exe",
+  "sha256": "3dd3dfa24fd47542c3f53a1696b904c99639aa90f246cc11d99e9d1b420fdb8a"
 }
