@@ -1,6 +1,6 @@
 {
-  "version": "8.15.0",
-  "notes": "Topic titles now follow the language you choose for a workbook when that edition is available. You can still search for a topic in English. We’ve improved wording across all 22 app languages, clarified how to practice and check your work, and cleaned up the calculator guides.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.15.0.exe",
-  "sha256": "8d79e6b2e48ed11998aab1183b0b4bebbc556ec31c1ac339469c713305bac3aa"
+  "version": "8.16.0",
+  "notes": "Course, workbook, unit and topic titles now follow your chosen workbook language. With Automatic, they follow the app language wherever a translation is published. Other workbooks stay in English. New titles appear when the workbook list refreshes, even before you download the book. You can still search by the English name.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.16.0.exe",
+  "sha256": "f6e409e67570272e3c79576e10ff69eb190e8af10ff402beba93842d805096bd"
 }
