@@ -12,8 +12,8 @@ FROM alpine:3.22 AS library
 RUN apk add --no-cache curl unzip python3
 WORKDIR /library
 COPY first-workbooks.sha256 ./
-RUN curl -fLsS --retry 3 -o /tmp/books.zip https://github.com/dawei7/dawei7/releases/download/first-workbooks-multi-5/first-workbooks.zip \
- && echo '02ed33c730a24529ef95abb9127bb8d244cfbcc1807deab798690332ef04c5fb  /tmp/books.zip' | sha256sum -c - \
+RUN curl -fLsS --retry 3 -o /tmp/books.zip https://github.com/dawei7/dawei7/releases/download/first-workbooks-multi-6/first-workbooks.zip \
+ && echo '215fd8402602785682639d923069d983eeb640fd3cad91b63b788cd5931dedca  /tmp/books.zip' | sha256sum -c - \
  && mkdir -p /site/workbooks/files && cd /site/workbooks/files \
  && unzip -q /tmp/books.zip \
  && test "$(find . -mindepth 1 | wc -l)" -eq "$(wc -l < /library/first-workbooks.sha256)" \
