@@ -1,6 +1,6 @@
 {
-  "version": "8.17.1",
-  "notes": "See how many languages each workbook is available in before you open it. The count also appears in workbook search results, on the Continue card and in About this document. It updates with the curriculum and counts each published language once, even when both phone and tablet pages are available.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.1.exe",
-  "sha256": "082bd50b20f6aa57227aca688e00a0907c744b8bc0ead69f887941480c448d0a"
+  "version": "8.17.2",
+  "notes": "Choose Read Workbook, Read Theory or View Illustrated Worked Examples from a workbook. Browse Euler Visual Notebooks without seeing exercise answers. When an illustrated solution is available, open its exercise and choose View Illustrated Solution. You\u00e2\u20ac\u2122ll be asked before the answer appears.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.2.exe",
+  "sha256": "ff407b1197215b3cf719a6073a65227c73aec9f036589d328ffde82cc00beb6e"
 }
