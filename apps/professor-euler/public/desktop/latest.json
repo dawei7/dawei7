@@ -1,6 +1,6 @@
 {
-  "version": "8.16.0",
-  "notes": "Course, workbook, unit and topic titles now follow your chosen workbook language. With Automatic, they follow the app language wherever a translation is published. Other workbooks stay in English. New titles appear when the workbook list refreshes, even before you download the book. You can still search by the English name.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.16.0.exe",
-  "sha256": "f6e409e67570272e3c79576e10ff69eb190e8af10ff402beba93842d805096bd"
+  "version": "8.17.0",
+  "notes": "Open a workbook or topic to get the pages you need. The app keeps them for offline study and checks for newer editions. Euler Notebooks now offers illustrated, step-by-step help in English for The law of sines and the ambiguous case (SSA). Find it beside Theory or jump to a matching example from an exercise. On tablets, drag the floating navigator to a comfortable spot. It remembers your choice.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.0.exe",
+  "sha256": "48e29b81694462d4f1ddb59bde18e7c7467c85e66a26215d88a1dbdae9d5b3a1"
 }
