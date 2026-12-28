@@ -1,6 +1,6 @@
 {
-  "version": "8.17.0",
-  "notes": "Open a workbook or topic to get the pages you need. The app keeps them for offline study and checks for newer editions. Euler Notebooks now offers illustrated, step-by-step help in English for The law of sines and the ambiguous case (SSA). Find it beside Theory or jump to a matching example from an exercise. On tablets, drag the floating navigator to a comfortable spot. It remembers your choice.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.0.exe",
-  "sha256": "48e29b81694462d4f1ddb59bde18e7c7467c85e66a26215d88a1dbdae9d5b3a1"
+  "version": "8.17.1",
+  "notes": "See how many languages each workbook is available in before you open it. The count also appears in workbook search results, on the Continue card and in About this document. It updates with the curriculum and counts each published language once, even when both phone and tablet pages are available.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.1.exe",
+  "sha256": "082bd50b20f6aa57227aca688e00a0907c744b8bc0ead69f887941480c448d0a"
 }
