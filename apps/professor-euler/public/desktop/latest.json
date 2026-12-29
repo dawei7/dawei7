@@ -1,6 +1,6 @@
 {
-  "version": "8.17.3",
-  "notes": "Save individual workbooks and their illustrated notebooks for offline study. Downloads update automatically when you are online. Manage all downloads in Settings under Offline workbooks. Removing a download keeps your work and progress. The language picker now distinguishes Simplified and Traditional Chinese. On Windows, the exercise desk opens with the stylus canvas first, even when LaTeX is enabled.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.3.exe",
-  "sha256": "77a56649128ec697c9fc6ad9234b8240a41442bb0b2de2adfc3c66e3c8a3e239"
+  "version": "8.17.4",
+  "notes": "Workbook icons show what's saved on this device. When you enter a course, the app checks for updates to its downloaded workbooks and visual notebooks in the background. The check takes up to one second and is skipped offline.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.4.exe",
+  "sha256": "fcd0cbb6fd66db3c3349719dc73b90c026623c42843deb0c6b0902eb03649b45"
 }
