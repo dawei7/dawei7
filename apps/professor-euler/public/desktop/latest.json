@@ -1,6 +1,6 @@
 {
-  "version": "8.17.4",
-  "notes": "Workbook icons show what's saved on this device. When you enter a course, the app checks for updates to its downloaded workbooks and visual notebooks in the background. The check takes up to one second and is skipped offline.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.4.exe",
-  "sha256": "fcd0cbb6fd66db3c3349719dc73b90c026623c42843deb0c6b0902eb03649b45"
+  "version": "8.17.5",
+  "notes": "Keep opening new English and German visual notebooks directly from your workbook as the collection grows. Tap a worked example to follow its steps, or open a challenge solution from the matching exercise. Saved chapters still work offline.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.5.exe",
+  "sha256": "b622485fbee8d32435788218fa821e905ef2def57588ee2a28313766521bc785"
 }
