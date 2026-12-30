@@ -1,6 +1,6 @@
 {
-  "version": "8.17.6",
-  "notes": "Visual Notebooks now open right inside your exercise. Study an illustrated example beside the task, or reveal an illustrated solution, and keep your work sheet in view. Workbook and unit titles now follow the language of each workbook, so a book available only in English is named in English.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.6.exe",
-  "sha256": "4fc94dcd2b4b2fc2d1c5aa283a720181087d0821507b7df043c2bb8c47561d12"
+  "version": "8.17.7",
+  "notes": "Percent signs now show correctly in the Card Sets under Rewards, in the guide to the Curriculum and, on Windows, in the tip for printing a note at true size. Illustrated examples and solutions stay beside your exercise, and every workbook and unit is named in the language of its workbook.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.7.exe",
+  "sha256": "0852997847ae983d59d7b16ba97ac45538af3257e19e263c7bea73d7124eb5f7"
 }
