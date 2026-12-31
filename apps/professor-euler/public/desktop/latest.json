@@ -1,6 +1,6 @@
 {
-  "version": "8.17.8",
-  "notes": "When you open a course, new workbooks and languages now arrive on every connection. The app used to stop looking after a second, too short for a list that has grown, and kept showing the old one. The search now runs in the background until it is done, while you go on working.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.8.exe",
-  "sha256": "6323c13100ab3da85c4b549ea197497116622a60b7ddc0050ad2673115b6b27f"
+  "version": "8.18.0",
+  "notes": "Opening a workbook now loads the workbook alone. A chapter of its visual notebooks loads when you study its topic. Every download you start shows a spinner, how many megabytes have arrived and a Cancel button, and you see the size beforehand. Saving a workbook for offline use brings the workbook first, then its notebooks, or leaves them out if you prefer (Settings > Offline workbooks).",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.18.0.exe",
+  "sha256": "b7a650df5a814c0c98732388d05955ae5bf950987e338532624b408e281e9c2e"
 }
