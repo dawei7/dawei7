@@ -1,6 +1,6 @@
 {
-  "version": "8.17.7",
-  "notes": "Percent signs now show correctly in the Card Sets under Rewards, in the guide to the Curriculum and, on Windows, in the tip for printing a note at true size. Illustrated examples and solutions stay beside your exercise, and every workbook and unit is named in the language of its workbook.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.7.exe",
-  "sha256": "0852997847ae983d59d7b16ba97ac45538af3257e19e263c7bea73d7124eb5f7"
+  "version": "8.17.8",
+  "notes": "When you open a course, new workbooks and languages now arrive on every connection. The app used to stop looking after a second, too short for a list that has grown, and kept showing the old one. The search now runs in the background until it is done, while you go on working.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.17.8.exe",
+  "sha256": "6323c13100ab3da85c4b549ea197497116622a60b7ddc0050ad2673115b6b27f"
 }
