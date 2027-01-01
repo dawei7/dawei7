@@ -1,6 +1,6 @@
 {
-  "version": "8.21.1",
-  "notes": "Euler Leanbooks now shows the complete worked example as printed in the workbook, from the problem statement through the solution. For examples with several parts, jump straight to the corresponding Lean lines from Original or Contents. The printed pages are included in the Leanbook download.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.21.1.exe",
-  "sha256": "f6881f91b2cbad5ee5ba486f8eea7be3e95b64e9bd804e549d3c7ba54df73577"
+  "version": "8.21.2",
+  "notes": "Euler Leanbooks now displays mathematical notation correctly in the library headings. Vector spaces such as ℝⁿ and ℝᵐ appear with their proper symbols and superscripts.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.21.2.exe",
+  "sha256": "b2a22197ca8f838ca6d6772346d8657e69bf03de6bda39cfb552b07d59d6b151"
 }
