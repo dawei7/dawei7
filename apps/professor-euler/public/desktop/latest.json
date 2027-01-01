@@ -1,6 +1,6 @@
 {
-  "version": "8.20.2",
-  "notes": "Euler Leanbooks now typesets formulas in problems, worked solutions and line-by-line explanations. Proof goals use separate lines and indentation to show how the claims fit together. The exact Lean code remains available to read and copy. Lessons work offline after download.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.2.exe",
-  "sha256": "a0bd2960407f0ab5555b8daa836cec3d9a8e48fcf3c76a7dd2fb53f970b7fc65"
+  "version": "8.20.3",
+  "notes": "Improved stability in Euler Leanbooks when moving between proof lines and switching views. The final mathematical check now has space to appear while its formulas load.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.3.exe",
+  "sha256": "8519b712f2d5e5bcf364c340c736e14bde2adeca147ca5c9cd5c02a2c149b4ea"
 }
