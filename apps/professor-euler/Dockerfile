@@ -40,9 +40,9 @@ COPY public/ /usr/share/nginx/html/
 # The installer is too large for git. The public release asset is copied into the
 # image so the website itself can hand it to a learner.
 RUN apk add --no-cache curl \
- && curl -fsSL -o /usr/share/nginx/html/desktop/Professor-Euler-8.19.0.exe \
-      https://github.com/dawei7/dawei7/releases/download/desktop-8.19.0/Professor-Euler-8.19.0.exe \
- && echo '60557c5e6a92e5b34b6c72ecf7a599365a1dd6a53b2b3a83cc732142efad49d8  /usr/share/nginx/html/desktop/Professor-Euler-8.19.0.exe' | sha256sum -c - \
+ && curl -fsSL -o /usr/share/nginx/html/desktop/Professor-Euler-8.19.1.exe \
+      https://github.com/dawei7/dawei7/releases/download/desktop-8.19.1/Professor-Euler-8.19.1.exe \
+ && echo 'a28ed0a4458d071c2e5d51ffa6ca3540c364c7982b8ec6d2e8d88a793d96587b  /usr/share/nginx/html/desktop/Professor-Euler-8.19.1.exe' | sha256sum -c - \
  && apk del curl
 
 COPY --from=showcase /pdfs/ /usr/share/nginx/html/algebra-1/files/
