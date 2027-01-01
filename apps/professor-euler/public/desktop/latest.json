@@ -1,6 +1,6 @@
 {
-  "version": "8.20.4",
-  "notes": "Fixed a crash when opening Curriculum while Leanbooks refreshed. Improved the stability of formula rendering on Xiaomi devices running Android 17.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.4.exe",
-  "sha256": "084d1f95f7e7e6eec380841c09dc6ac0cc53c6f261187e20f48decc3d0f072cd"
+  "version": "8.21.0",
+  "notes": "Save answers from your AI app in Personal bookmarks and return to the original question. Filter Leanbooks, read printed solutions and jump to the matching workbook exercise. Your code font size now applies to every Leanbook. Formulas look sharper on Windows.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.21.0.exe",
+  "sha256": "f512d1a49e6a10ee82f4870dce480657e93c09bd6b76f6af1fdcf900f2352a37"
 }
