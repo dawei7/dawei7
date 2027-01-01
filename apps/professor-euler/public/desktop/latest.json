@@ -1,6 +1,6 @@
 {
-  "version": "8.20.0",
-  "notes": "Open the new Euler Leanbooks tab. Search by course, workbook, unit or topic and open a proof without downloading the workbook. Compare Lean and Lean + Mathlib at the same mathematical step. Read the original problem and solution, follow each line, adjust the split between code and explanation, and share a question with your chosen AI app. The first bilingual lesson covers Linear Algebra, Unit 1, LA.01.01, Example 7.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.0.exe",
-  "sha256": "68ed52b6d6bca555ef5aea02bd6ed32a4821fae4d18b29c249468bc3a1c9d8a7"
+  "version": "8.20.1",
+  "notes": "Fixed missing subscripts and superscripts in Euler Leanbooks. Indexed variables and mathematical symbols now display consistently in the original solution, Lean code, explanations and proof goals.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.1.exe",
+  "sha256": "50bbc8770403181edf71df9abfe1fd35fcf6a1c933a4602b104654eba6488d97"
 }
