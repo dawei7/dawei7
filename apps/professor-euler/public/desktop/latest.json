@@ -1,6 +1,6 @@
 {
-  "version": "8.20.3",
-  "notes": "Improved stability in Euler Leanbooks when moving between proof lines and switching views. The final mathematical check now has space to appear while its formulas load.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.3.exe",
-  "sha256": "8519b712f2d5e5bcf364c340c736e14bde2adeca147ca5c9cd5c02a2c149b4ea"
+  "version": "8.20.4",
+  "notes": "Fixed a crash when opening Curriculum while Leanbooks refreshed. Improved the stability of formula rendering on Xiaomi devices running Android 17.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.4.exe",
+  "sha256": "084d1f95f7e7e6eec380841c09dc6ac0cc53c6f261187e20f48decc3d0f072cd"
 }
