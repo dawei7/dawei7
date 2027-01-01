@@ -1,6 +1,6 @@
 {
-  "version": "8.20.1",
-  "notes": "Fixed missing subscripts and superscripts in Euler Leanbooks. Indexed variables and mathematical symbols now display consistently in the original solution, Lean code, explanations and proof goals.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.1.exe",
-  "sha256": "50bbc8770403181edf71df9abfe1fd35fcf6a1c933a4602b104654eba6488d97"
+  "version": "8.20.2",
+  "notes": "Euler Leanbooks now typesets formulas in problems, worked solutions and line-by-line explanations. Proof goals use separate lines and indentation to show how the claims fit together. The exact Lean code remains available to read and copy. Lessons work offline after download.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.2.exe",
+  "sha256": "a0bd2960407f0ab5555b8daa836cec3d9a8e48fcf3c76a7dd2fb53f970b7fc65"
 }
