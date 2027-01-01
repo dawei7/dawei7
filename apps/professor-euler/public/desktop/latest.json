@@ -1,6 +1,6 @@
 {
-  "version": "8.21.0",
-  "notes": "Save answers from your AI app in Personal bookmarks and return to the original question. Filter Leanbooks, read printed solutions and jump to the matching workbook exercise. Your code font size now applies to every Leanbook. Formulas look sharper on Windows.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.21.0.exe",
-  "sha256": "f512d1a49e6a10ee82f4870dce480657e93c09bd6b76f6af1fdcf900f2352a37"
+  "version": "8.21.1",
+  "notes": "Euler Leanbooks now shows the complete worked example as printed in the workbook, from the problem statement through the solution. For examples with several parts, jump straight to the corresponding Lean lines from Original or Contents. The printed pages are included in the Leanbook download.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.21.1.exe",
+  "sha256": "f6881f91b2cbad5ee5ba486f8eea7be3e95b64e9bd804e549d3c7ba54df73577"
 }
