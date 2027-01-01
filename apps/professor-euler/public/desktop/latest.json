@@ -1,6 +1,6 @@
 {
-  "version": "8.19.1",
-  "notes": "Follow all 17 lines of the Lean proof in Linear Algebra, Workbook 1, Example 7. Tap a numbered line to see what it means and how it changes the proof. The code stays visible beside the explanation on tablets and above it on phones. Syntax colors, indentation guides and a highlighted line help you keep your place. Switch between English and German or jump to a step from the guide.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.19.1.exe",
-  "sha256": "a28ed0a4458d071c2e5d51ffa6ca3540c364c7982b8ec6d2e8d88a793d96587b"
+  "version": "8.20.0",
+  "notes": "Open the new Euler Leanbooks tab. Search by course, workbook, unit or topic and open a proof without downloading the workbook. Compare Lean and Lean + Mathlib at the same mathematical step. Read the original problem and solution, follow each line, adjust the split between code and explanation, and share a question with your chosen AI app. The first bilingual lesson covers Linear Algebra, Unit 1, LA.01.01, Example 7.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.20.0.exe",
+  "sha256": "68ed52b6d6bca555ef5aea02bd6ed32a4821fae4d18b29c249468bc3a1c9d8a7"
 }
