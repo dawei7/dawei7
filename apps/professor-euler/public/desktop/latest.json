@@ -1,6 +1,6 @@
 {
-  "version": "8.18.0",
-  "notes": "Opening a workbook now loads the workbook alone. A chapter of its visual notebooks loads when you study its topic. Every download you start shows a spinner, how many megabytes have arrived and a Cancel button, and you see the size beforehand. Saving a workbook for offline use brings the workbook first, then its notebooks, or leaves them out if you prefer (Settings > Offline workbooks).",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.18.0.exe",
-  "sha256": "b7a650df5a814c0c98732388d05955ae5bf950987e338532624b408e281e9c2e"
+  "version": "8.19.0",
+  "notes": "Explore a proof in Lean from Linear Algebra, Workbook 1, Example 7. Follow the equations step by step, predict which terms should change places, and compare the goal before and after each step. Switch between English and German without losing your place, or copy the complete proof to check in Lean. You can include available Leanbooks when saving workbooks offline in Settings.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.19.0.exe",
+  "sha256": "60557c5e6a92e5b34b6c72ecf7a599365a1dd6a53b2b3a83cc732142efad49d8"
 }
