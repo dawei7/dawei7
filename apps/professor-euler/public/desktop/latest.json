@@ -1,6 +1,6 @@
 {
-  "version": "8.21.3",
-  "notes": "Euler Leanbooks gives proofs more room with narrower side margins. Long goals now break at the same mathematical points on every screen, making it easier to compare each step. Scroll sideways in either proof box to read longer lines.",
-  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.21.3.exe",
-  "sha256": "1cc855c31594f162f0838b97b2a9b81c513e979355d655b707449e60f0b1233f"
+  "version": "8.21.4",
+  "notes": "Euler Leanbooks now displays mathematical symbols that could appear as empty squares in the current goal and next proof state.",
+  "url": "https://euler.dawei7.com/desktop/Professor-Euler-8.21.4.exe",
+  "sha256": "ad4dd4427b9afc7fac483e678e876dd6df22632715b84b861e299c54bab452cc"
 }
